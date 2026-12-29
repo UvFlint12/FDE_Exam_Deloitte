@@ -9,6 +9,7 @@ from threading import Thread
 from typing import Literal
 from uuid import UUID
 
+import truststore
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
@@ -93,4 +94,6 @@ def create_app(models=make_model) -> FastAPI:
 
 if __name__ == "__main__":
     load_dotenv()
+    # Use the certificates the system trusts. LangSmith's client has its own list, which fails behind a company proxy.
+    truststore.inject_into_ssl()
     uvicorn.run(create_app(), host="127.0.0.1", port=8000)

@@ -441,6 +441,7 @@ dependencies = [
     { name = "langsmith" },
     { name = "pandas" },
     { name = "python-dotenv" },
+    { name = "truststore" },
     { name = "uvicorn" },
 ]
 
@@ -461,6 +462,7 @@ requires-dist = [
     { name = "langsmith", specifier = ">=0.18.4" },
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "python-dotenv", specifier = ">=1.2.5" },
+    { name = "truststore", specifier = ">=0.10.5" },
     { name = "uvicorn", specifier = ">=0.58.0" },
 ]
 

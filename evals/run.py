@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import median
 from uuid import uuid4
 
+import truststore
 from dotenv import load_dotenv
 
 from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
@@ -157,6 +158,7 @@ def main() -> None:
     load_dotenv()
     models = args.models.split(",")
     if args.langsmith:
+        truststore.inject_into_ssl()    # as in app/server.py
         return run_langsmith(models, args.repeats)
     cases = [c for c in CASES if args.only in (None, c["id"])]
     if not cases:
