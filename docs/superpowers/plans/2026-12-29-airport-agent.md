@@ -498,12 +498,12 @@ Expected labels below follow the prototype. Set them from the final snapshot bef
 
 **Files:** Create `README.md`; Modify `docs/DESIGN.md`, `docs/superpowers/plans/2026-12-29-airport-agent.md` (tick boxes)
 
-- [ ] **Step 1: Write `README.md`:** what it is in two sentences; a screenshot; setup (`git clone`, `cp .env.example .env`, add the key, `uv run python -m app.server`); the four sample answers copied from real runs; how to run tests, evaluation and refresh; how to switch on LangSmith, with the warning that it stores questions; advice to set a spending limit in the vendor account; link to the design document.
-- [ ] **Step 2: Cut `docs/DESIGN.md` to about 1,500 words.** Keep the scoring method, how the four answers are produced, the graph, where AI is used, the model comparison, security, tradeoffs, main limitation and next steps. Replace every *prototype* figure with the final one. Apply "Refinements to the spec". Remove the status line and sections 12 and 13.
-- [ ] **Step 3: Check every number** in both files against the snapshot or `evals/results/`. Check every link.
-- [ ] **Step 4: Fresh-clone test:** clone into a new temporary folder, follow the README exactly, ask one question. Run `uv run pytest`.
-- [ ] **Step 5: Secret scan:** `git log -p | grep -cE 'sk-ant-|AIza'` prints 0, and `git ls-files` contains no `.env`.
-- [ ] **Step 6: Commit** `docs: README and final design`. This is the first version worth submitting: ask the owner to approve the push.
+- [x] **Step 1: Write `README.md`:** what it is in two sentences; a screenshot; setup (`git clone`, `cp .env.example .env`, add the key, `uv run python -m app.server`); the four sample answers copied from real runs; how to run tests, evaluation and refresh; how to switch on LangSmith, with the warning that it stores questions; advice to set a spending limit in the vendor account; link to the design document.
+- [x] **Step 2: Cut `docs/DESIGN.md` to about 1,500 words.** Keep the scoring method, how the four answers are produced, the graph, where AI is used, the model comparison, security, tradeoffs, main limitation and next steps. Replace every *prototype* figure with the final one. Apply "Refinements to the spec". Remove the status line and sections 12 and 13.
+- [x] **Step 3: Check every number** in both files against the snapshot or `evals/results/`. Check every link.
+- [x] **Step 4: Fresh-clone test:** clone into a new temporary folder, follow the README exactly, ask one question. Run `uv run pytest`.
+- [x] **Step 5: Secret scan:** `git log -p | grep -cE 'sk-ant-|AIza'` prints 0, and `git ls-files` contains no `.env`.
+- [x] **Step 6: Commit** `docs: README and final design`. This is the first version worth submitting: ask the owner to approve the push.
 
 ---
 
