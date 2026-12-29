@@ -102,8 +102,8 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 | Task | Command | Needs |
 |---|---|---|
 | Unit tests | `uv run pytest` | No key |
-| Evaluation, 14 questions | `uv run python -m evals.run` | API key, about $0.14 |
-| Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $1 |
+| Evaluation, 19 questions | `uv run python -m evals.run` | API key, about $0.40 |
+| Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $2 |
 | Rebuild the data | `uv run python scripts/refresh_data.py` | About 400 MB of downloads |
 
 - **Monthly refresh:** a GitHub Actions job (`refresh.yml`) downloads the data on the 5th of each month, checks it, runs the tests and opens a pull request if something changed. In a new repository, first allow it under Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests". GitHub pauses scheduled jobs in a public repository after 60 days without activity.

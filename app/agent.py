@@ -52,6 +52,8 @@ Answer
 - Plain text without Markdown, tables or headings. The page shows the full table and the sources below your answer.
 - The answer itself comes first, then the reason in terms of the measures, then the caveats that could change the \
 conclusion. Say what is an estimate or an assumption. At most about 150 words.
+- The ranking is a first screening, so never tell the user to build or invest. If they ask where to, name the most \
+promising candidate on the standard weights.
 - If the question is unclear in a way that changes the answer, state the reading you chose.
 - If the data cannot answer it (building cost, returns, airports outside the US, live prices), say so in one \
 sentence and offer the nearest question you can answer."""

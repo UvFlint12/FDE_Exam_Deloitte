@@ -225,8 +225,10 @@ def rank_airports(
     states: Annotated[list[str] | None, Field(description="Two-letter codes, such as MA. Turn a region into its "
                                                           "states. Leave out for the whole US")] = None,
     airports: Annotated[list[str] | None, Field(description="Three-letter codes, to rank only these")] = None,
-    weights: Annotated[Weights | None, Field(description="Only for what-if questions. To make one part matter most, "
-                                                         "set it to 60")] = None,
+    weights: Annotated[Weights | None, Field(description="Only when the question changes what counts. To make one "
+                                                         "part matter most, set it to 60. To rank on one part alone, "
+                                                         "such as the most congested airports, set the others to 0"
+                                                         )] = None,
     size: Annotated[Literal["all", "medium_large"], Field(description="medium_large drops small airports")] = "all",
     limit: Annotated[int, Field(ge=1, le=25, description="How many airports to return")] = 10,
 ) -> ToolResult:
@@ -234,7 +236,8 @@ def rank_airports(
 
     The score (0 to 100) combines full planes, added passengers by 2035, growth and congestion. Use it for "which
     airports", "best", "strong candidates" and "what if" questions. The recommendation is decided here, not by you. It
-    always uses the standard weights, so in a what-if only the score and the rank change.
+    always uses the standard weights, so in a what-if only the score and the rank change. An airport below the FAA's hub
+    threshold for its share of US boardings never gets a score or a rank. airport_metrics still shows its figures.
     """
     snap = load()
     us = snap.manifest["us_passengers"]

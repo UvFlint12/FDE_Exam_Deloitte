@@ -90,7 +90,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 
 ## 5. Which model
 
-**Rule, set before testing: use the cheapest model with no wrong figure, no wrong recommendation and no missing required caveat.** The test has 14 questions: the four samples, follow-ups, traps such as construction cost and Heathrow, prompt injection, and live delays. Each ran three times, at medium effort. The last question was added later, so only Sonnet answered it. Every answer is in `evals/results/`.
+**Rule, set before testing: use the cheapest model with no wrong figure, no wrong recommendation and no missing required caveat.** The comparison used 14 questions: the four samples, follow-ups, traps such as construction cost and Heathrow, prompt injection, and live delays. Each ran three times, at medium effort. The live-delay question was added later, so only Sonnet answered it. Every answer is in `evals/results/`.
 
 | Model | Price per 1M tokens (in / out) | Passed | Per answer | Median time | Problems |
 |---|---|---|---|---|---|
@@ -100,10 +100,12 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Missing limits (5), dropped Portland from New England (2) |
 | Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
 
+- **Final check: Sonnet passed 57 of 57 on the final code** (19 questions, three times each, $0.013 per answer, 5.0 s median).
+- **Questions from other AI models.** To avoid testing only what we thought of, ChatGPT and Gemini wrote 40 hard test cases. Sonnet invented no figure. It gave one wrong answer, about missing data, and a few weak ones, such as "Build at Orlando first". These are fixed, and five of the questions are now in the test.
 - **Sonnet is the default, and users can choose Opus in the chat.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor. The first question after a change costs more ($0.06 in one trial), because the new model reads the whole chat again.
 - **Not tested: Gemini 4 Carbon and Neon.** They need a paid Google account. Their list prices ($4 / $20 and $3 / $15) are above Sonnet's, so they were unlikely to win under this rule. They may still answer better.
 - **Barely tested: Gemini Helium**, because the free tier allows 20 requests a day. **Too slow on the free tier: Gemini 4 Hydrogen and Gemini 3.8 Flash**, at 121 and 36 seconds for one simple question.
-- **Limits of this test:** the checks are automatic, and the questions are few. The AI coding assistant that helped build this also read all 42 Sonnet answers in full, and a sample of Opus's. That is not an independent review. Only Sonnet ran on the final version of the code.
+- **Limits of this test:** the checks are automatic, and the questions are few. The AI coding assistant that helped build this also read all Sonnet answers in full, and a sample of Opus's. That is not an independent review. The other models did not run on the final version of the code.
 
 ## 6. Security
 
