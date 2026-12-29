@@ -53,6 +53,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .answer { margin: 0 0 1rem; max-width: 46rem; white-space: pre-line; overflow-wrap: anywhere; }
 .error { color: var(--alert); font-weight: 600; }
 .meta { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+.meta:empty { display: none; }
+.read { margin-bottom: 1rem; }
 details { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; margin-bottom: .75rem; }
 summary { padding: .7rem 1rem; cursor: pointer; font-weight: 600; border-radius: .75rem; }
 .body { padding: 0 1rem 1rem; font-size: .9rem; }
@@ -105,8 +107,10 @@ textarea {
   <label for="input">Your question</label>
   <div class="row">
     <textarea id="input" rows="1" maxlength="1000" autofocus></textarea>
+    <button type="button" id="mic" hidden>Speak</button>
     <button class="primary" id="send">Send</button>
   </div>
+  <p id="note" class="meta" role="status"></p>
 </form>
 
 <script>
@@ -164,6 +168,80 @@ function addEvidence(parent, e) {
   addList(body, "Assumptions", e.assumptions);
 }
 
+// ---------- voice, with the browser's own speech features ----------
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = Recognition && new Recognition();
+const VOICE_PROBLEMS = {
+  "aborted": "",
+  "no-speech": "No speech was heard. Please try again.",
+  "not-allowed": "The microphone is blocked. Allow it in your browser settings, or type your question.",
+};
+let listening = false;
+let reading = null;    // the button of the answer that is being read
+
+function stopReading() {
+  if (!reading) return;
+  reading.textContent = "Read aloud";
+  reading = null;
+  speechSynthesis.cancel();
+}
+
+function stopVoice() {
+  if (listening) recognition.abort();
+  stopReading();
+}
+
+function addReadAloud(parent, text) {
+  if (!window.speechSynthesis) return;
+  const button = add(parent, "button", "Read aloud", "read");
+  button.type = "button";
+  // Some voices skip a minus sign, and some browsers stop in the middle of a long text.
+  const sentences = text.replace(/(^|[\s(])-(?=\d)/g, "$1minus ").split(/(?<=[.:;])\s+|\n+/).filter(Boolean);
+  button.addEventListener("click", () => {
+    const stop = reading === button;
+    stopVoice();
+    if (stop) return;
+    reading = button;
+    button.textContent = "Stop reading";
+    button.spoken = sentences.map(sentence => {    // kept, or the browser may drop it before its end event
+      const u = new SpeechSynthesisUtterance(sentence);
+      u.lang = "en-US";
+      speechSynthesis.speak(u);
+      return u;
+    });
+    const mine = button.spoken;
+    mine.at(-1).onend = () => { if (reading === button && button.spoken === mine) stopReading(); };
+    for (const u of mine) u.onerror = mine.at(-1).onend;
+  });
+}
+
+if (recognition) {
+  recognition.lang = "en-US";
+  $("mic").hidden = false;
+  $("mic").addEventListener("click", () => {
+    if (listening) return recognition.stop();
+    stopReading();
+    $("note").textContent = "";
+    listening = true;
+    $("mic").textContent = "Stop";
+    recognition.start();
+  });
+  recognition.addEventListener("result", e => {
+    const heard = [...e.results].map(r => r[0].transcript).join(" ");
+    $("input").value = `${$("input").value} ${heard}`.trim().slice(0, $("input").maxLength);
+  });
+  recognition.addEventListener("error", e => {
+    $("note").textContent = VOICE_PROBLEMS[e.error]
+      ?? "Voice input does not work in this browser right now. Please type your question.";
+  });
+  recognition.addEventListener("end", () => {
+    listening = false;
+    $("mic").textContent = "Speak";
+    $("input").focus({ preventScroll: true });
+  });
+}
+addEventListener("pagehide", stopVoice);
+
 async function* readLines(response) {
   let rest = "";
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -177,6 +255,7 @@ async function* readLines(response) {
 }
 
 async function send(question) {
+  stopVoice();
   $("send").disabled = true;
   $("welcome").hidden = true;
   $("input").value = "";
@@ -212,6 +291,7 @@ async function send(question) {
   if (last.type === "error") {
     $("input").value ||= question;
   } else {
+    addReadAloud(turn, last.text);
     for (const e of last.evidence) addEvidence(turn, e);
     const cost = last.cost_usd == null ? "" : `, $${last.cost_usd.toFixed(3)}`;
     add(turn, "p", `Answered in ${last.seconds} s${cost}`, "meta");

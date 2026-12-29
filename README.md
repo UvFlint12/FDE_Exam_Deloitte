@@ -19,6 +19,8 @@ uv run python -m app.server
 
 Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing else needs downloading. Only questions about delays right now call the FAA.
 
+**Voice.** "Speak" writes your spoken question in the box, so you can correct it before you send it. "Read aloud" speaks an answer. Both use the browser's own speech features and are hidden where a browser lacks them. Some browsers, such as Chrome, send the recording to their own vendor to turn it into text, so do not speak confidential information.
+
 An answer takes about 5 seconds and costs 1 to 2 cents. Set a spending limit in your Anthropic account before you share the app with anyone.
 
 ## Sample answers
