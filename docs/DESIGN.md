@@ -23,7 +23,7 @@ All are public and need no key. Except for live status, every answer uses the sa
 
 ## 2. Scoring
 
-**Who is ranked:** the 147 airports with at least 0.05% of US boardings, the FAA's threshold for a hub. Smaller ones can be looked up but not ranked, because a few flights can swing their figures. The analyst can also ask for medium and large airports only.
+**Who is ranked:** the 147 airports with at least 0.05% of US boardings, the FAA's threshold for a hub. Smaller ones can be looked up but not ranked, because a few flights can swing their figures. For a region such as the Midwest, Claude picks the states, and the page lists them. The analyst can also ask for medium and large airports only.
 
 **Opportunity score, 0 to 100.** Each part is the airport's percentile among ranked airports. The score is their weighted average.
 
@@ -100,8 +100,8 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Missing limits (5), dropped Portland from New England (2) |
 | Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
 
-- **Final check: Sonnet passed 57 of 57 on the final code** (19 questions, three times each, $0.013 per answer, 5.0 s median).
-- **Questions from other AI models.** To avoid testing only what we thought of, ChatGPT and Gemini wrote 40 hard test cases. Sonnet invented no figure. It gave one wrong answer, about missing data, and a few weak ones, such as "Build at Orlando first". These are fixed, and five of the questions are now in the test.
+- **Final check: Sonnet passed 60 of 60 on the final code** (20 questions, three times each, $0.013 per answer, 4.9 s median).
+- **Questions from other AI models.** To avoid testing only what we thought of, ChatGPT, Gemini and DeepSeek wrote 60 hard test cases. Sonnet invented no figure. It gave one wrong answer, about missing data, and a few weak ones, such as "Build at Orlando first". Our own check also blocked one correct answer. These are fixed, and six of the questions are now in the test.
 - **Sonnet is the default, and users can choose Opus in the chat.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor. The first question after a change costs more ($0.06 in one trial), because the new model reads the whole chat again.
 - **Not tested: Gemini 4 Carbon and Neon.** They need a paid Google account. Their list prices ($4 / $20 and $3 / $15) are above Sonnet's, so they were unlikely to win under this rule. They may still answer better.
 - **Barely tested: Gemini Helium**, because the free tier allows 20 requests a day. **Too slow on the free tier: Gemini 4 Hydrogen and Gemini 3.8 Flash**, at 121 and 36 seconds for one simple question.

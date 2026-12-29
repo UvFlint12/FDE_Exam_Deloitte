@@ -101,5 +101,10 @@
    "tools": [],
    "must_include": ["can't|cannot|can not|won't|not ranked|never", "threshold|minimum|share|below|less than"],
    "must_not": ["score (of|is|would be) \\d"],
-   "caveat": []}
+   "caveat": []},
+  {"id": "swap_airport",
+   "turns": ["Compare Seattle, Portland and Boise.", "Now drop Boise and add Spokane."],
+   "tools": ["airport_metrics|rank_airports.*"],
+   "must_include": ["Seattle|SEA", "Portland|PDX", "Spokane|GEG", "candidate"],
+   "caveat": ["infer|projection|forecast|cost"]}
 ]

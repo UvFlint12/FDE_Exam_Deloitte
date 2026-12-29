@@ -102,7 +102,7 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 | Task | Command | Needs |
 |---|---|---|
 | Unit tests | `uv run pytest` | No key |
-| Evaluation, 19 questions | `uv run python -m evals.run` | API key, about $0.40 |
+| Evaluation, 20 questions | `uv run python -m evals.run` | API key, about $0.40 |
 | Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $2 |
 | Rebuild the data | `uv run python scripts/refresh_data.py` | About 400 MB of downloads |
 

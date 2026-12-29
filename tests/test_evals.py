@@ -61,7 +61,11 @@ def test_tool_input_can_be_required():
     "Providence is a strong candidate.", 'PVD is rated "Not a candidate now".', "Orlando is a possible candidate.",
     'Rated "Strong candidate": Orlando, FL (MCO); Providence, RI (PVD).', "Boston is the strongest candidate.",
     'Orlando leads, and Providence is rated "Strong candidate".',
-    'Providence is a "Strong candidate" and Orlando a "Possible candidate".'])
+    'Providence is a "Strong candidate" and Orlando a "Possible candidate".',
+    'With Orlando in place of Boston, Providence is now a "Strong candidate".',
+    'For Orlando and Providence, the rating is "Strong candidate".',
+    "The strong candidates are Orlando, but also Providence.",
+    'For the region, Providence, RI (PVD) and Orlando, FL (MCO) are each rated "Strong candidate".'])
 def test_wrong_recommendation_is_found(text):
     problems = check(CASE, events(f"{GOOD}\n{text}"))
     assert len(problems) == 1 and "code says" in problems[0]
@@ -76,7 +80,10 @@ def test_wrong_recommendation_is_found(text):
     'Orlando leads (rank 1, "Strong candidate"), then Providence (rank 2, growth +7.6%).',
     'Strong candidate: Orlando, FL (MCO); possible candidate: Providence, RI (PVD).',
     "Boston has the best case, and Providence is the next possible candidate.",
-    'Strong candidates: St. Orlando, FL (MCO), and "Possible candidate" is Providence, RI (PVD).'])
+    'Strong candidates: St. Orlando, FL (MCO), and "Possible candidate" is Providence, RI (PVD).',
+    'It is rated "Strong candidate", although Providence, RI (PVD) scores higher.',
+    'With Boston in place of Providence, Orlando, FL (MCO) is still the most promising: "Strong candidate".',
+    'For Boston, Providence and Orlando, Orlando is the most promising: "Strong candidate".'])
 def test_right_recommendation_is_accepted(text):
     assert check(CASE, events(f"{GOOD}\n{text}")) == []
 

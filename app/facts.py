@@ -18,6 +18,8 @@ LABELS = {    # recommendation by the code: how an answer may word it
 NEGATION = re.compile(r"(\b(no|not|none|neither|nor|never|without|short of|rather than|instead of)\b|n['’]t\b)"
                       r"[^.;:\n]{0,60}$", re.I)
 VERB = re.compile(r"\b(is|are|was|were|has|have|had|leads?|ranks?|scores?|comes?)\b", re.I)
+CONTRAST = re.compile(r"\b(although|though|while|whereas|but(?! also)|yet)\b", re.I)
+INTRO = re.compile(r"\W*(with|for|of|among|between|without|unlike)\b", re.I)
 
 
 def wrong_labels(text: str, labels: list[list[str]]) -> list[str]:
@@ -26,18 +28,24 @@ def wrong_labels(text: str, labels: list[list[str]]) -> list[str]:
     for name, label in labels:    # by code and by city; a what-if can give two labels
         for key in (name[-4:-1], name.split(",")[0]):
             known.setdefault(key, set()).add(label)
+    airport = rf"({'|'.join(map(re.escape, known))})(, [A-Z]{{2}})?( \([A-Z]{{3}}\))?"
     for sentence in re.split(r"(?<=[.!?])(?<!\bSt\.)\s+|\n+", text):
         # Blank out "not on its own": its "not" does not negate the words after it.
         rest = re.sub("not on its own|not a candidate now", lambda m: " " * len(m[0]), sentence, flags=re.I)
         said = sorted((m.start(), label) for label, words in LABELS.items()
                       for m in re.finditer(words, sentence if label.startswith("Not") else rest, re.I)
                       if label.startswith("Not") or not NEGATION.search(rest[:m.start()]))
-        found = {name: m.start() for name in known if (m := re.search(rf"\b{re.escape(name)}\b", sentence))}
+        # "With Spokane in place of Boise, Portland is a strong candidate": only Portland, the subject, has the label.
+        subject = INTRO.match(sentence) and re.search(rf"\b({airport} and )?{airport} {VERB.pattern}", sentence)
+        start = subject.start() if subject else 0
+        found = {name: m.start() for name in known
+                 if (m := re.compile(rf"\b{re.escape(name)}\b").search(sentence, start))}
         for name, place in found.items():
             # "Boston has a strong case, and Portland is a possible candidate": the label is Portland's.
             end = min((p for p in found.values() if p > place and VERB.search(sentence[place:p])),
                       default=len(sentence))
-            before = [label for at, label in said if at < place]
+            # "It is a strong candidate, although Seattle scores higher": the label is not Seattle's.
+            before = [label for at, label in said if at < place and not CONTRAST.search(sentence[at:place])]
             claimed = set([label for at, label in said if place < at < end][:1])
             if before and said[0][0] < min(found.values()):    # "Strong candidates: Orlando, Denver"
                 claimed.add(before[-1])

@@ -225,3 +225,16 @@ def test_one_flight_a_day_is_singular_and_flights_are_not_a_position():
     assert [tools.per_day(n) for n in (.2, 1.4, 5.0)] == ["under 1 flight a day", "1 flight a day", "5 flights a day"]
     low = r["table"]["rows"][0]
     assert "flights a day" in r["table"]["rows"][2][1] and low[2:] == ["-", "-"]
+
+
+def test_ranking_names_its_states_and_the_size_of_the_group():
+    r = call("rank_airports", states=["co", "UT"])
+    assert r["facts"]["states"] == "CO, UT" and any("[[states]]" in t for t in r["assumptions"])
+    assert r["facts"]["DEN.rank_range"] == f"number 1 of {r['facts']['compared_count']} under every weighting tested"
+    whole = call("rank_airports")
+    assert "states" not in whole["facts"] and not any("[[states]]" in t for t in whole["assumptions"])
+    assert re.fullmatch(r"between \d+ and \d+ of 147 as the weights change", whole["facts"]["MCO.rank_range"])
+
+
+def test_unmet_demand_names_the_shape_of_the_distribution():
+    assert any("normal distribution" in t for t in call("unmet_demand", airport="MCO")["assumptions"])

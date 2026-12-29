@@ -280,8 +280,9 @@ def rank_airports(
         r = ranks.loc[code]
         facts |= airport_facts(code, scored, names)
         facts[f"{code}.rank"] = f"{r['rank']} of {len(pool)}{BY_SCORE}"
-        facts[f"{code}.rank_range"] = (f"number {r.best} under every weighting tested" if r.best == r.worst
-                                       else f"between {r.best} and {r.worst} as the weights change")
+        facts[f"{code}.rank_range"] = (f"number {r.best} of {len(pool)} under every weighting tested"
+                                       if r.best == r.worst else
+                                       f"between {r.best} and {r.worst} of {len(pool)} as the weights change")
         if changed:
             facts[f"{code}.score_change"] = difference(scored.score[code], standard_scores().score[code], "points",
                                                        "with the standard weights")
@@ -294,6 +295,10 @@ def rank_airports(
               "partial_data": "; ".join(place(c) for c in [*pool.index[pool.partial], *no_data]) or "none"}
     facts |= {f"weight.{k}": f"{v:g}%" for k, v in used.items()}
 
+    region = []
+    if states:    # the model turns a region into states, so the page shows which ones it chose
+        facts["states"] = ", ".join(wanted)
+        region = ["Region: airports in [[states]]."]
     notes, more = notes_on_airports([*shown.index, *left_out], scored)
     facts |= more | {f"{c}.name": place(c) for c in left_out + no_data}
     caveats = [TERMINAL_CAVEAT, *notes,
@@ -321,7 +326,7 @@ def rank_airports(
             row.insert(2, f"{gap:+d}" if gap else "0")
     return finish(
         f"Ranked {len(pool)} airports", facts, columns, rows, [TRAFFIC, DELAYS, FORECAST],
-        SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
+        region + SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
                              "Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
                              "boardings. Weights: [[weights]].",
                              "The rank range shows the best and worst rank when each weight in turn is lowered or "
@@ -467,8 +472,8 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
           f"{facts[f'{code}.share_{case}']} of those carried", "-", "-"] for case in VARIATION]
         + evidence + [["Other limit", row.limit_text, "-", "-"]],
         [TRAFFIC, DELAYS],
-        ["Daily demand on each route is assumed to vary around an average. From how full the planes were, the model "
-         "solves for the demand that did not fit.",
+        ["Daily demand on each route is assumed to vary around an average, as a normal distribution (a bell curve). "
+         "From how full the planes were, the model solves for the demand that did not fit.",
          "The low, middle and high cases assume that daily demand varies by [[variation_low]], [[variation_middle]] "
          "and [[variation_high]] around its average.",
          "Typical means the middle value of all ranked airports.", ATC_ASSUMPTION],
