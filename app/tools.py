@@ -248,8 +248,8 @@ def rank_airports(
         r = ranks.loc[code]
         facts |= airport_facts(code, scored, names)
         facts[f"{code}.rank"] = f"{r['rank']} of {len(pool)}"
-        facts[f"{code}.rank_range"] = (f"{r.best} under every weighting tested" if r.best == r.worst
-                                       else f"{r.best} to {r.worst}")
+        facts[f"{code}.rank_range"] = (f"number {r.best} under every weighting tested" if r.best == r.worst
+                                       else f"between {r.best} and {r.worst} as the weights change")
     for text, key in GROUPS.items():
         facts[f"group.{key}"] = "; ".join(place(c) for c in shown.index[shown.recommendation == text]) or "none"
     facts |= {"compared_count": str(len(pool)), "shown_count": str(len(shown)), "ranked_count": str(len(scored)),
