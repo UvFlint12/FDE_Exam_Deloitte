@@ -11,129 +11,204 @@ document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? "d
 <style>
 :root {
   color-scheme: dark;
-  --bg: light-dark(#f8fafc, #0b1220);
-  --card: light-dark(#ffffff, #131c2e);
-  --text: light-dark(#0f172a, #e2e8f0);
-  --muted: light-dark(#475569, #a3b1c6);
-  --line: light-dark(#dde3ea, #2a3852);
-  --control: light-dark(#64748b, #7c8ba5);
-  --primary: light-dark(#1e3a5f, #8db4e8);
-  --on-primary: light-dark(#ffffff, #0b1220);
+  --bg: light-dark(#f5f7f4, #0a0c0b);
+  --card: light-dark(#ffffff, #121614);
+  --raised: light-dark(#e9eee7, #1c2320);
+  --text: light-dark(#121713, #eaf0ec);
+  --muted: light-dark(#4b574e, #9fada4);
+  --line: light-dark(#dbe2d9, #28312c);
+  --control: light-dark(#677468, #6f7f76);
+  --primary: light-dark(#36700f, #97d35a);
+  --on-primary: light-dark(#ffffff, #0b1404);
+  --bar: light-dark(#4c8f1f, #7ab840);
+  --good: light-dark(#0a7a2c, #4cc46b);
+  --warn: light-dark(#9a5b00, #f2b23e);
   --alert: light-dark(#b42318, #ff9c8f);
+  --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  scroll-padding-bottom: 10rem;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
   background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, sans-serif;
 }
-header, main, form { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .75rem; }
-h1 { font-size: 1.05rem; margin: 0 auto 0 0; }
-header button { white-space: nowrap; }
-@media (max-width: 30rem) { header { gap: .5rem; } header button { padding-inline: .5rem; } }
-h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; text-wrap: balance; }
-main { flex: 1; padding-block: 1rem 2rem; }
-button {
-  font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--control);
-  border-radius: .5rem; padding: .6rem 1rem; min-height: 44px; cursor: pointer;
-}
-button:hover:not(:disabled) { border-color: var(--primary); }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
 button:disabled { opacity: .55; cursor: not-allowed; }
-.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-#welcome { padding-block: 8vh 1rem; }
-#welcome p { color: var(--muted); max-width: 42rem; margin: 0 0 1.5rem; }
-#samples { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-#samples button { text-align: left; }
-.turn { margin-bottom: 2rem; scroll-margin-top: 1rem; }
-.question {
-  width: fit-content; max-width: 85%; margin: 0 0 1rem auto; padding: .6rem 1rem; border-radius: 1rem 1rem .25rem 1rem;
-  background: var(--primary); color: var(--on-primary); white-space: pre-wrap; overflow-wrap: anywhere;
+a { color: var(--primary); }
+svg {
+  width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
+.wide { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: 1.25rem; }
+.meta { color: var(--muted); font-size: .85rem; margin: 0; }
+.meta:empty { display: none; }
+.quiet {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; min-width: 44px;
+  padding: 0 .8rem; background: none; border: 0; border-radius: .6rem; color: var(--muted); white-space: nowrap;
+}
+.quiet:hover { background: var(--raised); color: var(--text); }
+.bar { display: inline-block; width: 4rem; height: .4rem; border-radius: 1rem; overflow: hidden; background: color-mix(in srgb, var(--bar) 22%, transparent); }
+.bar i { display: block; height: 100%; border-radius: 0 1rem 1rem 0; background: var(--bar); }
+
+header { border-bottom: 1px solid var(--line); }
+header .wide { display: flex; align-items: center; gap: .5rem; padding-block: .6rem; }
+.logo { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .55rem; background: var(--primary); color: var(--on-primary); }
+h1 { font-size: 1rem; margin: 0 auto 0 .35rem; }
+main { flex: 1; padding-block: 1.5rem 2rem; }
+
+#welcome { padding-top: 12vh; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 .75rem; max-width: 20ch; text-wrap: balance; }
+#welcome > p { color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+#samples { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+#samples button { display: flex; flex-direction: column; gap: .2rem; text-align: left; padding: .9rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; }
+#samples button:hover { border-color: var(--primary); background: var(--raised); }
+#samples small { color: var(--primary); font-weight: 600; font-size: .8rem; }
+
+.turn { margin-bottom: 2rem; scroll-margin-top: 1rem; }
+.turn + .turn { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.question { margin: 0 0 1.25rem; padding-left: .8rem; border-left: 3px solid var(--primary); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
 .steps { list-style: none; margin: 0 0 .75rem; padding: 0; color: var(--muted); font-size: .9rem; }
-.steps li::before { content: "✓ "; }
+.steps li::before { content: "✓ "; color: var(--good); }
 .steps .waiting::before { content: ""; }
 .waiting { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
-.answer { margin: 0 0 1rem; max-width: 46rem; white-space: pre-line; overflow-wrap: anywhere; }
+.answer { margin: 0; max-width: 44rem; white-space: pre-line; overflow-wrap: anywhere; }
+.lead { font-size: 1.2rem; line-height: 1.45; font-weight: 600; letter-spacing: -.01em; margin-bottom: 1rem; }
 .error { color: var(--alert); font-weight: 600; }
-.meta { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
-.meta:empty { display: none; }
-.read { margin-bottom: 1rem; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; margin-bottom: .75rem; }
-summary { padding: .7rem 1rem; cursor: pointer; font-weight: 600; border-radius: .75rem; }
-.body { padding: 0 1rem 1rem; font-size: .9rem; }
-.body h3 { font-size: .9rem; margin: 1rem 0 .25rem; }
-.body ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
-.body p { margin: .75rem 0 0; color: var(--muted); }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { padding: .45rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; margin-block: .75rem 1rem; }
+.under .quiet { margin-left: -.8rem; font-size: .85rem; }
+/* The answer and its evidence side by side, so each claim sits next to its proof. */
+@media (min-width: 64rem) {
+  .turn:has(.proof) { display: grid; grid-template-columns: minmax(22rem, 5fr) minmax(0, 8fr); column-gap: 2.25rem; align-items: start; }
+  .question { grid-column: 1 / -1; }
+}
+
+details { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; margin-bottom: .75rem; overflow: hidden; }
+/* The airport board. A real one is dark in daylight too, so it stays dark in light mode. */
+summary, .scroll { color-scheme: dark; background: var(--card); color: var(--text); }
+summary, thead th { font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+summary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; padding: .7rem 1rem; cursor: pointer; font-weight: 600; font-size: .95rem; }
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible, .scroll:focus-visible { outline-offset: -3px; }
+summary small { margin-left: auto; color: var(--muted); font-weight: 400; }
+summary svg { vertical-align: middle; }
+details[open] summary svg { transform: rotate(180deg); }
+/* Three flaps drawn behind one word, so it is still read and copied as "BOS". One flap is 2.1ch wide. */
+.code {
+  display: inline-block; width: calc(6.3ch - 2px); margin-right: .25rem; padding-left: calc(.55ch - 1px); overflow: hidden; vertical-align: middle;
+  font: 700 1rem/1.75rem var(--mono); letter-spacing: 1.1ch; white-space: nowrap; color: #f5f1e6;
+  background: linear-gradient(transparent 48%, #0a0c0b 48% 52%, transparent 52%), repeating-linear-gradient(90deg, #2d3531 0 calc(2.1ch - 2px), transparent 0 2.1ch);
+}
+.scroll { overflow-x: auto; border-top: 1px solid var(--line); }
+/* Always visible, because macOS hides scroll bars and the ranking has more columns than fit. */
+.scroll::-webkit-scrollbar { height: .7rem; }
+.scroll::-webkit-scrollbar-thumb { background: var(--control); border: .2rem solid var(--card); border-radius: 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.4; }
+th, td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 tbody tr:last-child > * { border-bottom: 0; }
-thead th { color: var(--muted); font-weight: 600; vertical-align: bottom; }
-tr > :first-child { position: sticky; left: 0; background: var(--card); min-width: 8rem; font-weight: 600; }
-td { white-space: nowrap; }
-td.long { white-space: normal; min-width: 14rem; }
-a { color: var(--primary); }
-form { position: sticky; bottom: 0; background: var(--bg); padding-block: .75rem 1rem; border-top: 1px solid var(--line); }
-form label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .3rem; }
-.row { display: flex; gap: .6rem; align-items: flex-end; }
-.above { justify-content: space-between; }
-select {
-  font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--control);
-  border-radius: .5rem; padding: .3rem .5rem; min-height: 44px;
-}
-#warning { margin: 0 0 .5rem; }
-textarea {
-  flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--card); resize: none;
-  border: 1px solid var(--control); border-radius: .5rem; padding: .6rem .8rem;
-  field-sizing: content; min-height: 44px; max-height: 10rem;
-}
+thead th { color: var(--muted); font-weight: 500; font-size: .75rem; vertical-align: bottom; white-space: normal; min-width: 5rem; }
+thead .code { display: block; margin-bottom: .25rem; }
+tr > :first-child { position: sticky; left: 0; background: var(--card); }
+tbody th { font-weight: 600; }
+tbody tr:hover > * { background: var(--raised); }
+td { font-family: var(--mono); font-size: .82rem; }
+td.long { white-space: normal; min-width: 14rem; font: inherit; }
+td .bar { margin-left: .6rem; }
+.verdict { display: flex; gap: .4rem; }
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+.maybe, .no { color: var(--muted); }
+.body { padding: .9rem 1rem 1rem; font-size: .875rem; color: var(--muted); }
+.body h3 { font-size: .875rem; color: var(--text); margin: .75rem 0 .25rem; }
+.body ul { margin: 0; padding-left: 1.1rem; }
+.body p { margin: 0; }
+
+form { position: sticky; bottom: 0; z-index: 1; padding-block: 1.25rem 1rem; background: linear-gradient(transparent, var(--bg) 1.25rem); }
+form > div { max-width: 60rem; margin-inline: auto; }
+.box { background: var(--card); border: 1px solid var(--control); border-radius: 1.1rem; padding: .6rem .6rem .5rem 1rem; }
+.box:has(textarea:focus-visible) { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.box label { display: block; font-size: .8rem; color: var(--muted); }
+textarea { display: block; width: 100%; background: none; border: 0; resize: none; padding: .15rem 0 .25rem; field-sizing: content; max-height: 10rem; }
+textarea:focus-visible { outline: 0; }    /* the box around it shows the focus */
+textarea::placeholder { color: var(--muted); opacity: 1; }
+.tools { display: flex; align-items: center; gap: .35rem; }
+select { background: var(--card); color: var(--muted); border: 0; border-radius: .6rem; min-height: 44px; margin: 0 auto 0 -.25rem; }
+#budget .bar { height: .3rem; margin-left: .5rem; vertical-align: middle; }
+.go { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: .8rem; background: var(--primary); color: var(--on-primary); }
+#note { padding: .4rem 1rem 0; }
+.listening { color: var(--alert); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 34rem) {
+  header .quiet span, .tools .quiet span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #welcome { padding-top: 3vh; }
+  .tools { flex-wrap: wrap; }
+  #budget { order: -1; flex-basis: 100%; }
+  summary small { margin-left: 0; }
+  th, td { padding: .5rem .6rem; }
+  tbody .code { display: block; margin-bottom: .2rem; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Airport Investment Agent</h1>
-  <button type="button" id="theme">Dark mode</button>
-  <button type="button" id="restart">New chat</button>
-</header>
+<svg hidden>
+  <symbol id="i-runway" viewBox="0 0 24 24"><path d="M7 21 10.5 3M17 21 13.5 3M12 17v3M12 11v2.5M12 6v1.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-good" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-maybe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
 
-<main>
+<header><div class="wide">
+  <span class="logo"><svg aria-hidden="true"><use href="#i-runway"/></svg></span>
+  <h1>Airport Investment Agent</h1>
+  <button type="button" id="theme" class="quiet"></button>
+  <button type="button" id="restart" class="quiet"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>New chat</span></button>
+</div></header>
+
+<main class="wide">
   <section id="welcome">
     <h2>Which US airports are worth a closer look?</h2>
-    <p>Ask about terminal investment, congestion, long-haul flights or unmet demand. Every figure is calculated by code
-      from public BTS and FAA data. The language model only explains it.</p>
+    <p>Every figure is calculated by code from public BTS and FAA data. The language model only explains it.</p>
     <div id="samples">
-      <button type="button">Which airports in New England are strong candidates for terminal expansion?</button>
-      <button type="button">Compare LA and Santa Ana airport congestion levels.</button>
-      <button type="button">What is the percentage of long haul flights out of Anchorage airport?</button>
-      <button type="button">What is the unmet flight demand in SFO airport and why?</button>
+      <button type="button"><small>Expansion candidates</small><span>Which airports in New England are strong candidates for terminal expansion?</span></button>
+      <button type="button"><small>Congestion</small><span>Compare LA and Santa Ana airport congestion levels.</span></button>
+      <button type="button"><small>Long haul</small><span>What is the percentage of long haul flights out of Anchorage airport?</span></button>
+      <button type="button"><small>Unmet demand</small><span>What is the unmet flight demand in SFO airport and why?</span></button>
     </div>
   </section>
   <div id="chat"></div>
   <div id="live" class="hidden" aria-live="polite"></div>
 </main>
 
-<form id="form">
-  <div class="row above">
+<form id="form" class="wide"><div>
+  <div class="box">
     <label for="input">Your question</label>
-    <label>Model
-      <select id="model" autocomplete="off">
+    <textarea id="input" rows="1" maxlength="1000" placeholder="For example: what if growth matters most?" autofocus></textarea>
+    <p id="warning" class="meta" role="status"></p>
+    <div class="tools">
+      <select id="model" aria-label="Model" autocomplete="off">
         <option value="claude-sonnet-5-6">Sonnet 5.6 (default)</option>
         <option value="claude-opus-5-6">Opus 5.6</option>
       </select>
-    </label>
-  </div>
-  <p id="warning" class="meta" role="status"></p>
-  <div class="row">
-    <textarea id="input" rows="1" maxlength="1000" autofocus></textarea>
-    <button type="button" id="mic" hidden>Speak</button>
-    <button class="primary" id="send">Send</button>
+      <span id="budget" class="meta"></span>
+      <button type="button" id="mic" class="quiet" hidden></button>
+      <button id="send" class="go" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+    </div>
   </div>
   <p id="note" class="meta" role="status"></p>
-</form>
+</div></form>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -148,6 +223,53 @@ function add(parent, tag, text = "", className = "") {
   return el;
 }
 
+function addIcon(parent, name) {
+  const [svg, use] = ["svg", "use"].map(tag => document.createElementNS("http://www.w3.org/2000/svg", tag));
+  use.setAttribute("href", `#i-${name}`);
+  svg.setAttribute("class", name);
+  svg.setAttribute("aria-hidden", "true");
+  svg.append(use);
+  parent.append(svg);
+}
+
+function setLabel(button, icon, text) {
+  button.textContent = "";
+  addIcon(button, icon);
+  add(button, "span", text);
+}
+
+function addBar(parent, percent) {
+  add(add(parent, "span", "", "bar"), "i").style.width = `${percent}%`;
+}
+
+// "Boston, MA (BOS)" becomes BOS on flaps and then the city, as on an airport board.
+function addPlace(parent, text) {
+  const [, city, code] = text.match(/^(.+) \(([A-Z]{3})\)$/) ?? [];
+  if (code) add(parent, "span", code, "code");
+  parent.append(code ? ` ${city}` : text);
+}
+
+// The labels come from app/scoring.py. The triangle means that another limit stands in the way.
+const VERDICTS = {
+  "Strong candidate": "good",
+  "Strong demand, solve the other limit first": "warn",
+  "Possible candidate": "maybe",
+  "Not on its own": "warn",
+  "Not a candidate now": "no",
+};
+
+function addCell(tr, column, text) {
+  const td = add(tr, "td", "", text.length > 30 ? "long" : "");
+  if (VERDICTS[text]) {
+    const verdict = add(td, "span", "", "verdict");
+    addIcon(verdict, VERDICTS[text]);
+    add(verdict, "span", text);
+    return;
+  }
+  td.textContent = text;
+  if (/^\d+ out of 100$/.test(text) || column === "Score" && /^\d+$/.test(text)) addBar(td, parseInt(text));
+}
+
 function addList(parent, title, items) {
   if (!items.length) return;
   add(parent, "h3", title);
@@ -158,26 +280,36 @@ function addList(parent, title, items) {
 function addEvidence(parent, e) {
   const details = add(parent, "details");
   details.open = true;
-  add(details, "summary", `Evidence: ${e.step}`);
-  const body = add(details, "div", "", "body");
+  const summary = add(details, "summary");
+  const title = add(summary, "span", "Evidence: ");
+  // Every second part is an airport code, because split() keeps what the brackets match.
+  e.step.replaceAll(", ", " ").split(/\b(?!FAA)([A-Z]{3})\b/).forEach((part, i) => add(title, "span", part, i % 2 ? "code" : ""));
+  addIcon(add(summary, "small", `${e.period} `), "down");
 
-  const scroll = add(body, "div", "", "scroll");
+  const scroll = add(details, "div", "", "scroll");
   scroll.tabIndex = 0;
   scroll.setAttribute("role", "region");
   scroll.setAttribute("aria-label", `Table: ${e.step}`);
   const table = add(scroll, "table");
   const head = add(add(table, "thead"), "tr");
-  for (const column of e.table.columns) add(head, "th", column).scope = "col";
+  for (const column of e.table.columns) {
+    const th = add(head, "th");
+    th.scope = "col";
+    addPlace(th, column);
+  }
   const rows = add(table, "tbody");
   for (const row of e.table.rows) {
     const tr = add(rows, "tr");
     row.forEach((cell, i) => {
-      if (i === 0) add(tr, "th", cell).scope = "row";
-      else add(tr, "td", cell, cell.length > 30 ? "long" : "");
+      if (i) return addCell(tr, e.table.columns[i], cell);
+      const th = add(tr, "th");
+      th.scope = "row";
+      addPlace(th, cell);
     });
   }
 
-  const about = add(body, "p", `Period: ${e.period}. Sources: `);
+  const body = add(details, "div", "", "body");
+  const about = add(body, "p", "Sources: ");
   e.sources.forEach((s, i) => {
     if (i) about.append(", ");
     if (!s.url.startsWith("https://")) return about.append(s.name);
@@ -203,7 +335,7 @@ let reading = null;    // the button of the answer that is being read
 
 function stopReading() {
   if (!reading) return;
-  reading.textContent = "Read aloud";
+  setLabel(reading, "sound", "Read aloud");
   reading = null;
   speechSynthesis.cancel();
 }
@@ -215,8 +347,9 @@ function stopVoice() {
 
 function addReadAloud(parent, text) {
   if (!window.speechSynthesis) return;
-  const button = add(parent, "button", "Read aloud", "read");
+  const button = add(parent, "button", "", "quiet");
   button.type = "button";
+  setLabel(button, "sound", "Read aloud");
   // Some voices skip a minus sign, and some browsers stop in the middle of a long text.
   const sentences = text.replace(/(^|[\s(])-(?=\d)/g, "$1minus ").split(/(?<=[.:;])\s+|\n+/).filter(Boolean);
   button.addEventListener("click", () => {
@@ -224,7 +357,7 @@ function addReadAloud(parent, text) {
     stopVoice();
     if (stop) return;
     reading = button;
-    button.textContent = "Stop reading";
+    setLabel(button, "stop", "Stop reading");
     button.spoken = sentences.map(sentence => {    // kept, or the browser may drop it before its end event
       const u = new SpeechSynthesisUtterance(sentence);
       u.lang = "en-US";
@@ -240,12 +373,14 @@ function addReadAloud(parent, text) {
 if (recognition) {
   recognition.lang = "en-US";
   $("mic").hidden = false;
+  setLabel($("mic"), "mic", "Speak");
   $("mic").addEventListener("click", () => {
     if (listening) return recognition.stop();
     stopReading();
     $("note").textContent = "";
     listening = true;
-    $("mic").textContent = "Stop";
+    setLabel($("mic"), "stop", "Stop");
+    $("mic").classList.add("listening");
     recognition.start();
   });
   recognition.addEventListener("result", e => {
@@ -258,7 +393,8 @@ if (recognition) {
   });
   recognition.addEventListener("end", () => {
     listening = false;
-    $("mic").textContent = "Speak";
+    setLabel($("mic"), "mic", "Speak");
+    $("mic").classList.remove("listening");
     $("input").focus({ preventScroll: true });
   });
 }
@@ -284,7 +420,8 @@ async function send(question) {
   const model = $("model").selectedOptions[0];
   const turn = add($("chat"), "article", "", "turn");
   add(turn, "p", question, "question");
-  const steps = add(turn, "ul", "", "steps");
+  const say = add(turn, "div");
+  const steps = add(say, "ul", "", "steps");
   const waiting = add(steps, "li", "Working on it…", "waiting");
   turn.scrollIntoView({ block: "start" });
 
@@ -309,17 +446,27 @@ async function send(question) {
   last ??= { type: "error", text: "The connection to the server was lost. Check that it is running and send again." };
 
   waiting.remove();
-  add(turn, "p", last.text, last.type === "error" ? "answer error" : "answer");
   $("live").textContent = last.text;
   if (last.type === "error") {
+    add(say, "p", last.text, "answer error");
     $("input").value ||= question;
   } else {
-    addReadAloud(turn, last.text);
-    for (const e of last.evidence) addEvidence(turn, e);
+    // The first paragraph is the verdict, so it stands out, unless it is long.
+    const end = last.text.indexOf("\n\n");
+    const lead = end > 0 && end <= 300 ? end : 0;
+    if (lead) add(say, "p", last.text.slice(0, lead), "answer lead");
+    add(say, "p", last.text.slice(lead).trim(), "answer");
+    const under = add(say, "div", "", "under");
+    addReadAloud(under, last.text);
     const cost = last.cost_usd == null ? "" : `, $${last.cost_usd.toFixed(3)}`;
     const name = model.textContent.replace(" (default)", "");
-    const used = `Used today: $${last.used_usd.toFixed(2)} of $${last.budget_usd.toFixed(2)}`;
-    add(turn, "p", `Answered by ${name} in ${last.seconds} s${cost}. ${used}`, "meta");
+    add(under, "p", `${name}, ${last.seconds} s${cost}`, "meta");
+    $("budget").textContent = `Used today: $${last.used_usd.toFixed(2)} of $${last.budget_usd.toFixed(2)}`;
+    addBar($("budget"), Math.min(100, 100 * last.used_usd / last.budget_usd));
+    if (last.evidence.length) {
+      const proof = add(turn, "div", "", "proof");
+      for (const e of last.evidence) addEvidence(proof, e);
+    }
   }
   turn.scrollIntoView({ block: "start" });
   $("send").disabled = false;
@@ -337,7 +484,7 @@ $("input").addEventListener("keydown", e => {
     $("form").requestSubmit();
   }
 });
-for (const button of $("samples").children) button.addEventListener("click", () => send(button.textContent));
+for (const button of $("samples").children) button.addEventListener("click", () => send(button.lastChild.textContent));
 $("model").addEventListener("change", () => {
   $("warning").textContent = $("model").selectedIndex === 0 ? ""
     : "Opus 5.6 costs about 1.4 times as much per question, and more right after a change, because it reads the whole chat again. Your daily budget runs out sooner.";
@@ -347,7 +494,7 @@ $("restart").addEventListener("click", () => location.reload());
 // The page is dark until the user chooses light.
 const root = document.documentElement;
 const isDark = () => root.style.colorScheme !== "light";
-const nameTheme = () => { $("theme").textContent = isDark() ? "Light mode" : "Dark mode"; };
+const nameTheme = () => isDark() ? setLabel($("theme"), "sun", "Light mode") : setLabel($("theme"), "moon", "Dark mode");
 $("theme").addEventListener("click", () => {
   root.style.colorScheme = isDark() ? "light" : "dark";
   nameTheme();

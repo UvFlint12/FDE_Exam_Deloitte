@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from app import agent
 from app.agent import DEFAULT_MODEL
 from app.server import PAGE, create_app
+from app.tools import GROUPS
 from tests.test_agent import FakeModel
 
 
@@ -86,6 +87,11 @@ def test_only_the_models_in_the_menu_are_accepted():
     page = PAGE.read_text()
     assert re.findall(r'<option value="(.+?)"', page) == [DEFAULT_MODEL, "claude-opus-5-6"]    # the first is chosen
     assert "daily budget" in page
+
+
+def test_page_knows_every_recommendation():
+    page = PAGE.read_text()
+    assert [label for label in GROUPS if f'"{label}":' not in page] == []
 
 
 # ---------- usage limits ----------
