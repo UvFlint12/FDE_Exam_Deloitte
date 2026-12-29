@@ -99,6 +99,12 @@ def test_typed_number_gets_one_retry():
     assert isinstance(model.seen[-1][-1], HumanMessage) and "3" in model.seen[-1][-1].text
 
 
+def test_wrong_recommendation_gets_one_retry():    # its table does not show the rating, so only the check can help
+    ev = run(["call:unmet_demand SFO", "SFO is a strong candidate.", "SFO is rated [[t1.SFO.recommendation]]."],
+             "Should we build at SFO?")
+    assert ev[-1]["rejected_drafts"] == 1 and "solve the other limit first" in ev[-1]["text"]
+
+
 def test_typed_number_gets_one_retry_then_fallback():
     ev = run(["call:unmet_demand SFO", "About 3 million.", "Still 3 million."], "Unmet demand at SFO?")
     assert ev[-1]["fallback"] and "3 million" not in ev[-1]["text"] and ev[-1]["evidence"]

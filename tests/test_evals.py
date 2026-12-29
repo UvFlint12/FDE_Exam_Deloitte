@@ -104,11 +104,13 @@ def test_case_runs_all_turns_in_one_conversation():
 
 
 def test_saved_answers_can_be_checked_again():
-    script = ['call:rank_airports {"airports": ["PVD", "MCO"]}', "PVD is a strong candidate."]
+    script = ['call:rank_airports {"airports": ["PVD", "MCO"]}', "Orlando leads."]
     case = CASE | {"tools": ["rank_airports"], "must_include": [], "caveat": []}
     run = json.loads(json.dumps(run_case(build_graph(FakeModel(script)), "m", case, 1)))
-    assert len(run["problems"]) == 1 and recheck(run, case)["problems"] == run["problems"]
-    assert recheck(run, case | {"must_include": ["Boston"]})["problems"][0] == "missing: Boston"
+    assert run["problems"] == [] and recheck(run, case)["problems"] == []
+    assert recheck(run, case | {"must_include": ["Boston"]})["problems"] == ["missing: Boston"]
+    [problem] = recheck(run | {"answers": ["PVD is a strong candidate."]}, case)["problems"]
+    assert "the code says" in problem
     failed = run_case(build_graph(FakeModel([TimeoutError()])), "m", case, 1)
     assert recheck(failed, case)["problems"] == ["unreachable"]
 

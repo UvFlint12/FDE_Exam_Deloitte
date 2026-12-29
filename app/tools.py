@@ -152,7 +152,7 @@ def airport_facts(code: str, scored: pd.DataFrame, names: list[str]) -> dict[str
         out["growth"] += PAST
     if ranked:
         out |= {"band": row.band, "recommendation": row.recommendation,
-                "us_rank": f"{scored.index.get_loc(code) + 1} of {len(scored)}{BY_SCORE}"}
+                "us_rank": f"{scored.index.get_loc(code) + 1} of {scored.score.count()}{BY_SCORE}"}
     else:
         out |= {"score": "not ranked", "band": "not ranked", "recommendation": "not ranked", "us_rank": "not ranked"}
     return {f"{code}.{k}": v for k, v in out.items()}
@@ -202,6 +202,8 @@ SCORE_ASSUMPTIONS = [
     "The score compares airports with each other. It is not an absolute measure.",
     "Added passengers are the FAA forecast for [[forecast_target]] minus [[forecast_base]]. It is a projection, "
     "not a fact."]
+ATC_ASSUMPTION = ("Air-traffic-control delay is what airlines report as National Aviation System delay. It also "
+                  "includes ordinary bad weather and airport operations.")
 TERMINAL_CAVEAT = ("No public feed of gate counts or terminal floor area exists, so terminal pressure is inferred "
                    "from demand and not measured.")
 
@@ -255,8 +257,11 @@ def rank_airports(
         pool = pool[pool.index.isin(codes)]
     if size == "medium_large":
         pool = pool[pool.passengers >= MEDIUM_HUB_SHARE * us]
+    no_data = list(pool.index[pool.score.isna()])
+    pool = pool.drop(no_data)
     if pool.empty:
         raise ValueError("No airport here is ranked. "
+                         + (f"{', '.join(no_data)}: no data for the chosen weights. " if no_data else "")
                          + (f"{', '.join(left_out)}: too small to rank. " if left_out else "")
                          + "Use airport_metrics to see the figures of a single airport.")
 
@@ -272,13 +277,14 @@ def rank_airports(
                                        else f"between {r.best} and {r.worst} as the weights change")
     for text, key in GROUPS.items():
         facts[f"group.{key}"] = "; ".join(place(c) for c in shown.index[shown.recommendation == text]) or "none"
-    facts |= {"compared_count": str(len(pool)), "shown_count": str(len(shown)), "ranked_count": str(len(scored)),
-              "weights": weights_text(used), "standard_weights": weights_text(WEIGHTS),
-              "ranked_minimum": f"{RANKED_SHARE:.2%}", "weight_change": "50%"}
+    facts |= {"compared_count": str(len(pool)), "shown_count": str(len(shown)),
+              "ranked_count": str(scored.score.count()), "weights": weights_text(used),
+              "standard_weights": weights_text(WEIGHTS), "ranked_minimum": f"{RANKED_SHARE:.2%}", "weight_change": "50%"}
 
     notes, more = notes_on_airports([*shown.index, *left_out], scored)
-    facts |= more | {f"{c}.name": place(c) for c in left_out}
-    caveats = [TERMINAL_CAVEAT, *notes]
+    facts |= more | {f"{c}.name": place(c) for c in left_out + no_data}
+    caveats = [TERMINAL_CAVEAT, *notes,
+               *[f"[[{c}.name]] is left out, because it has no data for the chosen weights." for c in no_data]]
     if used != WEIGHTS:
         caveats.insert(0, "This ranking uses changed weights: [[weights]]. The standard weights are "
                           "[[standard_weights]].")
@@ -298,7 +304,8 @@ def rank_airports(
           f(c, "us_rank"), f(c, "recommendation"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"), f(c, "growth"),
           f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index],
         [TRAFFIC, DELAYS, FORECAST],
-        SCORE_ASSUMPTIONS + ["Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
+        SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
+                             "Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
                              "boardings. Weights: [[weights]].",
                              "The rank range shows the best and worst rank when each weight in turn is lowered or "
                              "raised by [[weight_change]]."],
@@ -339,7 +346,8 @@ def airport_metrics(
         ["Measure", *[place(c) for c in codes]],
         [[label, *[cell(facts[f"{c}.{name}"]) for c in codes]] for label, name in rows.items()],
         [TRAFFIC, DELAYS, FORECAST],
-        SCORE_ASSUMPTIONS + ["Passengers, seats and flights count departures only.",
+        SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
+                             "Passengers, seats and flights count departures only.",
                              "The congestion index is the average position among ranked airports for late departures, "
                              "taxi-out time and air-traffic-control delay. Higher is worse."],
         ["Delay figures cover domestic flights of the larger US airlines only.", TERMINAL_CAVEAT, *notes],
@@ -441,7 +449,7 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
          "solves for the demand that did not fit.",
          "The low, middle and high cases assume that daily demand varies by [[variation_low]], [[variation_middle]] "
          "and [[variation_high]] around its average.",
-         "Typical means the middle value of all ranked airports."],
+         "Typical means the middle value of all ranked airports.", ATC_ASSUMPTION],
         ["This is an estimate and not a published figure. Nobody reports how many people could not get a seat.",
          "The real loss is probably lower, because some of these passengers took another flight.", *notes],
         limit_sources([code], scored))

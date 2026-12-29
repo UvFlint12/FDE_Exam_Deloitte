@@ -30,62 +30,64 @@ Copied from the saved evaluation run (`evals/results/`, Claude Sonnet 5.6). The 
 <details open>
 <summary><b>Which airports in New England are strong candidates for terminal expansion?</b></summary>
 
-> No New England airport is rated a strong candidate outright. Boston, MA (BOS) comes closest, and Portland, ME (PWM) is the leading possible candidate without a known limit.
+> No New England airport gets a clear "strong candidate" rating. Boston, MA (BOS) comes closest: it has the region's top score, 74 out of 100, and ranks 1 of 7 by score, but its rating is "Strong demand, solve the other limit first".
 >
-> Boston, MA (BOS): "Strong demand, solve the other limit first". It scores 74 out of 100, with 80.9% of seats filled, 5.4 million added passengers forecast by 2035, and congestion of 90 out of 100. Its limit: Likely runway-limited: taxi-out time is in the top tenth of ranked airports. A terminal alone may therefore not deliver the gain.
+> Why Boston: its projected added passengers by 2035 are 5.4 million, seats filled are 80.9%, and congestion scores 90 out of 100. Growth was -1.7% against the year before. Its limit: Likely runway-limited: taxi-out time is in the top tenth of ranked airports.
 >
-> Possible candidates:
+> Next best, each rated "Possible candidate":
 > Portland, ME (PWM): score 58 out of 100, seats filled 81.7%, added passengers 268,000.
-> Hartford, CT (BDL): score 56 out of 100, added passengers 555,000, but growth of -4.3% against the year before.
-> Burlington, VT (BTV): score 52 out of 100, congestion 81 out of 100, added passengers 132,000.
+> Hartford, CT (BDL): score 56 out of 100, seats filled 81.5%, added passengers 555,000.
 >
-> Caveats: Forecasts are FAA projections. Terminal pressure is inferred from demand, since gate and floor-area data aren't available. "No known limit" doesn't prove there is none. Building cost and returns aren't covered.
+> Caveats: added passengers are an FAA projection. Terminal crowding is inferred from demand, since gate and floor-area data aren't available. Building cost and returns aren't covered, and no known limit doesn't prove there is none.
 
 </details>
 
 <details>
 <summary><b>Compare LA and Santa Ana airport congestion levels.</b></summary>
 
-> LAX is more congested than Santa Ana (SNA): its congestion index is 56 out of 100, against 39 out of 100 for SNA, which is 17 points higher than SNA. I read "LA" as LAX.
+> LAX is more congested than Santa Ana. Its congestion index is 56 out of 100, against 39 out of 100 for SNA, or 17 points higher than SNA. Higher is worse.
 >
 > Taxi-out time: 18.3 minutes at LAX and 16.1 minutes at SNA (2.2 minutes higher than SNA).
 > Air-traffic-control delay per arriving flight: 2.3 minutes and 1.9 minutes (0.4 minutes higher than SNA).
-> Late departures: 21.0% and 21.0% (about the same as SNA).
+> Late departures: 21.0% and 21.0%, about the same as SNA.
 >
-> The index ranks airports on these measures, and higher is worse. The data covers Oct 2025 to Sep 2026, for domestic flights of the larger US airlines only. It measures airfield and flight delays, not crowding inside terminals.
+> For investment, LAX is rated "Strong candidate" and SNA "Not on its own". SNA's limit: Settlement cap of 11.8 million passengers a year (arrivals and departures together), plus a night curfew. LAX's limit: None known, which does not prove there is none.
 >
-> For investment, LAX is rated "Strong candidate" and SNA "Not on its own". SNA also has a limit on growth: Settlement cap of 11.8 million passengers a year (arrivals and departures together), plus a night curfew.
+> Caveats: I read "LA" as LAX. The data covers Oct 2025 to Sep 2026, and delay figures include only domestic flights of the larger US airlines. These measures describe airfield and airspace delay; crowding inside terminals is not measured.
 
 </details>
 
 <details>
 <summary><b>What is the percentage of long haul flights out of Anchorage airport?</b></summary>
 
-> At Anchorage, AK (ANC), long-haul flights make up these shares of departures, with long haul defined as 6 hours or more, gate to gate (Oct 2025 to Sep 2026):
+> At Anchorage, AK (ANC), long-haul flights as a share of departures in Oct 2025 to Sep 2026 were:
 >
-> Passenger flights: 5.0% (2,040 of 40,454 flights)
-> Cargo flights: 61.3% (29,030 of 47,319 flights)
+> Passenger: 5.0% (2,040 of 40,454 flights)
+> Cargo: 61.3% (29,030 of 47,319 flights)
 > All flights combined: 35.4% (31,070 of 87,773 flights)
 >
-> For passenger terminal investment, use the passenger share. The combined figure is driven by cargo, which makes up 93.4% of long-haul flights.
+> Long haul here means 6 hours or more, gate to gate. This is an assumption, as there is no official definition.
 >
-> Caveats: There is no official definition of long haul. Foreign airlines don't report flight times, so 37.6% of the long-haul flights are judged by distance, with 6 hours taken as about 2,741 miles. Measured by time in the air instead, the combined share would be 21.8%.
+> For passenger terminal investment, use the passenger figure. Cargo makes up 93.4% of long-haul flights, so the combined share says little about passenger travel.
+>
+> Caveats: Foreign airlines don't report flight times, so 37.6% of long-haul flights are judged by distance, with 6 hours taken as about 2,741 miles. Measured by time in the air instead, the combined share would be 21.8%.
 
 </details>
 
 <details>
 <summary><b>What is the unmet flight demand in SFO airport and why?</b></summary>
 
-> SFO's unmet demand is an estimated 2.6 million passengers a year (9.9%, about 49 flights a day), with a range from 870,000 passengers a year to 6.0 million passengers a year. It covers Oct 2025 to Sep 2026.
+> SFO's estimated unmet demand is about 2.6 million passengers a year (9.9%, roughly 49 flights a day), within a range of 870,000 passengers a year to 6.0 million passengers a year, for Oct 2025 to Sep 2026.
 >
-> Why:
-> Airfield and air traffic limits are the clearest pressure. Air-traffic-control delay is 11.2 minutes per arriving flight (highest of 146; typical 2.6 minutes). Taxi-out time is 23.6 minutes (5th highest of 146; typical 16.6 minutes). The known limit: FAA requires staggered landings instead of side-by-side ones (statement of March 31, 2026).
+> Why: the pressure appears to be mainly on the airfield, together with fairly full planes.
+> Air-traffic-control delay is 11.2 minutes per arriving flight, the highest of 146, against a typical 2.6 minutes.
+> Taxi-out time is 23.6 minutes, the 5th highest of 146.
+> Seats filled are 81.5%, the 21st highest of 147.
+> A known limit: FAA requires staggered landings instead of side-by-side ones (statement of March 31, 2026).
 >
-> Planes are also fuller than typical: 81.5% of seats filled (21st highest of 147; typical 78.4%). The model infers unmet demand from how full flights are, so the link to delays is my interpretation, not a measured cause.
+> For investment, the rating is "Strong demand, solve the other limit first". A terminal alone would not remove the landing constraint.
 >
-> For investment, the rating is "Strong demand, solve the other limit first": a terminal alone would not remove that limit.
->
-> Caveats: this is not a published figure, and the real loss is probably lower because some travelers took another flight.
+> Caveats: this is a model estimate based on assumed daily swings in demand, not a published count. The real loss is probably lower, since some travelers took another flight. The delay measure also includes ordinary bad weather and airport operations, so it doesn't isolate the cause.
 
 </details>
 

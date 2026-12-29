@@ -2,13 +2,15 @@ import pytest
 
 from app.facts import render, verify
 
-F = {"t1.BOS.score": "76 out of 100", "t1.period": "Oct 2025 to Sep 2026"}
+F = {"t1.BOS.score": "76 out of 100", "t1.period": "Oct 2025 to Sep 2026", "t1.BOS.name": "Boston, MA (BOS)",
+     "t1.BOS.recommendation": "Strong demand, solve the other limit first"}
 
 
 @pytest.mark.parametrize("draft", [
     "Boston scores [[t1.BOS.score]] for [[t1.period]].",
     "1. Boston: [[t1.BOS.score]]\n2. No other airport.",
-    "The ranking covers two airports, and one is behind."])
+    "The ranking covers two airports, and one is behind.", "A third reason is the runway.",
+    "Boston is rated \"[[t1.BOS.recommendation]]\".", "Boston is not a strong candidate."])
 def test_clean_drafts_pass(draft):
     assert verify(draft, F) == []
 
@@ -16,9 +18,18 @@ def test_clean_drafts_pass(draft):
 @pytest.mark.parametrize("draft", [
     "Boston scores 99.", "In 2026 it grew.", "[[t1.BOS.rank]] is high.", "Boston handles twice as many.",
     "About forty percent.", "More than half of them.", "Around 1½ hours.", "Boston scores [[t1.BOS",
-    "Boston scores t1.BOS.score]]", "", "   "])
+    "Boston scores t1.BOS.score]]", "", "   ", "Three times that of Portland.", "A third of the flights are late.",
+    "A quarter more seats.", "One in five flights is late.", "A tenfold rise.", "It takes fifteen minutes.",
+    "It takes ten minutes.", "Two thirds of the seats."])
 def test_bad_drafts_are_rejected(draft):
     assert verify(draft, F)
+
+
+@pytest.mark.parametrize("draft", [
+    'Boston is rated "Strong candidate".', "Boston is a strong candidate.", "[[t1.BOS.name]] is a possible candidate."])
+def test_another_recommendation_than_the_code_gave_is_rejected(draft):
+    [problem] = verify(draft, F)
+    assert "solve the other limit first" in problem
 
 
 def test_problem_names_the_unknown_fact():

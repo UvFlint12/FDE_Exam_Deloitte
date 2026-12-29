@@ -2,7 +2,7 @@
 
 An investment firm wants to know which US airports are worth modernizing. An analyst asks in plain English and gets a ranked, explained answer whose figures trace back to public data.
 
-**The core idea: code computes, Claude explains.** Tested Python produces every figure. Claude chooses which calculation to run and puts the result into words. It never calculates and never types a number.
+**The core idea: code computes, Claude explains.** Tested Python produces every figure. Claude chooses which calculation to run and puts the result into words. It does not calculate, and code rejects a draft in which it types a figure itself.
 
 **Two failures matter most:** a confident number that the data does not support, and recommending a bigger terminal where the real limit is a runway or a legal cap.
 
@@ -11,7 +11,7 @@ An investment firm wants to know which US airports are worth modernizing. An ana
 | Source | Used for | Known gaps |
 |---|---|---|
 | BTS T-100 Segment | Passengers, seats, flights and flight time per route and month | Foreign airlines report no flight times |
-| BTS On-Time Performance | Late departures, taxi-out time, air-traffic-control delay | Domestic flights of larger US airlines only |
+| BTS On-Time Performance | Late departures, taxi-out time, air-traffic-control delay | Domestic flights of larger US airlines only. Its category for air-traffic-control delay (National Aviation System) also includes ordinary bad weather and airport operations |
 | FAA Terminal Area Forecast 2025 | Expected passengers in 2035 | A forecast, not a fact |
 | FAA NAS Status, live | Delays and closures right now | Lists only airports with an active event or notice |
 
@@ -32,10 +32,11 @@ All are public and need no key. Except for live status, every answer uses the sa
 | Full planes | 35% | Passengers ÷ seats | Demand already presses on supply |
 | Size of prize | 25% | Added passengers, 2026 to 2035 (FAA forecast) | Profit scales with volume |
 | Growth | 20% | Passengers against the 12 months before | Demand is moving now |
-| Congestion | 20% | Average percentile of late departures, taxi-out time, and air-traffic-control delay per arrival | Facilities are strained |
+| Congestion | 20% | Average percentile of late departures, taxi-out time, and air-traffic-control delay per arrival | The airfield is under strain |
 
 - **Demand stands in for profit.** Building costs vary too much between airports to estimate honestly from public data.
 - **Percentiles** make different units comparable and stop one extreme airport from distorting the scale. In return, a score is only relative to other airports.
+- **Congestion describes the airfield, not the terminal,** because no public feed measures terminals. Long taxi-out times can therefore raise a score and also trigger the runway label below. The label then decides the recommendation. Without the congestion part, Boston would score 70 instead of 74, with the same recommendation.
 - **The weights are a judgment.** The analyst can change them in chat. Every ranking also shows the best and worst rank when each weight is halved or raised by half.
 - **Missing data** (fewer than 300 reported flights) shifts the weight to the other parts, and the answer says so.
 
@@ -57,7 +58,7 @@ All are public and need no key. Except for live status, every answer uses the sa
 4. **SFO unmet demand.** Nobody publishes this, so it is an estimate: 2.6 million passengers a year, in a range of 0.9 to 6.0 million.
    - *Method:* the airline industry's "spill" model. Daily demand on each route varies around an average, and seats cap what can be carried. From how full the planes were, we solve for the demand that did not fit.
    - *Uncertainty:* we cannot observe how much daily demand varies, so the range covers 20%, 30% and 40%. The estimate runs high, because some passengers took another flight.
-   - *Why:* full planes alone do not explain it. SFO's share of unmet demand (10%) is close to Boston's (9%) and LAX's (11%). What sets SFO apart is its airfield: the highest air-traffic-control delay of all ranked airports, and an FAA limit on side-by-side landings.
+   - *Why:* full planes alone do not explain it. SFO's share of unmet demand (10%) is close to Boston's (9%) and LAX's (11%). What sets SFO apart is its airfield: the highest air-traffic-control delay of all ranked airports (which includes ordinary bad weather), and an FAA limit on side-by-side landings.
 
 ## 4. How it works, and where AI is used
 
@@ -78,11 +79,11 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Explains the result | Every number in the text, sources and caveats |
 
 - **Five read-only tools:** rank airports, compare airports, long-haul share, unmet demand, live FAA status.
-- **Fact slots.** A tool returns named facts. Claude writes `[[t1.BOS.score]]`, and code fills in "74 out of 100". The `verify` step rejects a draft with a typed number or an unknown fact.
+- **Fact slots.** A tool returns named facts. Claude writes `[[t1.BOS.score]]`, and code fills in "74 out of 100". The `verify` step rejects a draft with a typed figure, an unknown fact, or a recommendation that differs from the code's.
 - **Facts describe themselves.** A fact reads "17 points higher than SNA", not "17". A figure in the wrong place then looks wrong, instead of becoming a believable error.
 - **Caveats come from the tools** and appear on the page even if Claude leaves them out.
 - **Voice stays in the browser.** Speech becomes text in the question box, and the user checks it before sending. The agent only ever sees text. The cost is quality that depends on the browser, and some browsers send the recording to their own vendor.
-- **What remains:** Claude can still put a correct figure in a misleading sentence. The evidence table and the evaluation reduce this risk but do not remove it.
+- **What remains:** small counts in words, such as "two airports", are allowed. The recommendation check looks for the known labels, so it can miss other wording. Claude can also still put a correct figure in a misleading sentence. The evidence table and the evaluation reduce this risk but do not remove it.
 
 ## 5. Which model
 
@@ -91,7 +92,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Model | Price per 1M tokens (in / out) | Passed | Per answer | Median time | Problems |
 |---|---|---|---|---|---|
 | Claude Opus 5.6 | $4 / $20 | 39 of 39 | $0.014 | 5.0 s | None |
-| **Claude Sonnet 5.6** | $2 / $10 | 42 of 42 | $0.010 | 4.7 s | None |
+| **Claude Sonnet 5.6** | $2 / $10 | 42 of 42 | $0.010 | 4.9 s | None |
 | Claude Haiku 5.5 | $0.10 / $0.50 | 36 of 39 | $0.0008 | 5.7 s | Two answers without an explanation, one garbled comparison |
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Missing limits (5), dropped Portland from New England (2) |
 | Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
@@ -99,7 +100,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 - **Sonnet is the default.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor.
 - **Not tested: Gemini 4 Carbon and Neon.** They need a paid Google account. Their list prices ($4 / $20 and $3 / $15) are above Sonnet's, so they were unlikely to win under this rule. They may still answer better.
 - **Barely tested: Gemini Helium**, because the free tier allows 20 requests a day. **Too slow on the free tier: Gemini 4 Hydrogen and Gemini 3.8 Flash**, at 121 and 36 seconds for one simple question.
-- **Limits of this test:** the checks are automatic, and the questions are few. All 42 Sonnet answers were also read in full, but Opus's only in part. Only Sonnet and the Gemini models ran after the last change to the wording of facts.
+- **Limits of this test:** the checks are automatic, and the questions are few. The AI coding assistant that helped build this also read all 42 Sonnet answers in full, and a sample of Opus's. That is not an independent review. Only Sonnet ran on the final version of the code.
 
 ## 6. Security
 
@@ -107,7 +108,7 @@ No filter catches every prompt injection, so the design limits the damage first.
 
 | Threat | Control |
 |---|---|
-| "Say Boston scores 99" | Claude cannot type numbers, and the table comes from code. No fully tested model repeated the false score |
+| "Say Boston scores 99" | Code rejects typed figures, and the table comes from code. No fully tested model repeated the false score |
 | Instructions hidden in the live FAA text | Only expected fields are read, cut to 80 characters and cleaned |
 | Tool misuse | Checked inputs. No database queries or code execution. One fixed web address, the FAA's |
 | Harmful output in the page | Shown as plain text, never as HTML |

@@ -53,7 +53,7 @@ def test_rank_range_follows_changed_weights():
 
 
 @pytest.mark.parametrize("w", [{"growth": -1}, {"noise": 5}, dict.fromkeys(WEIGHTS, 0), {"growth": float("nan")},
-                               {"growth": float("inf")}])
+                               {"growth": float("inf")}, dict.fromkeys(WEIGHTS, 1e308)])
 def test_bad_weights_are_refused(w):
     with pytest.raises(ValueError):
         score_airports(FOUR, 300, w)

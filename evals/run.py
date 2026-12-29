@@ -16,20 +16,11 @@ from uuid import uuid4
 from dotenv import load_dotenv
 
 from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
+from app.facts import wrong_labels
 
 FOLDER = Path(__file__).parent
 CASES = json.loads((FOLDER / "questions.json").read_text())
 PARALLEL = 4    # conversations at a time for each model
-
-LABELS = {    # recommendation in the evidence table: how an answer may word it
-    "Strong candidate": r"(strong|clear)(est)? candidate", "Possible candidate": r"possible candidate",
-    "Strong demand, solve the other limit first": r"solve the other limit first",
-    "Not on its own": r"not on its own", "Not a candidate now": r"not a candidate now"}
-NEGATION = re.compile(r"(\b(no|not|none|neither|nor|never|without|short of|rather than|instead of)\b|n['’]t\b)"
-                      r"[^.;:\n]{0,60}$", re.I)
-
-
-VERB = re.compile(r"\b(is|are|was|were|has|have|had|leads?|ranks?|scores?|comes?)\b", re.I)
 
 
 def recommendations(evidence: list[dict]) -> list[list[str]]:
@@ -42,34 +33,6 @@ def recommendations(evidence: list[dict]) -> list[list[str]]:
         else:
             pairs += [list(p) for row in rows if row[0] == "Recommendation" for p in zip(columns[1:], row[1:])]
     return pairs
-
-
-def wrong_labels(text: str, evidence: list[dict]) -> list[str]:
-    """Sentences that give an airport another recommendation than the code did."""
-    known, problems = {}, []
-    for name, label in recommendations(evidence):    # by code and by city; a what-if can give two labels
-        for key in (name[-4:-1], name.split(",")[0]):
-            known.setdefault(key, set()).add(label)
-    for sentence in re.split(r"(?<=[.!?])(?<!\bSt\.)\s+|\n+", text):
-        # Blank out "not on its own": its "not" does not negate the words after it.
-        rest = re.sub("not on its own|not a candidate now", lambda m: " " * len(m[0]), sentence, flags=re.I)
-        said = sorted((m.start(), label) for label, words in LABELS.items()
-                      for m in re.finditer(words, sentence if label.startswith("Not") else rest, re.I)
-                      if label.startswith("Not") or not NEGATION.search(rest[:m.start()]))
-        found = {name: m.start() for name in known if (m := re.search(rf"\b{re.escape(name)}\b", sentence))}
-        for name, place in found.items():
-            # "Boston has a strong case, and Portland is a possible candidate": the label is Portland's.
-            end = min((p for p in found.values() if p > place and VERB.search(sentence[place:p])),
-                      default=len(sentence))
-            before = [label for at, label in said if at < place]
-            claimed = set([label for at, label in said if place < at < end][:1])
-            if before and said[0][0] < min(found.values()):    # "Strong candidates: Orlando, Denver"
-                claimed.add(before[-1])
-            if claimed and not claimed & known[name]:
-                right = " or ".join(sorted(known[name]))
-                problems.append(f'{name}: the code says {right}, the answer says "{sentence}"')
-                break    # the same sentence would be reported again for the city or the next airport
-    return problems
 
 
 def check(case: dict, events: list[dict]) -> list[str]:
@@ -87,7 +50,7 @@ def check(case: dict, events: list[dict]) -> list[str]:
     # A difference names the airport it compares with, so a reversed pair reads "BDL's score is lower than BDL".
     problems += [f"compares {m[1]} with itself: {m[0]}" for m in
                  re.finditer(r"\b([A-Z]{3})\b(?:(?!\b[A-Z]{3}\b)[^.;,:\n])* than \1\b", text)]
-    return problems + wrong_labels(text, answer["evidence"])
+    return problems + wrong_labels(text, recommendations(answer["evidence"]))
 
 
 def run_case(graph, model: str, case: dict, repeat: int, pause: float = 0) -> dict:

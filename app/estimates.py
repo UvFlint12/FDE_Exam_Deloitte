@@ -41,10 +41,10 @@ def unserved_per_seat(load_factor, k: float):
 
 
 def unmet_demand(routes: pd.DataFrame, origin: str) -> dict | None:
-    """Low, middle and high estimate for a year, or None when no route has enough flights."""
+    """Low, middle and high estimate for a year, or None without passengers or a route with enough flights."""
     mine = routes[routes.origin == origin]
     r = mine[mine.flights >= MIN_FLIGHTS]
-    if r.empty:
+    if r.empty or not mine.passengers.sum():
         return None
     seats_per_flight = r.seats.sum() / r.flights.sum()
     out = {}

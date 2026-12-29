@@ -42,6 +42,8 @@ def test_unmet_demand_adds_months_of_a_route():
 def test_airport_without_usable_routes_gives_none():
     r = routes_frame([("SFO", "EUG", 1, 70, 70, 7)])
     assert unmet_demand(r, "SFO") is None and unmet_demand(r, "XXX") is None
+    empty_planes = routes_frame([("A52", "ANC", 1, 0, 90, 10)])    # seats offered, nobody on board
+    assert unmet_demand(empty_planes, "A52") is None
 
 
 def test_long_haul_shares():

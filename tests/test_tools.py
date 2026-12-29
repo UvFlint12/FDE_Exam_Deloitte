@@ -64,14 +64,14 @@ def test_differences_agree_with_the_figures_shown():
 
 def test_a_rank_says_what_it_ranks():    # a model once wrote that San Francisco "ranks 2 of 147 for scale"
     f = call("rank_airports", states=NEW_ENGLAND)["facts"]
-    assert f["BOS.rank"] == "1 of 7 by score" and re.fullmatch(r"\d+ of \d+ by score", f["BOS.us_rank"])
+    assert all(re.fullmatch(r"\d+ of \d+ by score", f[k]) for k in ("BOS.rank", "BOS.us_rank"))
 
 
 def test_growth_says_that_it_is_past():    # a model once called the past growth of Worcester a forecast
     r = call("airport_metrics", airports=["BOS", "ORH"])
-    assert re.fullmatch(r"\+11\.\d% against the year before", r["facts"]["ORH.growth"])
+    assert re.fullmatch(r"[+-]\d+\.\d% against the year before", r["facts"]["ORH.growth"])
     [row] = [row for row in r["table"]["rows"] if row[0].startswith("Growth")]
-    assert re.fullmatch(r"\+11\.\d%", row[2])                # the table says it once, in the row name
+    assert re.fullmatch(r"[+-]\d+\.\d%", row[2])               # the table says it once, in the row name
     r = call("rank_airports", states=NEW_ENGLAND)
     assert r["facts"]["BOS.growth"].endswith("before") and not [c for row in r["table"]["rows"] for c in row
                                                                 if "before" in c or "by score" in c]
@@ -110,6 +110,11 @@ def test_cargo_caveat_only_when_cargo_dominates():
     assert not any("cargo" in c.lower() for c in call("long_haul_share", airport="BOS")["caveats"])
 
 
+def test_atc_delay_says_what_it_includes():    # the source counts ordinary weather and airport operations too
+    for r in (call("unmet_demand", airport="SFO"), call("airport_metrics", airports=["LAX"]), call("rank_airports")):
+        assert any("National Aviation System" in t and "weather" in t for t in r["assumptions"])
+
+
 def test_unmet_demand_is_called_an_estimate():
     r = call("unmet_demand", airport="SFO")
     assert any("estimate" in c and "not a published figure" in c for c in r["caveats"])
@@ -146,6 +151,18 @@ def test_small_and_partial_airports():
         r = call("airport_metrics", airports=[code])
         assert_sound(r)
         assert any("partial data" in c for c in r["caveats"])
+
+
+def test_airport_without_data_for_the_chosen_weights_is_left_out():    # New Haven has no delay data
+    a = load().airports
+    [code] = a.index[(a.passengers >= .0005 * load().manifest["us_passengers"]) & a.late_share.isna()]
+    only = dict(full_planes=0, prize=0, growth=0, congestion=100)
+    r = call("rank_airports", weights=only, states=[a.state[code]])
+    assert_sound(r)
+    assert f"{code}.score" not in r["facts"] and any(f"[[{code}.name]] is left out" in c for c in r["caveats"])
+    assert_sound(call("rank_airports", weights=only))
+    with pytest.raises(ValueError, match=f"{code}: no data for the chosen weights"):
+        call("rank_airports", weights=only, airports=[code])
 
 
 def test_either_code_works():

@@ -1,6 +1,4 @@
 """Opportunity score, limits and recommendation. Pure functions over the snapshot, no AI."""
-import math
-
 import pandas as pd
 
 WEIGHTS = {"full_planes": 35, "prize": 25, "growth": 20, "congestion": 20}
@@ -18,8 +16,8 @@ def merged_weights(weights: dict | None) -> dict:
     out = WEIGHTS | (weights or {})
     if set(out) != set(WEIGHTS):
         raise ValueError(f"Unknown weight. Use only: {', '.join(WEIGHTS)}")
-    if any(not math.isfinite(w) or w < 0 for w in out.values()) or sum(out.values()) == 0:
-        raise ValueError("Weights must be zero or more, and at least one must be above zero")
+    if any(not 0 <= w <= 1000 for w in out.values()) or sum(out.values()) == 0:
+        raise ValueError("Weights must be from 0 to 1000, and at least one must be above 0")
     return out
 
 
