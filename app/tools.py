@@ -28,11 +28,12 @@ METRICS = {
     "prize": ("prize", "people"), "growth": ("growth", "change"), "late": ("late_share", "percent"),
     "taxi_out": ("taxi_out_min", "minutes"), "atc_delay": ("atc_delay_min", "minutes")}
 # kind: (scale, decimals, format, wording of a difference)
-KINDS = {"points": (1, 0, "{:.0f} out of 100", "{:.0f} points {}"), "count": (1, 0, "{:,.0f}", "{:,.0f} {}"),
-         "percent": (100, 1, "{:.1f}%", "{:.1f} percentage points {}"),
-         "change": (100, 1, "{:+.1f}%", "{:.1f} percentage points {}"),
-         "minutes": (1, 1, "{:.1f} minutes", "{:.1f} minutes {}")}
+KINDS = {"points": (1, 0, "{:.0f} out of 100", "{:.0f} points"), "count": (1, 0, "{:,.0f}", "{:,.0f}"),
+         "percent": (100, 1, "{:.1f}%", "{:.1f} percentage points"),
+         "change": (100, 1, "{:+.1f}%", "{:.1f} percentage points"),
+         "minutes": (1, 1, "{:.1f} minutes", "{:.1f} minutes")}
 MISSING = "not available"
+BY_SCORE, PAST = " by score", " against the year before"    # a model mixed these up when the figure stood alone
 
 
 class ToolResult(TypedDict):
@@ -64,16 +65,27 @@ def show(x, kind: str) -> str:
     return text.format(round(x * scale, decimals) + 0)
 
 
-def difference(a, b, kind: str) -> str:
-    """Finished wording for a - b, taken from the rounded values so it agrees with the figures shown."""
+def difference(a, b, kind: str, other: str, noun: str = "") -> str:
+    """Finished wording for a - b, taken from the rounded values so it agrees with the figures shown.
+
+    It names the other airport, so a model that puts it next to the wrong airport writes visible nonsense and not a
+    believable error."""
     if pd.isna(a) or pd.isna(b):
         return MISSING
     more, less = ("more", "fewer") if kind in ("count", "people") else ("higher", "lower")
     if kind == "people":
-        return "about the same" if round(a - b, -3) == 0 else f"{people(abs(a - b))} {more if a > b else less}"
-    scale, decimals, _, text = KINDS[kind]
-    gap = round(round(a * scale, decimals) - round(b * scale, decimals), decimals)
-    return "about the same" if gap == 0 else text.format(abs(gap), more if gap > 0 else less)
+        gap, amount = round(a - b, -3), people(abs(a - b))
+    else:
+        scale, decimals, _, text = KINDS[kind]
+        gap = round(round(a * scale, decimals) - round(b * scale, decimals), decimals)
+        amount = "1 point" if kind == "points" and abs(gap) == 1 else text.format(abs(gap))
+    word = more if gap > 0 else less
+    return f"{amount} {word}{noun and ' ' + noun} than {other}" if gap else f"about the same as {other}"
+
+
+def cell(text: str) -> str:
+    """A fact for the evidence table, where the column or row name already says what it is."""
+    return text.removesuffix(BY_SCORE).removesuffix(PAST)
 
 
 def highest_of(ranks: pd.Series, code: str) -> str:
@@ -135,9 +147,11 @@ def airport_facts(code: str, scored: pd.DataFrame, names: list[str]) -> dict[str
     for name in names:
         column, kind = METRICS[name]
         out[name] = show(row[column], kind)
+    if "growth" in out and out["growth"] != MISSING:
+        out["growth"] += PAST
     if ranked:
         out |= {"band": row.band, "recommendation": row.recommendation,
-                "us_rank": f"{scored.index.get_loc(code) + 1} of {len(scored)}"}
+                "us_rank": f"{scored.index.get_loc(code) + 1} of {len(scored)}{BY_SCORE}"}
     else:
         out |= {"score": "not ranked", "band": "not ranked", "recommendation": "not ranked", "us_rank": "not ranked"}
     return {f"{code}.{k}": v for k, v in out.items()}
@@ -209,7 +223,7 @@ def rank_airports(
     airports: Annotated[list[str] | None, Field(description="Three-letter codes, to rank only these")] = None,
     weights: Annotated[Weights | None, Field(description="Only for what-if questions. To make one part matter most, "
                                                          "set it to 60")] = None,
-    size: Annotated[Literal["all", "medium_large"], Field(description="medium_large leaves out small airports")] = "all",
+    size: Annotated[Literal["all", "medium_large"], Field(description="medium_large drops small airports")] = "all",
     limit: Annotated[int, Field(ge=1, le=25, description="How many airports to return")] = 10,
 ) -> ToolResult:
     """Rank US airports as candidates for terminal investment, with score, recommendation and other limits.
@@ -252,7 +266,7 @@ def rank_airports(
     for code in shown.index:
         r = ranks.loc[code]
         facts |= airport_facts(code, scored, names)
-        facts[f"{code}.rank"] = f"{r['rank']} of {len(pool)}"
+        facts[f"{code}.rank"] = f"{r['rank']} of {len(pool)}{BY_SCORE}"
         facts[f"{code}.rank_range"] = (f"number {r.best} under every weighting tested" if r.best == r.worst
                                        else f"between {r.best} and {r.worst} as the weights change")
     for text, key in GROUPS.items():
@@ -273,12 +287,12 @@ def rank_airports(
         caveats.append("Small airports can score high, because full planes and growth are compared as percentages. "
                        "Check the added passengers next to the score, or rank medium and large airports only.")
 
-    f = lambda code, name: facts[f"{code}.{name}"]    # noqa: E731
+    f = lambda code, name: cell(facts[f"{code}.{name}"])    # noqa: E731
     return finish(
         f"Ranked {len(pool)} airports", facts,
         ["Airport", "Score", "Rank", "Rank range", "US rank", "Recommendation", "Other limit", "Seats filled",
-         f"Added passengers by {snap.manifest['forecast']['target']}", "Growth", "Late departures", "Taxi-out",
-         "Air-traffic-control delay"],
+         f"Added passengers by {snap.manifest['forecast']['target']}", "Growth, past year", "Late departures",
+         "Taxi-out", "Air-traffic-control delay"],
         [[f(c, "name"), f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f"{ranks.best[c]}-{ranks.worst[c]}",
           f(c, "us_rank"), f(c, "recommendation"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"), f(c, "growth"),
           f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index],
@@ -311,17 +325,18 @@ def airport_metrics(
         facts |= airport_facts(code, scored, list(METRICS))
     for a, b in combinations(codes, 2):
         for name, (column, kind) in METRICS.items():
-            facts[f"{a}_vs_{b}.{name}"] = difference(figures(a, scored)[column], figures(b, scored)[column], kind)
+            facts[f"{a}_vs_{b}.{name}"] = difference(figures(a, scored)[column], figures(b, scored)[column], kind, b,
+                                                     name if kind == "count" else "")
     notes, more = notes_on_airports(codes, scored)
     rows = {"Score": "score", "US rank": "us_rank", "Recommendation": "recommendation", "Other limit": "limit",
             "Late departures": "late", "Taxi-out": "taxi_out", "Air-traffic-control delay": "atc_delay",
             "Congestion index": "congestion", "Passengers": "passengers", "Seats": "seats", "Flights": "flights",
-            "Seats filled": "load_factor", "Growth": "growth",
+            "Seats filled": "load_factor", "Growth, past year": "growth",
             f"Added passengers by {snap.manifest['forecast']['target']}": "prize"}
     return finish(
         f"Compared {', '.join(codes)}" if len(codes) > 1 else f"Looked up {codes[0]}", facts | more,
         ["Measure", *[place(c) for c in codes]],
-        [[label, *[facts[f"{c}.{name}"] for c in codes]] for label, name in rows.items()],
+        [[label, *[cell(facts[f"{c}.{name}"]) for c in codes]] for label, name in rows.items()],
         [TRAFFIC, DELAYS, FORECAST],
         SCORE_ASSUMPTIONS + ["Passengers, seats and flights count departures only.",
                              "The congestion index is the average position among ranked airports for late departures, "

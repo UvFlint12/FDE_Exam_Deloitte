@@ -1,3 +1,4 @@
+import re
 from datetime import date
 
 import pytest
@@ -5,7 +6,7 @@ import pytest
 import app.tools as tools
 from app.data import load
 from app.facts import verify
-from app.tools import TOOLS
+from app.tools import TOOLS, difference
 
 NEW_ENGLAND = ["MA", "ME", "NH", "VT", "CT", "RI"]
 
@@ -49,8 +50,9 @@ def test_new_england_groups_match_the_table():
 def test_metrics_return_finished_differences():
     f = call("airport_metrics", airports=["LAX", "SNA"])["facts"]
     a = load().airports.passengers
-    assert f["LAX_vs_SNA.passengers"] == f"{a['LAX'] - a['SNA']:,.0f} more"
-    assert f["LAX_vs_SNA.taxi_out"].endswith("minutes higher")
+    assert f["LAX_vs_SNA.passengers"] == f"{a['LAX'] - a['SNA']:,.0f} more passengers than SNA"
+    assert f["LAX_vs_SNA.flights"].endswith(" more flights than SNA")
+    assert f["LAX_vs_SNA.taxi_out"].endswith("minutes higher than SNA")
     assert "11.8 million" in f["SNA.limit"]
 
 
@@ -58,6 +60,29 @@ def test_differences_agree_with_the_figures_shown():
     f = call("airport_metrics", airports=["LAX", "SNA"])["facts"]
     shown = [float(f[f"{c}.taxi_out"].split()[0]) for c in ("LAX", "SNA")]
     assert float(f["LAX_vs_SNA.taxi_out"].split()[0]) == pytest.approx(shown[0] - shown[1])
+
+
+def test_a_rank_says_what_it_ranks():    # a model once wrote that San Francisco "ranks 2 of 147 for scale"
+    f = call("rank_airports", states=NEW_ENGLAND)["facts"]
+    assert f["BOS.rank"] == "1 of 7 by score" and re.fullmatch(r"\d+ of 147 by score", f["BOS.us_rank"])
+
+
+def test_growth_says_that_it_is_past():    # a model once called the past growth of Worcester a forecast
+    r = call("airport_metrics", airports=["BOS", "ORH"])
+    assert re.fullmatch(r"\+11\.\d% against the year before", r["facts"]["ORH.growth"])
+    [row] = [row for row in r["table"]["rows"] if row[0].startswith("Growth")]
+    assert re.fullmatch(r"\+11\.\d%", row[2])                # the table says it once, in the row name
+    r = call("rank_airports", states=NEW_ENGLAND)
+    assert r["facts"]["BOS.growth"].endswith("before") and not [c for row in r["table"]["rows"] for c in row
+                                                                if "before" in c or "by score" in c]
+
+
+def test_difference_wording():
+    assert difference(0.0391, 0.0382, "percent", "PWM") == "0.1 percentage points higher than PWM"
+    assert difference(39, 38, "points", "PWM") == "1 point higher than PWM"
+    assert difference(38, 39.4, "points", "PWM") == "1 point lower than PWM"
+    assert difference(39, 39.2, "points", "PWM") == "about the same as PWM"
+    assert difference(242_000, 555_000, "people", "BDL") == "313,000 fewer than BDL"
 
 
 def test_equal_values_are_about_the_same():

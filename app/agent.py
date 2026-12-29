@@ -22,7 +22,7 @@ from pydantic import ValidationError
 from app.facts import SLOT, render as fill, verify as check
 from app.tools import TOOLS
 
-DEFAULT_MODEL = "claude-opus-5-6"
+DEFAULT_MODEL = "claude-sonnet-5-6"    # cheapest that passed the evaluation, see evals/results
 PRICES = {    # dollars per million tokens: input, output, input read from the cache
     "claude-opus-5-6": (4, 20, .20), "claude-sonnet-5-6": (2, 10, .10), "claude-haiku-5-5": (.10, .50, .01),
     "gemini-3.8-flash": (1.50, 7.50, .15),    # from January 1, 2027, half of this before
@@ -233,11 +233,12 @@ def ask(graph: CompiledStateGraph, session: str, question: str) -> Iterator[dict
         error = type(e).__name__
         outcome = {"type": "error", "text": "The language model did not answer. Please try again in a moment."}
     seconds, spent = round(time.monotonic() - began, 1), cost(replies)
+    calls = [{"name": c["name"], "args": c["args"]} for m in replies for c in m.tool_calls]
     if outcome["type"] == "answer":
-        outcome = outcome | {"seconds": seconds, "cost_usd": spent, "rejected_drafts": rejected}
+        outcome = outcome | {"tools": calls, "seconds": seconds, "cost_usd": spent, "rejected_drafts": rejected}
     write_log({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "model": next((m.response_metadata.get("model_name") for m in replies), None),
-               "tools": [{"name": c["name"], "args": c["args"]} for m in replies for c in m.tool_calls],
+               "tools": calls,
                "seconds": seconds,
                "input_tokens": sum((m.usage_metadata or {}).get("input_tokens", 0) for m in replies),
                "output_tokens": sum((m.usage_metadata or {}).get("output_tokens", 0) for m in replies),
