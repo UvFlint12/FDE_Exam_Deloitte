@@ -6,11 +6,11 @@
 <title>Airport Investment Agent</title>
 <script>
 // Runs before the page is drawn, so it never flashes in the other colors.
-document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? "";
+document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? "dark";
 </script>
 <style>
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --bg: light-dark(#f8fafc, #0b1220);
   --card: light-dark(#ffffff, #131c2e);
   --text: light-dark(#0f172a, #e2e8f0);
@@ -344,17 +344,15 @@ $("model").addEventListener("change", () => {
 });
 $("restart").addEventListener("click", () => location.reload());
 
-// The page follows the system's light or dark setting until the user chooses.
+// The page is dark until the user chooses light.
 const root = document.documentElement;
-const system = matchMedia("(prefers-color-scheme: dark)");
-const isDark = () => root.style.colorScheme ? root.style.colorScheme === "dark" : system.matches;
+const isDark = () => root.style.colorScheme !== "light";
 const nameTheme = () => { $("theme").textContent = isDark() ? "Light mode" : "Dark mode"; };
 $("theme").addEventListener("click", () => {
   root.style.colorScheme = isDark() ? "light" : "dark";
   nameTheme();
   localStorage.setItem("theme", root.style.colorScheme);
 });
-system.addEventListener("change", nameTheme);
 nameTheme();
 </script>
 </body>
