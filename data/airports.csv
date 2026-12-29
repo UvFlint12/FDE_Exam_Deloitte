@@ -1,0 +1,1356 @@
+code,name,city,state,passengers,seats,flights,prev_passengers,enpl_2026,enpl_2035,late_share,taxi_out_min,atc_delay_min
+01A,Afognak Lake,Afognak Lake,AK,52,194,33,23,,,,,
+05A,Little Squaw,Little Squaw,AK,0,0,0,0,,,,,
+05K,Port Alsworth,Port Alsworth,AK,0,0,0,0,,,,,
+06A,Moton Field Municipal,Kizhuyak,AK,76,513,89,79,76,76,,,
+09A,BUTLER/CHOCTAW COUNTY,Homer,AK,9,76,12,34,34,34,,,
+1B1,Columbia County,Hudson,NY,2,16,2,13,37,37,,,
+1FL,Titusville,Titusville,FL,0,199,1,0,,,,,
+1G4,GRAND CANYON WEST,Peach Springs,AZ,4690,7389,494,9928,28308,28308,,,
+1NY,Penn Yan,Penn Yan,NY,11,24,3,5,,,,,
+1TX,Dumas,Dumas,TX,0,30,1,1,,,,,
+1VA,Warrenton,Warrenton,VA,0,8,1,0,,,,,
+2F5,Lamesa,Lamesa,TX,1,7,1,0,,,,,
+2FL,West Palm Beach,West Palm Beach,FL,27,96,12,37,,,,,
+3NY,Suffolk,Suffolk,NY,3,6,1,0,,,,,
+3TN,Elizabethon,Elizabethon,TN,0,8,1,0,,,,,
+4TX,Lajitas,Lajitas,TX,14,29,2,0,,,,,
+6B0,MIDDLEBURY STATE,Middlebury,VT,5,24,3,10,19,19,,,
+6FL,Arcadia,Arcadia,FL,1,8,1,10,,,,,
+6GA,Cornelia,Cornelia,GA,0,16,1,0,,,,,
+7AK,AKUTAN,Akun,AK,1954,10270,1516,1919,887,887,,,
+7CA,Lincoln,Lincoln,CA,2,7,1,3,,,,,
+7FL,West Palm Beach,West Palm Beach,FL,6,8,1,9,,,,,
+81W,Lopez Island,Lopez Island,WA,1153,3368,441,0,,,,,
+9AK,Palmer,Palmer,AK,0,0,0,0,,,,,
+9DA,Myerstown,Myerstown,PA,7,8,1,0,,,,,
+9N3,Factoryville,Factoryville,PA,1,8,1,0,,,,,
+A01,Fairbanks/Ft. Wainwright,Fairbanks/Ft. Wainwright,AK,51,211,25,67,,,,,
+A03,Hallo Bay,Hallo Bay,AK,99,418,74,115,,,,,
+A04,Red Lake,Red Lake,AK,7,16,3,17,,,,,
+A11,Anchorage TRACON,Bell Creek,AK,0,42,7,0,0,0,,,
+A17,Port Vita,Port Vita,AK,8,36,6,6,,,,,
+A18,Kantishna,Kantishna,AK,12,93,12,4,,,,,
+A1K,Deadhorse1,Deadhorse1,AK,0,0,0,0,,,,,
+A20,Alpine,Alpine,AK,0,0,0,0,,,,,
+A26,Ivotuk,Ivotuk,AK,15,30,4,3,,,,,
+A27,Pogo Mines,Pogo Mines,AK,48,418,48,57,,,,,
+A29,SITKA,Kiluda Bay,AK,62,178,32,102,102,102,,,
+A2L,Fort Payne,Fort Payne,AL,0,8,1,0,,,,,
+A30,SCOTT VALLEY,Terror Lake,AK,12,24,4,4,2,2,,,
+A34,Laura Lake,Laura Lake,AK,16,34,6,22,,,,,
+A43,Kodiak Island,Kodiak Island,AK,1019,5368,965,1040,,,,,
+A50,Big Bay,Big Bay,AK,15,55,10,10,,,,,
+A52,Silver Salmon Creek,Silver Salmon Creek,AK,0,80,16,0,,,,,
+A5K,Paxson,Paxson,AK,2,36,6,2,,,,,
+A61,TUNTUTULIAK,Cape Sarichef,AK,12,54,9,0,3700,3700,,,
+A63,TWIN HILLS,Yukon Charley Rivvers,AK,2,4,1,3,3,3,,,
+A65,Karluk Portage,Karluk Portage,AK,0,6,1,2,,,,,
+A70,Village Islands,Village Islands,AK,0,6,1,0,,,,,
+A72,Chinitna Bay,Chinitna Bay,AK,0,340,68,3,,,,,
+A75,Malina Bay,Malina Bay,AK,12,54,10,6,,,,,
+A87,Carry Inlet,Carry Inlet,AK,2,5,1,0,,,,,
+A8K,Granite Point,Granite Point,AK,2,3,1,0,,,,,
+AA8,Deadhorse,Deadhorse,AK,135,688,145,1,,,,,
+AAF,Apalachicola Regional-Cleve Randolph Field,Apalachicola,FL,8,32,3,11,13,13,,,
+ABE,Lehigh Valley International,Allentown/Bethlehem/Easton,PA,499611,581394,5240,464047,462009,512643,0.2098,15.1,3.48
+ABI,Abilene Regional,Abilene,TX,134486,179955,2555,107842,114230,137171,0.1658,12.53,1.4
+ABL,Ambler,Ambler,AK,3945,8563,996,3936,,,,,
+ABQ,Albuquerque International Sunport,Albuquerque,NM,2543827,3453926,27290,2637992,2515298,2829651,0.1904,14.82,1.3
+ABR,Aberdeen Regional,Aberdeen,SD,27620,38366,755,25146,25411,29907,0.1077,15.23,1.02
+ABY,Southwest Georgia Regional,Albany,GA,42655,75722,1035,35783,38931,38931,,,
+ACK,Nantucket Memorial,Nantucket,MA,157586,270140,10962,151156,166735,188219,0.2617,20.76,3.61
+ACT,Waco Regional,Waco,TX,53386,83132,1131,58928,54649,55601,0.1495,13.68,0.9
+ACV,California Redwood Coast-Humboldt County,Arcata/Eureka,CA,139947,183522,2397,141931,144806,167666,0.2447,19.68,4.75
+ACY,Atlantic City International,Atlantic City,NJ,310025,432224,2407,422038,339903,450515,0.2809,12.67,6.75
+ADG,Lenawee County,Adrian,MI,5,9,1,0,0,0,,,
+ADK,Adak,Adak Island,AK,2549,16528,107,2530,2530,2530,,,
+ADM,Ardmore Municipal,Ardmore,OK,0,65,1,0,0,0,,,
+ADQ,KODIAK,Kodiak,AK,86698,154500,5078,86011,86027,113060,0.1719,6.59,0.62
+ADS,ADDISON,Dallas,TX,36,1852,43,139,216,270,,,
+ADW,,Camp Springs,MD,540,3941,27,629,625,1228,,,
+AET,Allakaket,Allakaket,AK,2700,5208,639,2841,,,,,
+AEX,Alexandria International,Alexandria,LA,295125,669855,6114,229298,229586,248250,0.1511,16.24,1.67
+AFO,Afton Lincoln County/General Boyd L Eddins Field,Afton,WY,4,17,2,2,5,5,,,
+AFW,Perot Field/Fort Worth Alliance,Dallas/Fort Worth,TX,7504,47384,186,10182,9574,12310,,,
+AGC,Allegheny County,Pittsburgh,PA,69,185,12,63,232,283,,,
+AGN,ANGOON,Angoon,AK,2258,7041,797,2369,2249,2357,,,
+AGS,Augusta Regional at Bush Field,Augusta,GA,322978,409005,5698,322709,316649,375288,0.2249,18.31,3.36
+AHN,ATHENS/BEN EPPS,Athens,GA,2830,5687,59,2405,2569,3900,,,
+AIA,Alliance Municipal,Alliance,NE,3788,6332,704,3974,4062,4887,,,
+AID,Anderson Regional,Anderson,IN,0,8,1,0,6,6,,,
+AIK,Aiken Regional,Aiken,SC,9,63,7,25,143,143,,,
+AIN,Wainwright,Wainwright,AK,4338,8842,1512,4384,,,,,
+AKB,Atka,Atka,AK,347,1581,175,263,,,,,
+AKC,Akron,Akron,OH,5,19,2,0,,,,,
+AKI,AKIAK,Akiak,AK,3503,10797,1842,2906,2763,2781,,,
+AKK,AKHIOK,Akhiok,AK,568,1904,304,606,579,579,,,
+AKN,KING SALMON,King Salmon,AK,41277,88544,4556,37732,35045,36341,,,
+AKO,Colorado Plains Regional,Akron,CO,22,60,2,0,0,0,,,
+AKP,ANAKTUVUK PASS,Anaktuvuk Pass,AK,3888,7807,1046,3473,3121,3543,,,
+AL6,Fairhope,Fairhope,AL,4,16,2,0,,,,,
+ALB,Albany International,Albany,NY,1634997,2035868,17283,1566946,1626715,1928300,0.206,15.94,2.38
+ALM,Alamogordo-White Sands Regional,Alamogordo,NM,3,8,1,0,0,0,,,
+ALO,Waterloo Regional,Waterloo,IA,19586,43211,624,18229,23106,23106,0.2217,20.43,4.7
+ALS,San Luis Valley Regional/Bergman Field,Alamosa,CO,11993,22062,617,12410,12416,12416,,,
+ALW,Walla Walla Regional,Walla Walla,WA,36835,54050,713,39035,39319,39319,,,
+ALZ,Lazy Bay,Lazy Bay,AK,47,358,70,53,,,,,
+AMA,Rick Husband Amarillo International,Amarillo,TX,422216,561766,5952,420449,407101,420596,0.1517,14.93,1.53
+AMW,Ames Municipal,Ames,IA,8,9,1,0,18,18,,,
+ANB,Anniston Regional,Anniston,AL,0,0,0,6,22,22,,,
+ANC,Ted Stevens Anchorage International,Anchorage,AK,2804021,3804923,40454,2712309,2700653,3352574,0.1684,14.52,2.14
+AND,Anderson Regional,Anderson,SC,10,16,1,0,0,0,,,
+ANI,ANIAK,Aniak,AK,5555,29460,4350,6036,4132,4498,,,
+ANV,ANVIK,Anvik,AK,683,3559,492,594,425,425,,,
+ANW,Ainsworth Regional,Ainsworth,NE,8,9,1,0,2,2,,,
+AOO,Altoona/Blair County,Altoona,PA,10763,17848,599,10042,10056,10056,,,
+AOS,Amook Bay,Amook Bay,AK,58,472,92,81,,,,,
+APA,Centennial,Denver,CO,24665,34364,1175,1461,3054,3781,,,
+APC,Napa County,Napa,CA,10339,15920,543,2417,2634,4064,,,
+APF,Naples Municipal,Naples,FL,4158,6941,349,2837,3196,5482,,,
+APN,Alpena County Regional,Alpena,MI,13278,31856,612,12606,12607,12607,0.2053,16.75,1.18
+ARA,Acadiana Regional,New Iberia,LA,1,616,13,0,5,5,,,
+ARB,Ann Arbor Municipal,Ann Arbor,MI,10,17,2,0,35,35,,,
+ARC,ARCTIC VILLAGE,Arctic Village,AK,2105,5196,650,2221,1644,1689,,,
+ART,Watertown International,Watertown,NY,21332,34604,691,25866,25895,25895,,,
+ARV,Lakeland/Noble F Lee Memorial Field,Minocqua/Woodruff,WI,0,8,1,0,41,41,,,
+ASE,Aspen-Pitkin County/Sardy Field,Aspen,CO,359168,542574,7955,358494,369773,420656,0.2906,22.67,6.89
+ASH,Boire Field,Nashua,NH,7,27,3,0,9,9,,,
+ASN,Talladega Municipal,Talladega,AL,19,19,1,0,0,0,,,
+AST,Astoria Regional,Astoria/Seaside,OR,6,24,4,5,9,9,,,
+ATK,Atqasuk Edward Burnell Sr Memorial,Atqasuk,AK,3535,6559,910,3656,1812,1812,,,
+ATL,Hartsfield/Jackson Atlanta International,Atlanta,GA,51059018,62049313,387112,52089675,52299977,63540713,0.2237,17.14,2.9
+ATO,Athens,Athens,OH,0,17,2,0,,,,,
+ATT,Atmautluak,Atmautluak,AK,4334,14126,2371,4090,,,,,
+ATW,Appleton International,Appleton,WI,685989,847240,9093,612861,664789,783176,0.2074,19.07,3.33
+ATY,Watertown Regional,Watertown,SD,14449,37006,739,13759,13761,13761,0.133,21.19,1.43
+AUG,AUGUSTA STATE,Augusta/Waterville,ME,4039,10348,1148,4595,4612,4612,,,
+AUK,ALAKANUK,Alakanuk,AK,5671,23087,3223,5300,4015,4015,,,
+AUO,Auburn University Regional,Auburn,AL,45,96,9,32,88,88,,,
+AUS,Austin-Bergstrom International,Austin,TX,11125863,14563103,94981,10626312,10808451,14124589,0.2603,15.94,2.72
+AVL,Asheville Regional,Asheville,NC,1120654,1381389,13400,1031274,993131,1264792,0.2192,16.66,3.13
+AVP,Wilkes-Barre/Scranton International,Scranton/Wilkes-Barre,PA,223280,279992,3692,230317,253204,276514,0.169,16.6,2.27
+AWK,Wake Island,Wake Island,TT,0,0,0,0,,,,,
+AXX,ANGEL FIRE,Eagle Nest,NM,268,990,110,241,246,246,,,
+AZ3,Glendale,Glendale,AZ,18,34,3,24,,,,,
+AZ7,Colorado City,Colorado City,AZ,68,94,6,0,,,,,
+AZO,Kalamazoo/Battle Creek International,Kalamazoo,MI,92305,133048,1944,89135,90515,91169,0.2169,21.05,2.58
+BAF,Westfield-Barnes Regional,Westfield,MA,743,2118,17,828,801,1145,,,
+BAM,BATTLE MOUNTAIN,Battle Mountain,NV,3,8,1,0,8,8,,,
+BBC,Bay City,Bay City,TX,27,104,13,0,,,,,
+BBX,Blue Bell,Blue Bell,PA,122,272,34,141,,,,,
+BCB,Virginia Tech/Montgomery Exec,Blacksburg,VA,4,20,2,0,2,2,,,
+BCT,BOCA RATON,Boca Raton,FL,632,2097,211,7081,7755,8819,,,
+BDL,Bradley International,Hartford,CT,3190448,3913472,26974,3334138,3295754,3850772,0.1999,16.32,2.5
+BDR,Bridgeport/Sikorsky,Bridgeport,CT,78,213,25,84,466,534,,,
+BDY,Bandon,Bandon,OR,34,108,17,22,,,,,
+BED,Laurence G Hanscom Field,Bedford,MA,20909,57087,1084,18000,15407,27444,,,
+BET,BETHEL,Bethel,AK,177049,418814,43766,170882,168201,188805,0.3452,8.43,0.76
+BFB,Blue Fox Bay,Blue Fox Bay,AK,2,33,6,13,,,,,
+BFD,Bradford Regional,Bradford,PA,2799,9521,1051,2866,2865,2865,,,
+BFF,Scottsbluff/Western Nebraska Regional/Wm B Heilig Field,Scottsbluff,NE,21235,44418,760,21147,15039,15039,0.1824,19.41,2.41
+BFI,Boeing Field/King County International,Seattle,WA,33105,86349,4875,28471,23013,37408,,,
+BFK,Buffalo Municipal,Aurora,CO,0,0,0,0,0,0,,,
+BFL,Meadows Field,Bakersfield,CA,209759,272700,3084,217399,240515,251965,0.1622,18.59,2.1
+BFM,Mobile International,Mobile,AL,803,1846,13,4228,2021,2630,,,
+BFT,Beaufort,Beaufort,SC,429,704,5,285,,,,,
+BGM,Greater Binghamton/Edwin A Link Field,Binghamton,NY,9928,18909,286,15840,14607,14607,,,
+BGQ,BIG LAKE,Big Lake,AK,2,4,1,0,0,0,,,
+BGR,Bangor International,Bangor,ME,472455,584709,6373,430317,474432,531188,0.2407,19.48,3.05
+BGT,Bagdad,Bagdad,AZ,23,36,4,24,,,,,
+BHB,Hancock County/Bar Harbor,Bar Harbor,ME,8860,14332,1597,9828,10498,13631,,,
+BHM,Birmingham-Shuttlesworth International,Birmingham,AL,1646551,2187825,20855,1650514,1671253,1861271,0.1993,14.95,2.27
+BID,BLOCK ISLAND STATE,Block Island,RI,13623,30267,3902,20340,20127,21815,,,
+BIF,El Paso,El Paso,TX,1965,7121,38,1541,,,,,
+BIH,BISHOP,Bishop,CA,17031,27624,407,12864,12911,12911,0.3021,19.94,5.75
+BIL,Billings Logan International,Billings,MT,503223,632904,10251,503258,501017,596340,0.1238,17.68,1.28
+BIS,Bismarck Municipal,Bismarck/Mandan,ND,305405,374201,4581,311508,313616,376063,0.1808,20.39,2.57
+BJC,Rocky Mountain Metro,Broomfield,CO,680,1177,28,21808,20271,36571,,,
+BJI,Bemidji Regional,Bemidji,MN,28995,39254,742,27545,28496,34479,0.1194,15.46,1.01
+BKC,Buckland,Buckland,AK,3901,8761,1044,4314,,,,,
+BKG,Branson,Branson,MO,56,110,2,0,,,,,
+BKL,Burke Lakefront,Cleveland,OH,1288,3328,42,1447,1298,1721,,,
+BKW,Raleigh County Memorial,Beckley,WV,8501,23217,794,16303,5813,5813,,,
+BKX,Brookings Regional,Brookings,SD,43,90,3,24,2,2,,,
+BLD,Boulder City,Boulder City,NV,10862,19319,1647,26130,,,,,
+BLH,BLYTHE,Blythe,CA,3,7,1,0,0,0,,,
+BLI,Bellingham International,Bellingham,WA,203550,239302,2263,223610,224893,275702,0.121,15.83,1.48
+BLM,Monmouth Exec,Belmar/Farmingdale,NJ,290,761,82,272,448,448,,,
+BLV,Scott AFB/Midamerica St Louis,Belleville,IL,203276,239000,1377,187641,199660,204159,0.274,12.16,3.23
+BMC,Brigham City Regional,Brigham City,UT,2,14,1,0,0,0,,,
+BMG,Monroe County,Bloomington,IN,2243,3981,41,2170,2173,2705,,,
+BMI,Central Il Regional/Bloomington-Normal,Bloomington/Normal,IL,174873,231884,2785,159142,159302,163761,0.1576,16.07,2.67
+BML,Berlin Regional,Berlin,NH,4,16,2,3,7,7,,,
+BNA,Nashville International,Nashville,TN,13282276,17369778,117558,12349462,12614921,16023140,0.2997,16.79,3.02
+BNF,Baranof,Baranof,AK,11,22,5,6,,,,,
+BOI,Boise Air Trml/Gowen Field,Boise,ID,2614277,3330727,29303,2580516,2620905,3308344,0.1625,17.39,1.76
+BOS,General Edward Lawrence Logan International,Boston,MA,20957569,25917494,187894,21315850,21429836,26812236,0.2434,21.67,7.34
+BOW,Bartow Exec,Bartow,FL,5,8,1,4,6,6,,,
+BPT,Jack Brooks Regional,Beaumont/Port Arthur,TX,32523,48707,730,33769,34259,34381,0.1636,18.11,1.85
+BQK,Brunswick Golden Isles,Brunswick,GA,56394,77549,1067,53401,54602,66617,,,
+BQN,Rafael Hernandez,Aguadilla,PR,327117,386089,2233,333687,308715,399657,0.2252,12.49,3.64
+BRD,Brainerd Lakes Regional,Brainerd,MN,18537,34297,641,16143,16252,17260,0.1113,16.07,1.01
+BRL,Southeast Iowa Regional,Burlington,IA,5816,15172,605,4163,4180,4180,,,
+BRO,Brownsville/South Padre Island International,Brownsville,TX,139514,182355,2872,153138,136632,176597,0.114,11.96,1.21
+BRW,Wiley Post-Will Rogers Memorial,Barrow,AK,43141,71303,3327,43373,43308,43308,0.2837,7.71,1.03
+BTI,Barter Island,Barter Island,AK,2533,6396,824,2506,2226,2235,,,
+BTL,Battle Creek Exec at Kellogg Field,Battle Creek,MI,0,13,1,3,6,6,,,
+BTM,Bert Mooney,Butte,MT,24114,36744,732,21514,21997,26779,0.0997,18.12,1.63
+BTR,"Baton Rouge Metro, Ryan Field",Baton Rouge,LA,414201,526810,7124,424509,444502,478691,0.1834,15.69,1.87
+BTT,BETTLES,Bettles,AK,3044,5485,696,3016,1674,1674,,,
+BTV,Patrick Leahy Burlington International,Burlington,VT,698316,867927,9969,714769,745738,877725,0.2182,22.35,3.55
+BUF,Buffalo Niagara International,Buffalo,NY,2473544,3101895,25668,2552044,2576835,2878141,0.2369,16.2,2.74
+BUR,Bob Hope,Burbank,CA,3001332,4228942,36108,3334387,3166462,3860868,0.2012,18.02,1.64
+BVU,Boulder City Municipal,Beluga,AK,914,2260,602,1063,57243,57243,,,
+BVX,Batesville Regional,Batesville,AR,4,9,1,0,0,0,,,
+BVY,Beverly Regional,Beverly,MA,95,281,34,29,192,192,,,
+BWD,Brownwood Regional,Brownwood,TX,0,13,1,0,0,0,,,
+BWG,Bowling Green-Warren County Regional,Bowling Green,KY,1401,1754,11,1592,1594,1594,,,
+BWI,Baltimore/Washington International Thurgood Marshall,Baltimore,MD,11883259,15701918,96705,12463912,12139819,14796235,0.2876,15.47,2.35
+BYA,BOUNDARY,Boundary,AK,2,4,1,0,0,0,,,
+BYH,Arkansas International,Blytheville,AR,0,0,0,0,5,5,,,
+BYW,Blakely Island,Blakely Island,WA,8,14,2,4,,,,,
+BZN,Bozeman Yellowstone International,Bozeman,MT,1505262,1855789,13040,1386904,1454274,1815288,0.2104,17.85,2.55
+C01,Camarillo,Camarillo,CA,35,113,12,34,,,,,
+CAE,Columbia Metro,Columbia,SC,689966,862608,12054,684955,693733,830225,0.2015,15.95,2.58
+CAK,Akron-Canton Regional,Akron,OH,592357,789434,7553,435512,482612,499250,0.2356,20.2,4.34
+CCR,Buchanan Field,Concord,CA,12131,16526,555,13812,13675,13675,,,
+CDB,COLD BAY,Cold Bay,AK,2230,15118,1089,2759,2516,2516,,,
+CDC,Cedar City Regional,Cedar City,UT,13389,33209,639,12341,12394,12394,0.0367,17.96,0.33
+CDL,Candle,Candle,AK,8,54,6,4,,,,,
+CDR,Chadron Municipal,Chadron,NE,2374,5612,624,827,831,831,,,
+CDV,Merle K (Mudhole) Smith,Cordova,AK,31182,91972,712,32279,18176,18176,0.1394,7.07,1.08
+CDW,Essex County,Caldwell,NJ,45,3616,452,64,176,176,,,
+CEC,Jack McNamara Field,Crescent City,CA,7582,14443,498,7563,7567,7567,,,
+CEF,Westover ARB/Metro,Chicopee Falls,MA,897,1218,8,440,412,412,,,
+CEM,CENTRAL,Central,AK,150,1651,214,161,48,48,,,
+CEU,Oconee County Regional,Clemson,SC,24,58,6,4,149,149,,,
+CEW,Bob Sikes,Crestview,FL,8,8,1,0,4,4,,,
+CEZ,Cortez Municipal,Cortez,CO,7067,10656,1183,7840,7861,7861,,,
+CFT,GREENLEE COUNTY,Clifton,AZ,95,223,25,75,75,75,,,
+CGA,CRAIG,Craig,AK,10,200,24,75,64,64,,,
+CGE,Cambridge-Dorchester Regional,Cambridge,MD,4,8,1,0,30,30,,,
+CGF,Cuyahoga County,Cleveland,OH,20,120,14,18,69,87,,,
+CGI,Cape Girardeau Regional,Cape Girardeau,MO,12386,19064,637,9971,9998,9998,,,
+CHA,Lovell Field,Chattanooga,TN,669780,858833,11408,630266,679266,781443,0.2299,16.58,2.56
+CHO,Charlottesville-Albemarle,Charlottesville,VA,347351,433476,7248,360803,376777,454107,0.2543,19.26,4.66
+CHP,CIRCLE HOT SPRINGS,Circle Hot Springs,AK,0,17,5,3,3,3,,,
+CHS,Charleston AFB/International,Charleston,SC,3209412,4172740,32079,3154515,3254626,4118456,0.2132,16.83,2.85
+CHU,Houston County,Chuathbaluk,AK,468,2144,335,399,153,153,,,
+CIC,Chico Regional,Chico,CA,0,0,0,2,10,10,,,
+CID,The Eastern Iowa,Cedar Rapids/Iowa City,IA,831142,1037084,9825,793988,842594,958311,0.223,16.21,3.12
+CIK,CHALKYITSIK,Chalkyitsik,AK,872,1706,230,1056,740,812,,,
+CIU,Chippewa County International,Sault Ste. Marie,MI,27756,38554,768,29655,30255,36172,0.2197,22.48,2.06
+CKB,North Central West Virginia,Clarksburg/Fairmont,WV,42995,68006,945,41541,36955,46540,0.3141,16.99,5.42
+CKD,Crooked Creek,Crooked Creek,AK,331,2214,342,346,,,,,
+CKU,Cordova Municipal,Cordova,AK,0,4,1,6,0,0,,,
+CKV,Outlaw Field,Clarksville,TN,4,8,1,7,7,7,,,
+CKX,CHICKEN,Chicken,AK,24,213,107,13,21,21,,,
+CLD,Carlsbad,Carlsbad,CA,117827,170265,3263,53655,,,0.2011,18.31,3.68
+CLE,Cleveland-Hopkins International,Cleveland,OH,4864966,6467967,46395,4893451,4770865,5794542,0.1992,16.93,2.6
+CLL,Easterwood Field,College Station/Bryan,TX,70049,97897,1261,70030,67692,69961,0.1365,13.41,1.19
+CLM,William R Fairchild International,Port Angeles,WA,22,48,7,4,405,405,,,
+CLP,CLARKS POINT,Clarks Point,AK,1338,4337,558,1170,488,488,,,
+CLS,CHEHALIS-CENTRALIA,Chehalis,WA,2,6,1,0,0,0,,,
+CLT,Charlotte/Douglas International,Charlotte,NC,24408968,30921139,248648,26705374,25481445,32993486,0.2536,20.84,1.82
+CLU,Columbus,Columbus,IN,0,0,0,0,,,,,
+CMH,John Glenn Columbus International,Columbus,OH,4418977,5917564,48564,4411770,4450842,5307097,0.1987,16.26,2.55
+CMI,University of Illinois/Willard,Champaign/Urbana,IL,89530,130663,1862,86455,91464,91464,0.189,14.18,2.72
+CMX,Houghton County Memorial,Hancock/Houghton,MI,29107,38344,756,30038,30600,36115,0.2367,21.22,7.58
+CNM,Cavern City Air Terminal,Carlsbad,NM,5362,13238,714,4368,4386,4521,,,
+CNO,CHINO,Chino,CA,0,0,0,4,18,18,,,
+CNW,TSTC Waco,Waco,TX,186,402,3,503,0,0,,,
+CNY,Canyonlands Regional,Moab,UT,10099,17689,590,12519,12533,12533,,,
+CO7,Meeker,Meeker,CO,6,9,1,0,,,,,
+COD,Yellowstone Regional,Cody,WY,35892,49410,981,35673,36340,42964,0.2794,24.08,1.56
+COE,Coeur D'Alene/Pappy Boyington Field,Coeur d'Alene,ID,48,121,13,70,144,144,,,
+COI,Merritt Island,Merritt Island,FL,1,8,1,0,64,64,,,
+CON,Concord Municipal,Concord,NH,14,56,6,12,54,54,,,
+COS,City of Colorado Springs Municipal,Colorado Springs,CO,1231698,1598688,14303,1269029,1198809,1351653,0.2078,20.64,2.17
+COU,Columbia Regional,Columbia,MO,190097,269820,3997,109624,117673,117673,0.1994,17.12,3.8
+CPR,Casper/Natrona County International,Casper,WY,111074,148493,2702,101734,104989,118977,0.1555,23.48,2.55
+CPS,St Louis Downtown,St. Louis,MO,5957,17815,165,6392,4289,6710,,,
+CPX,BENJAMIN RIVERA NORIEGA,Culebra,PR,11897,23154,3197,19502,17777,17777,,,
+CRE,Grand Strand,Myrtle Beach,SC,3,8,1,0,35,35,,,
+CRG,Jacksonville Exec at Craig,Jacksonville,FL,17,58,7,62,291,291,,,
+CRP,Corpus Christi International,Corpus Christi,TX,376146,503475,6161,383013,383540,423444,0.1725,15,1.78
+CRW,West Virginia International Yeager,Charleston/Dunbar,WV,220618,291881,4017,221301,230491,247133,0.2692,24.29,4.59
+CRX,Roscoe Turner,Corinth,MS,0,8,1,0,0,0,,,
+CSG,Columbus,Columbus,GA,54623,73633,937,55627,50674,59592,,,
+CSN,Carson City,Carson City,NV,3,7,1,1,,,,,
+CT1,Plainville,Plainville,CT,4,16,2,16,,,,,
+CT7,Chester,Chester,CT,16,32,4,0,,,,,
+CTH,Coatesville,Coatesville,PA,7,16,2,47,,,,,
+CVG,Cincinnati/Northern Kentucky International,Cincinnati,OH,4433861,5681407,45504,4421895,4371505,5300139,0.1935,16.29,2.56
+CVN,Clovis Regional,Clovis,NM,11943,22679,619,12022,12024,12024,,,
+CVO,Corvallis Municipal,Corvallis,OR,30,60,2,0,1,1,,,
+CVX,Charlevoix Municipal,Charlevoix,MI,5,8,1,0,13565,13565,,,
+CWA,Central Wisconsin,Mosinee,WI,92414,124125,1732,84235,89207,89729,0.1853,15.72,3.21
+CWF,Chennault International,Lake Charles,LA,468,532,4,436,376,601,,,
+CXF,COLDFOOT,Coldfoot,AK,5724,10228,1235,6181,5339,5339,,,
+CXL,Calexico International,Calexico,CA,24,36,4,34,34,34,,,
+CXO,Conroe/North Houston Regional,Conroe,TX,3124,4180,86,82,87,87,,,
+CYF,Chefornak,Chefornak,AK,5005,14326,1942,5294,,,,,
+CYS,Cheyenne Regional/Jerry Olson Field,Cheyenne,WY,31725,38735,754,31025,26473,26473,0.1466,20.83,3.52
+CZF,Cape Romanzof,Cape Romanzof,AK,5,39,6,62,,,,,
+CZN,CHISANA,Chisana,AK,202,428,158,149,157,157,,,
+CZO,Chistochina,Chistochina,AK,0,5,2,0,,,,,
+DAB,Daytona Beach International,Daytona Beach,FL,420685,530494,3957,361204,427944,501296,0.1899,15.24,2.13
+DAG,Barstow-Daggett,Daggett,CA,6,7,1,6,13,13,,,
+DAL,Dallas Love Field,Dallas,TX,8335155,11314651,73841,8389320,8101149,8834300,0.3347,13.38,2.48
+DAY,James M Cox Dayton International,Dayton,OH,620725,787225,10212,646254,654928,720985,0.1961,18.23,3.25
+DBN,W H 'Bud' Barron,Dublin,GA,0,8,1,0,0,0,,,
+DBQ,Dubuque Regional,Dubuque,IA,4130,7552,118,7373,6870,7872,,,
+DCA,Ronald Reagan Washington Ntl,Washington,DC,11923040,15888751,145302,12188463,12100300,13904255,0.2771,22.74,6.45
+DCK,DAHL CREEK,Dahl Creek,AK,58,319,40,4,4,4,,,
+DCU,Pryor Field Regional,Decatur,AL,0,0,0,17,17,17,,,
+DDC,Dodge City Regional,Dodge City,KS,9048,31550,631,9209,9244,9559,0.2165,18.7,1.97
+DE2,Middletown,Middletown,DE,4,16,2,4,,,,,
+DE3,Dover-Cheswold,Dover-Cheswold,DE,23,32,4,2,,,,,
+DEC,DECATUR,Decatur,IL,9783,30564,613,12199,12205,15105,0.2175,18.21,6.79
+DEN,Denver International,Denver,CO,40250522,49841410,341883,40079433,39927406,49403410,0.2457,19.81,4.16
+DET,Coleman A Young Municipal,Detroit,MI,25,54,5,39,52,61,,,
+DFW,Dallas-Fort Worth International,Dallas/Fort Worth,TX,41021270,50251261,350832,41657085,41362595,50145187,0.2899,19.03,2.95
+DGB,Danger Bay,Danger Bay,AK,184,1448,255,217,,,,,
+DHB,Deer Harbor,Deer Harbor,WA,1695,4666,611,1840,,,,,
+DHN,Dothan Regional,Dothan,AL,55836,74539,1022,49766,52519,52519,,,
+DIK,Dickinson/Theodore Roosevelt Regional,Dickinson,ND,23739,35050,701,25176,25657,30398,0.1664,28.38,3.29
+DIO,Diomede Island,Diomede Island,AK,195,531,59,190,,,,,
+DJN,Delta Junction,Delta Junction,AK,4,9,1,29,,,,,
+DLG,DILLINGHAM,Dillingham,AK,33956,76991,5117,34008,34310,39828,,,
+DLH,Duluth International,Duluth,MN,143603,176193,2658,144965,162681,162681,0.2049,20.36,3.45
+DLS,Columbia Gorge Regional/The Dalles Municipal,The Dalles,OR,12,28,3,0,3,3,,,
+DMA,Tucson,Tucson,AZ,188,360,2,260,,,,,
+DOV,Dover,Dover,DE,0,0,0,8,,,,,
+DPA,Dupage,Chicago,IL,52,231,20,35,77,77,,,
+DQK,Fort Drum,Fort Drum,NY,70,635,4,793,,,,,
+DQL,Anchorage,Anchorage,AK,0,24,3,3,,,,,
+DQN,New Smyrna Beach,New Smyrna Beach,FL,2,8,1,0,,,,,
+DQS,Whitmore,Whitmore,AZ,1630,3340,210,5269,,,,,
+DRG,Deering,Deering,AK,2942,6964,789,2876,,,,,
+DRO,Durango-La Plata County,Durango,CO,302854,383071,4698,274236,310962,356254,0.1782,21.89,1.56
+DRT,Del Rio International,Del Rio,TX,5,9,1,0,0,0,,,
+DSI,Destin,Destin,FL,3621,5303,186,2896,,,,,
+DSM,Des Moines International,Des Moines,IA,1625490,2090647,18558,1598959,1657866,2049821,0.2065,16.42,2.96
+DTO,Denton Enterprise,Denton,TX,0,0,0,26,14,14,,,
+DTR,Decatur Island,Decatur Island,WA,4,6,1,0,,,,,
+DTW,Detroit Metro Wayne County,Detroit,MI,15907713,19892346,152209,16325474,16524972,19876520,0.2203,19.64,2.49
+DUC,Halliburton Field,Duncan,OK,6,11,1,0,0,0,,,
+DUG,Bisbee Douglas International,Douglas,AZ,1,7,1,0,0,0,,,
+DUJ,Dubois Regional,DuBois,PA,4765,15467,1710,4644,4693,5135,,,
+DUT,UNALASKA,Unalaska,AK,21995,39050,2032,20326,20169,20169,,,
+DVL,Devils Lake Regional,Devils Lake,ND,12331,31200,624,12456,9788,10412,0.2027,22.95,0.67
+DVT,Phoenix Deer Valley,Phoenix,AZ,23,134,13,85,93,149,,,
+DWA,YOLO COUNTY,Davis/Woodland/Winters,CA,2,7,1,0,2,2,,,
+DWH,David Wayne Hooks Memorial,Houston,TX,1,29,3,28,44,58,,,
+DXR,Danbury Municipal,Danbury,CT,54,104,13,54,75,77,,,
+EAA,EAGLE,Eagle,AK,679,2215,266,683,676,676,,,
+EAR,Kearney Regional,Kearney,NE,30179,39400,788,22354,22353,22353,0.1764,19.2,3.78
+EAT,Pangborn Memorial,Wenatchee,WA,46100,53920,713,43614,44637,55745,,,
+EAU,Chippewa Valley Regional,Eau Claire,WI,27936,39306,661,25302,31328,33558,0.2613,21.26,8.79
+ECP,Northwest Florida Beaches International,Panama City,FL,995430,1259277,11096,944037,981365,1184458,0.224,13.61,2.59
+EDA,Edna Bay,Edna Bay,AK,76,1036,118,58,,,,,
+EDF,Anchorage,Anchorage,AK,0,328,2,0,,,,,
+EEK,EEK,Eek,AK,5263,15097,2259,4877,3114,3114,,,
+EEN,DILLANT/HOPKINS,Keene,NH,5,24,3,12,44,44,,,
+EFD,Ellington,Houston,TX,1,12,1,0,16,16,,,
+EFK,Northeast Kingdom International,Newport,VT,17,42,5,12,31,31,,,
+EGE,Eagle County Regional,Eagle,CO,330262,504110,3935,310824,356481,368763,0.2815,23.28,4.84
+EGV,Eagle River Union,Eagle River,WI,7,36,3,21,23,23,,,
+EGX,Egegik,Egegik,AK,448,2631,407,583,,,,,
+EHM,Cape Newenham,Cape Newenham,AK,11,54,8,89,,,,,
+EHR,HENDERSON CITY-COUNTY,Eagle Harbor,AK,2,6,1,7,0,0,,,
+EIL,Fairbanks,Fairbanks,AK,0,0,0,0,,,,,
+EKA,Murray Field,Eureka,CA,0,0,0,0,0,0,,,
+EKI,Elkhart,Elkhart,IN,4,24,3,0,,,,,
+EKO,Elko Regional,Elko,NV,19594,28922,580,14349,14779,19255,0.0452,15.24,0.1
+EKX,Addington Field,Elizabethtown,KY,14,16,1,0,0,0,,,
+EKY,BESSEMER,Bessemer,AL,2,24,3,0,15,15,,,
+ELD,South Arkansas Regional at Goodwin Field,El Dorado,AR,2570,13375,558,2477,2475,2475,,,
+ELI,ELIM,Elim,AK,3863,8832,1031,3832,2034,2115,,,
+ELM,Elmira/Corning Regional,Elmira/Corning,NY,110215,134548,1324,101114,112547,112547,0.2185,17.33,1.95
+ELN,Bowers Field,Ellensburg,WA,2,12,2,0,0,0,,,
+ELP,El Paso International,El Paso,TX,1966834,2756164,20055,1983701,1888527,2255501,0.2046,15.12,1.4
+ELV,ELFIN COVE,Elfin Cove,AK,606,2607,298,520,520,610,,,
+EMK,Emmonak,Emmonak,AK,10596,42369,6145,10014,,,,,
+EMT,San Gabriel Valley,El Monte,CA,4,8,1,2,11,11,,,
+ENA,Kenai Municipal,Kenai,AK,75680,110223,11723,65678,72553,72553,,,
+ENN,Nenana Municipal,Nenana,AK,14,134,17,9,1,1,,,
+ENV,WENDOVER,Wendover,UT,4,6,1,0,0,0,,,
+ENW,Kenosha Regional,Kenosha,WI,18,36,3,2,23,23,,,
+ERI,Erie International/Tom Ridge Field,Erie,PA,67874,85018,1328,62589,74737,74737,,,
+ERV,Kerrville Municipal/Louis Schreiner Field,Kerrville,TX,7,13,1,0,39,39,,,
+ESC,Delta County,Escanaba,MI,16251,30410,603,18193,18223,18430,0.1244,18.81,1.91
+ESD,Eastsound,Eastsound,WA,8263,13495,1614,8871,,,,,
+ESN,Easton/Newnam Field,Easton,MD,25,98,11,20,108,117,,,
+EUG,Mahlon Sweet Field,Eugene,OR,865657,1201753,10904,833865,869809,1075918,0.1802,16.57,1.62
+EVV,Evansville Regional,Evansville,IN,230908,305606,4070,223374,244202,282677,0.2046,18.05,3.08
+EWB,New Bedford Regional,New Bedford/Fall River,MA,2151,5658,630,3022,4556,4556,,,
+EWN,Coastal Carolina Regional,New Bern/Morehead/Beaufort,NC,90888,126094,2076,94556,92664,101450,,,
+EWR,Newark Liberty International,Newark,NJ,23505689,27975259,183524,23627260,23526921,28725638,0.2025,25.25,7.55
+EWU,Mertarvik,Mertarvik,AK,0,0,0,0,2416,2416,,,
+EXI,EXCURSION INLET,Excursion Inlet,AK,24,133,32,111,23,23,,,
+EYW,Key West International,Key West,FL,798783,1052371,11476,754597,786334,902766,0.2401,14.89,3.44
+FAI,Fairbanks International,Fairbanks,AK,568617,796930,15959,568200,538040,660642,0.1714,14.64,1.74
+FAK,False Island,False Island,AK,2,9,1,2,,,,,
+FAR,Hector International,Fargo,ND,616260,743189,8071,599498,623122,730498,0.1938,19.99,2.91
+FAT,Fresno Yosemite International,Fresno,CA,1392709,1783467,14996,1398982,1423589,1795664,0.1787,17.22,1.86
+FAY,Fayetteville Regional/Grannis Field,Fayetteville,NC,157920,208786,3440,176436,172576,199189,,,
+FBK,Fairbanks,Fairbanks,AK,68,308,17,13,,,,,
+FBS,Friday Harbor,Friday Harbor,WA,5241,13155,1708,5814,,,,,
+FDK,Frederick Municipal,Frederick,MD,17,48,6,17,34,44,,,
+FFO,Dayton,Dayton,OH,180,549,3,200,,,,,
+FFT,Capital City,Frankfort,KY,6,16,2,0,0,0,,,
+FHB,Fernandina Beach Municipal,Fernandina Beach,FL,35,91,11,2,31,31,,,
+FID,Fishers Island,Fishers Island,NY,111,232,29,86,,,,,
+FKL,Venango Regional,Franklin/Oil City,PA,11,15,1,0,0,0,,,
+FL1,Zephyrhills,Zephyrhills,FL,3,8,1,8,,,,,
+FL4,Bunnell,Bunnell,FL,6,24,3,5,,,,,
+FL5,Williston,Williston,FL,8,16,2,0,,,,,
+FL7,Placida,Placida,FL,15,32,4,0,,,,,
+FLG,FLAGSTAFF PULLIAM,Flagstaff,AZ,87679,118051,1670,82351,79613,80507,0.2277,21.34,1.88
+FLL,Fort Lauderdale/Hollywood International,Fort Lauderdale,FL,15520345,19500869,114986,15797859,15401778,20836983,0.3092,18.5,5.21
+FLO,Florence Regional,Florence,SC,21382,39108,783,26687,26951,27007,,,
+FLT,FLAT,Flat,AK,0,4,1,26,16,16,,,
+FMN,Four Corners Regional,Farmington,NM,11210,18680,371,4839,7084,7084,0.1068,14.93,2.72
+FMY,Page Field,Fort Myers,FL,40,165,20,14,185,185,,,
+FNL,Northern Colorado Regional,Fort Collins/Loveland,CO,3518,6301,43,3554,2405,2861,,,
+FNR,FUNTER BAY,Funter Bay Alaska,AK,2,4,1,19,19,19,,,
+FNT,Bishop International,Flint,MI,328096,393000,3403,333263,357129,357129,0.2497,19.1,4.31
+FOD,Fort Dodge Regional,Fort Dodge,IA,11032,32672,648,8611,8611,8611,0.2955,17.34,5.92
+FOE,Topeka Regional,Topeka,KS,1573,8202,51,3872,3049,4428,,,
+FOK,Francis S Gabreski,Westhampton,NY,638,2405,230,476,698,1044,,,
+FPR,Treasure Coast International,Fort Pierce,FL,52,110,14,32,218,227,,,
+FRD,Friday Harbor,Friday Harbor,WA,11219,18736,2317,11747,,,,,
+FRG,Republic,East Farmingdale,NY,2309,6337,194,2224,10088,10788,,,
+FRY,Fryeburg,Fryeburg,ME,17,24,3,13,,,,,
+FSD,Joe Foss Field,Sioux Falls,SD,749751,914469,9317,742523,763856,925790,0.2096,19.01,3.03
+FSM,Fort Smith Regional,Fort Smith,AR,58097,82103,1145,60505,59813,59813,0.1429,15.53,1.39
+FTW,Fort Worth Meacham International,Dallas/Fort Worth,TX,2658,6817,64,2594,3434,4536,,,
+FTY,Fulton County Exec/Charlie Brown Field,Atlanta,GA,101,476,37,100,248,257,,,
+FVG,Wickenburg,Wickenburg,AZ,8,9,1,0,,,,,
+FVO,Aurora,Aurora,OR,4,27,4,3,,,,,
+FVQ,Donlin Creek Mine,Donlin Creek Mine,AK,0,0,0,0,,,,,
+FVZ,Deadhorse,Deadhorse,AK,19,186,33,23,,,,,
+FWA,Fort Wayne International,Fort Wayne,IN,494855,617828,8026,480101,493959,583601,0.2483,21.63,4.61
+FWH,Fort Worth,Fort Worth,TX,124,312,2,0,,,,,
+FWL,Farewell,Farewell,AK,0,0,0,0,,,,,
+FXE,Fort Lauderdale Exec,Fort Lauderdale,FL,19372,29163,2163,3572,3570,7369,,,
+FYU,Fort Yukon,Fort Yukon,AK,6632,12475,1535,6529,5447,6015,,,
+FYV,Drake Field,Fayetteville,AR,170,812,16,545,548,578,,,
+GA2,Carrollton,Carrollton,GA,6,8,1,0,,,,,
+GA6,Canton,Canton,GA,0,8,1,0,,,,,
+GA7,Greensboro,Greensboro,GA,20,67,5,0,,,,,
+GA9,Cartersville,Cartersville,GA,3,24,2,0,,,,,
+GAD,Northeast Alabama Regional,Gadsden,AL,2838,3708,75,0,5,5,,,
+GAI,Montgomery County Airpark,Gaithersburg,MD,26,80,10,48,397,397,,,
+GAL,Edward G Pitka Sr,Galena,AK,12277,22831,2840,12757,11887,11887,,,
+GAM,GAMBELL,Gambell,AK,4292,7728,981,4453,2886,2886,,,
+GBH,GALBRAITH LAKE,Galbraith Lake,AK,324,697,63,372,365,365,,,
+GBR,Great Barrington,Great Barrington,MA,3,8,1,13,,,,,
+GCC,Northeast Wyoming Regional,Gillette,WY,28752,38750,775,30584,30602,30602,0.1601,23.25,3.24
+GCK,Garden City Regional,Garden City,KS,35713,52687,746,35799,34989,40356,0.1791,17.18,1.82
+GCN,Grand Canyon Ntl Park,Grand Canyon,AZ,16409,22075,1519,32707,97235,97235,,,
+GDC,Greenville,Greenville,SC,3,8,1,0,,,,,
+GDV,Dawson Community,Glendive,MT,2011,6228,692,2136,2136,2136,,,
+GED,Delaware Coastal,Georgetown,DE,52,133,16,11,49,49,,,
+GEG,Spokane International,Spokane,WA,2118786,2712085,22122,2108462,2118990,2500774,0.1647,16.78,1.6
+GEK,Ganes Creek,Ganes Creek,AK,0,0,0,0,,,,,
+GEY,South Big Horn County,Greybull,WY,0,0,0,0,0,0,,,
+GFK,Grand Forks International,Grand Forks,ND,81324,102815,1370,95170,93351,93351,0.1226,19.02,0.98
+GFL,Floyd Bennett Memorial,Glens Falls,NY,47,168,21,25,68,68,,,
+GGE,GEORGETOWN COUNTY,Georgetown,SC,1,124,6,0,112,112,,,
+GGG,East Texas Regional,Longview,TX,34144,50053,718,33987,33128,52558,0.1449,13.43,1.44
+GGW,Wokal Field/Glasgow-Valley County,Glasgow,MT,3029,6264,696,3078,3101,3236,,,
+GJT,Grand Junction Regional,Grand Junction,CO,345767,449834,5583,321521,332959,380644,0.1544,21.05,1.73
+GKN,GULKANA,Gulkana,AK,138,1073,242,484,320,320,,,
+GLE,Gainesville Municipal,Gainesville,TX,12,13,1,15,15,15,,,
+GLH,Greenville Mid-Delta,Greenville,MS,10904,18365,614,6529,6279,7386,,,
+GLR,Gaylord Regional,Gaylord,MI,0,8,1,0,11,11,,,
+GLV,GOLOVIN,Golovin,AK,3308,7204,809,3439,1439,1439,,,
+GLW,Glasgow Municipal,Glasgow,KY,14,16,1,0,0,0,,,
+GMT,Granite Mountain,Granite Mountain,AK,0,2,1,0,,,,,
+GMU,GREENVILLE DOWNTOWN,Greenville,SC,1,16,2,4,130,130,,,
+GNU,GOODNEWS,Goodnews Bay,AK,1221,6168,854,1292,1201,1354,,,
+GNV,Gainesville Regional,Gainesville,FL,287814,363506,4560,285388,293600,358649,0.147,13.15,1.69
+GON,GROTON-NEW LONDON,New London/Groton,CT,84,278,34,63,141,188,,,
+GPI,Glacier Park International,Kalispell,MT,543790,642057,5576,554082,553059,688775,0.1973,18.22,2.53
+GPT,Gulfport-Biloxi International,Gulfport/Biloxi,MS,447002,565490,5763,446467,410591,451071,0.1548,14.84,1.67
+GRB,Green Bay/Austin Straubel International,Green Bay,WI,351609,464555,6308,350514,371984,413524,0.1874,18.24,3.53
+GRI,Central Nebraska Regional,Grand Island,NE,70568,95815,949,75141,80790,82669,0.2729,17.05,1.88
+GRK,Robert Gray AAF,Killeen,TX,87555,174699,2415,96257,100513,100513,0.1638,16.82,1.36
+GRR,Gerald R Ford International,Grand Rapids,MI,2119142,2609677,21542,2120602,2198811,2680762,0.2091,19.11,3.04
+GSB,Goldsboro,Goldsboro,NC,0,0,0,99,,,,,
+GSO,Piedmont Triad International,Greensboro/High Point,NC,1010478,1327662,15771,1024708,1073335,1211662,0.1891,17.1,2.41
+GSP,Greenville Spartanburg International,Greer,SC,1548638,1943807,20319,1506829,1549212,1888797,0.1994,16.23,3.1
+GST,GUSTAVUS,Gustavus,AK,9878,19150,1036,10270,10278,10278,,,
+GTF,Great Falls International,Great Falls,MT,184385,225840,2395,189279,176154,211772,0.1101,15.15,1.2
+GTR,Golden Triangle Regional,Columbus,MS,66075,83683,1113,54613,63907,63907,0.2725,16.64,1.44
+GTU,Georgetown Exec,Georgetown,TX,11,13,1,0,7,7,,,
+GUC,Gunnison-Crested Butte Regional,Gunnison,CO,78365,107829,1531,69008,70058,80721,0.1478,26.64,2.44
+GUF,Gulf Shores,Gulf Shores,AL,103472,142388,820,23537,,,0.2936,12.84,1.47
+GUM,Guam International,Guam,TT,862360,1280407,6689,945237,1058840,1406150,0.131,15.73,3.09
+GUP,Gallup Municipal,Gallup,NM,3645,5562,618,3673,3678,3678,,,
+GUS,Peru,Peru,IN,0,0,0,0,,,,,
+GVE,Gordonville,Gordonville,VA,4,14,1,0,,,,,
+GVL,Lee Gilmer Memorial,Gainesville,GA,7,26,3,4,112,112,,,
+GYR,Phoenix Goodyear,Goodyear,AZ,1,7,1,0,5,5,,,
+GYY,Gary/Chicago International,Gary,IN,2156,3838,26,7500,7527,13880,,,
+HAF,HALF MOON BAY,Half Moon Bay,CA,3,15,2,0,3,3,,,
+HAR,Harrisburg,Harrisburg,PA,16,40,5,6,,,,,
+HCR,Heber Valley,Holy Cross,AK,979,5377,794,925,613,613,,,
+HDN,Yampa Valley,Hayden,CO,227851,332776,2502,228938,227648,254401,0.2627,21.95,6.54
+HEZ,Hardy-Anders Field/Natchez-Adams County,Natchez,MS,900,3900,78,3,0,0,,,
+HFD,HARTFORD-BRAINARD,Hartford,CT,21,80,10,32,65,65,,,
+HGR,Hagerstown Regional/Richard A Henson Field,Hagerstown,MD,41992,48410,284,44559,46102,58448,,,
+HGZ,Hogatza,Hogatza,AK,5,19,3,0,,,,,
+HHH,Hilton Head,Hilton Head,SC,126652,179132,2415,117212,,,0.1971,16.61,2.59
+HHR,Jack Northrop Field/Hawthorne Municipal,Hawthorne,CA,6332,11697,807,6474,6021,9801,,,
+HIB,Range Regional,Hibbing,MN,13639,34286,646,12568,12569,12569,0.1288,16.79,0.9
+HIE,Mount Washington Regional,Whitefield,NH,4,16,2,7,9,9,,,
+HIF,Ogden,Ogden,UT,0,243,1,0,,,,,
+HII,LAKE HAVASU CITY,Lake Havasu City,AZ,31,52,6,18,19,19,,,
+HIK,Honolulu,Honolulu,HI,0,0,0,0,,,,,
+HIO,PORTLAND-HILLSBORO,Hillsboro,OR,47,167,25,46,76,89,,,
+HKB,Healy,Healy,AK,1725,3433,415,1589,,,,,
+HKS,Hawkins Field,Jackson,MS,2,9,1,0,0,0,,,
+HKY,Hickory Regional,Hickory,NC,135,184,2,352,301,301,,,
+HLG,Wheeling Ohio County,Wheeling,WV,10,24,3,0,0,0,,,
+HLI,Hollister,Hollister,CA,30,30,1,0,,,,,
+HLN,Helena Regional,Helena,MT,105190,135216,1866,102136,103010,103282,0.085,20.09,1.73
+HNH,HOONAH,Hoonah,AK,5859,12754,1334,5562,5511,5511,,,
+HNL,Daniel K Inouye International,Honolulu,HI,10231578,12970905,81976,10573076,10533755,12652899,0.1675,16.9,1.51
+HNM,HANA,Hana,HI,2063,7128,792,2474,2528,3034,,,
+HNS,HAINES,Haines,AK,7265,15906,1548,7641,6198,6679,,,
+HOB,Lea County Regional,Hobbs,NM,28458,43484,957,28315,28308,28592,0.1587,16.5,4.64
+HOM,HOMER,Homer,AK,19774,45273,4420,24237,23865,24688,,,
+HOP,Hopkinsville,Hopkinsville,KY,408,918,5,97,,,,,
+HOT,Memorial Field,Hot Springs,AR,3157,6455,806,2951,2955,2955,,,
+HOU,William P Hobby,Houston,TX,6554947,8951423,57907,6903242,6822422,8620337,0.2847,13.12,2.33
+HPB,HOOPER BAY,Hooper Bay,AK,7105,21440,2493,6771,5155,5173,,,
+HPN,Westchester County,White Plains,NY,1172025,1581188,17784,1189862,1216122,1339301,0.2373,17.37,3.83
+HQM,Bowerman Field,Hoquiam,WA,4,6,1,1,1,1,,,
+HRL,Valley International,Harlingen/San Benito,TX,602692,938723,7832,599010,573806,639403,0.1821,12.33,0.85
+HRO,Boone County,Harrison,AR,4146,6728,841,3736,3745,3745,,,
+HSH,Las Vegas,Las Vegas,NV,121,378,36,168,,,,,
+HSL,Huslia,Huslia,AK,3338,6854,859,3803,,,,,
+HSV,Huntsville International-Carl T Jones Field,Huntsville,AL,898083,1112465,14430,856651,886141,1010077,0.2087,16.54,2.55
+HTO,East Hampton,East Hampton,NY,1190,3093,386,2940,,,,,
+HTS,Tri-State/Milton J Ferguson Field,Ashland,WV,97860,129732,1458,105661,109301,109301,0.4988,10.3,4.95
+HUF,Terre Haute Regional,Terre Haute,IN,551,1214,9,412,815,890,,,
+HUM,HOUMA-TERREBONNE,Houma,LA,0,0,0,66,4,4,,,
+HUS,HUGHES,Hughes,AK,1543,2765,366,1804,860,914,,,
+HUT,Hutchinson Regional,Hutchinson,KS,11,24,2,0,82,82,,,
+HVC,Hopkinsville-Christian County,Hopkinsville,KY,13,21,2,0,35,35,,,
+HVN,Tweed/New Haven,New Haven,CT,733705,949189,5677,721354,827851,859973,,,
+HVR,Havre City-County,Havre,MT,3080,5949,661,3166,3188,3451,,,
+HWD,Hayward Exec,Hayward,CA,7,84,7,17,24,33,,,
+HYA,Cape Cod Gateway,Hyannis,MA,30315,73319,5039,33383,41300,41300,0.2564,18.28,2.66
+HYG,HYDABURG,Hydaburg,AK,11,496,76,2,1,1,,,
+HYL,Clark Bay,Hollis,AK,14,436,52,59,45,45,,,
+HYS,Hays Regional,Hays,KS,15786,29300,586,17187,17671,17671,0.1478,15.35,1.93
+IAB,Wichita,Wichita,KS,60,4832,66,0,,,,,
+IAD,Washington Dulles International,Washington,DC,13660728,17012119,125261,13951267,14400920,17750467,0.1697,22.13,2.95
+IAG,Niagara Falls International,Niagara Falls,NY,60131,68283,381,64258,64635,64644,0.2612,15.95,1.85
+IAH,George Bush Intcntl/Houston,Houston,TX,23171739,28980876,213259,23386323,23728837,29207011,0.2106,20.44,3.7
+IAN,Bob Baker Memorial,Kiana,AK,3506,8051,924,4049,2576,2871,,,
+ICT,Wichita Dwight D Eisenhower Ntl,Wichita,KS,952328,1246189,13328,925557,927514,1100707,0.1995,15.98,2.63
+ID1,Driggs,Driggs,ID,5,14,1,0,,,,,
+IDA,Idaho Falls Regional,Idaho Falls,ID,377052,441597,5232,344084,368559,435206,0.1807,19.35,1.81
+IFP,Laughlin/Bullhead International,Bullhead City,AZ,83821,128952,694,89481,52582,52613,,,
+IGG,IGIUGIG,Igiugig,AK,132,1427,234,135,434,443,,,
+IGM,KINGMAN,Kingman,AZ,10,36,4,17,209,209,,,
+II3,De Kalb,De Kalb,IL,2,8,1,0,,,,,
+IKB,Wilkesboro,Wilkesboro,NC,14,21,2,0,,,,,
+IKK,GREATER KANKAKEE,Kankakee,IL,49,110,7,0,11,11,,,
+IKO,Nikolski,Nikolski,AK,199,1296,162,189,,,,,
+ILG,New Castle,Wilmington,DE,189392,245508,1362,159275,184565,184565,,,
+ILI,ILIAMNA,Iliamna,AK,1694,6003,780,2108,4213,4213,,,
+ILM,Wilmington International,Wilmington,NC,963054,1242404,12846,875574,987121,1163135,0.2116,17.75,2.21
+ILN,Wilmington,Wilmington,OH,0,622,2,0,,,,,
+IMT,Ford,Iron Mountain/Kingsfd,MI,20423,35475,707,19887,19892,19892,0.2668,15.19,1.86
+IN1,Auburn,Auburn,IN,0,0,0,0,,,,,
+IN2,Indianapolis,Indianapolis,IN,61,139,12,54,,,,,
+IN6,Jeffersonville,Jeffersonville,IN,39,100,5,24,,,,,
+IN7,Indianapolis,Indianapolis,IN,13,14,1,0,,,,,
+IND,Indianapolis International,Indianapolis,IN,5265831,6971884,53912,5237427,5404584,6639069,0.1952,16.01,2.39
+INL,Falls International/Einarson Field,International Falls,MN,15991,34352,669,14863,15020,16349,0.1334,13.7,0.81
+INT,Smith Reynolds,Winston-Salem,NC,420,2454,31,693,929,1094,,,
+IPL,Imperial County,El Centro,CA,3673,10517,1171,3309,3315,3315,,,
+IPT,Williamsport Regional,Williamsport,PA,1806,4154,423,1999,2177,2177,,,
+IRC,Circle,Circle,AK,249,1647,213,214,,,,,
+IRK,Kirksville Regional,Kirksville,MO,5035,15947,604,5482,5482,5482,,,
+ISM,Kissimmee Gateway,Orlando,FL,75,227,22,63,193,211,,,
+ISO,Kinston Regional Jetport at Stallings Field,Kinston,NC,53,180,1,6,9,9,,,
+ISP,Long Island MacArthur,Islip,NY,807866,1038946,7266,761693,797501,893819,0.2579,13.08,2.07
+ISS,Wiscasset,Wiscasset,ME,7,8,1,6,,,,,
+ISW,Alexander Field South Wood County,Wisconsin Rapids,WI,2,6,1,0,3,3,,,
+ITH,Ithaca Tompkins International,Ithaca/Cortland,NY,68147,93567,1561,69146,69992,70122,,,
+ITO,Hilo International,Hilo,HI,678869,924465,6523,697045,710880,768644,0.1607,10,0.56
+IWA,Mesa Gateway,Phoenix,AZ,1048885,1308247,7399,1026333,1040006,1263568,0.1819,15.03,3.91
+IWD,Gogebic/Iron County,Ironwood,MI,7740,28087,613,7622,7623,7623,,,
+IYK,INYOKERN,Inyokern,CA,0,0,0,0,0,0,,,
+JAC,Jackson Hole,Jackson,WY,603069,785835,6733,565705,576637,718685,0.2508,20.06,2.62
+JAN,Jackson-Medgar Wiley Evers International,Jackson/Vicksburg,MS,593877,754791,8758,620351,601286,623697,0.1832,14.21,1.89
+JAX,Jacksonville International,Jacksonville,FL,3832045,4896736,33771,3744027,3821201,4698026,0.2152,14.95,2.91
+JBR,Jonesboro Municipal,Jonesboro,AR,2486,7686,854,1856,1858,1858,,,
+JFK,John F Kennedy International,New York,NY,29407216,35884954,203555,31308993,31487406,40153182,0.2317,28.39,5.42
+JHM,Kapalua,Kapalua,HI,1457,2763,307,1104,1115,1220,,,
+JHW,Chautauqua County/Jamestown,Jamestown,NY,19,56,7,14,16,16,,,
+JLA,Cooper Lodge,Cooper Lodge,AK,5,11,2,22,,,,,
+JLN,Joplin Regional,Joplin,MO,21792,34207,679,23067,24393,24393,0.1949,17.08,5.88
+JMS,Jamestown Regional,Jamestown,ND,13067,29900,598,17670,10995,11470,0.1613,19.82,1.18
+JNU,Juneau International,Juneau,AK,443131,726328,12586,450738,437820,513645,0.1466,12.77,0.9
+JPX,Wainscott,Wainscott,NY,1758,5248,656,0,,,,,
+JRA,WEST 30TH ST,New York,NY,34,222,37,37,37,37,,,
+JRF,Kalaeloa (John Rodgers Field),Kapolei,HI,0,251,1,0,0,0,,,
+JRV,Ceiba,Ceiba,PR,7883,16641,1896,23263,,,,,
+JST,John Murtha Johnstown/Cambria County,Johnstown,PA,18112,33350,667,19383,19451,20093,0.2707,21.21,7.26
+JZB,Orange,Orange,MA,4,8,1,0,,,,,
+JZE,Trading Bay,Trading Bay,AK,6,13,2,3,,,,,
+JZI,Charleston Exec,Portland,TN,69,273,31,10,520,520,,,
+JZM,Hog River,Hog River,AK,0,8,2,0,,,,,
+JZN,Quincy,Quincy,WA,6,6,1,0,,,,,
+JZQ,Brooksville,Brooksville,FL,2,16,2,15,,,,,
+JZT,Arlington,Arlington,TX,37,55,4,57,,,,,
+KAE,KAKE,Kake,AK,3793,9345,1033,3540,3371,3371,,,
+KAL,KALTAG,Kaltag,AK,1616,2863,379,1624,1364,1409,,,
+KBC,Birch Creek,Birch Creek,AK,1028,2006,257,1264,,,,,
+KCC,COFFMAN COVE,Coffman Cove,AK,48,803,89,57,44,44,,,
+KCG,Chignik Bay,Chignik Bay,AK,328,2158,243,263,,,,,
+KCL,CHIGNIK LAGOON,Chignik Lagoon,AK,335,2324,263,272,448,448,,,
+KCQ,Chignik,Chignik,AK,489,2869,328,502,,,,,
+KEB,NANWALEK,Nanwalek,AK,2135,7051,1409,2605,2412,2412,,,
+KEH,Kenmore,Kenmore,WA,8098,24153,3170,7359,,,,,
+KEK,EKWOK,Ekwok,AK,1406,4642,631,1273,469,469,,,
+KFP,FALSE PASS,False Pass,AK,70,1218,157,93,88,88,,,
+KGK,Koliganek,Koliganek,AK,1729,5759,753,1525,,,,,
+KGX,GRAYLING,Grayling,AK,854,5065,728,663,751,751,,,
+KKA,KOYUK ALFRED ADAMS,Koyuk,AK,3461,9352,1177,3412,1919,1919,,,
+KKB,KITOI BAY,Kitoi Bay,AK,105,772,136,117,77,77,,,
+KKH,Kongiganak,Kongiganak,AK,4596,17314,2503,4125,,,,,
+KKI,Akiachak,Akiachak,AK,5015,15132,2528,4328,,,,,
+KKL,Karluk Lake,Karluk Lake,AK,13,70,12,18,,,,,
+KLG,KALSKAG,Kalskag,AK,3907,15021,2175,3135,2785,3127,,,
+KLL,Levelock,Levelock,AK,644,2889,422,769,,,,,
+KLN,Larsen Bay,Larsen Bay,AK,2121,5550,869,2316,,,,,
+KLS,Southwest Washington Regional,Kelso,WA,1,18,3,0,0,0,,,
+KLW,Klawock,Klawock,AK,17257,31005,3442,16242,,,,,
+KMO,Manokotak,Manokotak,AK,2045,7441,992,2020,,,,,
+KMY,Moser Bay,Moser Bay,AK,46,217,41,61,,,,,
+KNB,Kanab Municipal,Kanab,UT,202,263,18,683,685,685,,,
+KNK,Kokhanok,Kokhanok,AK,1099,2790,344,948,,,,,
+KNW,NEW STUYAHOK,New Stuyahok,AK,2208,8334,1094,2411,1939,2038,,,
+KOA,Ellison Onizuka Kona International at Keahole,Kona,HI,1992586,2661671,16808,2036059,2041645,2423770,0.1405,12.58,1.46
+KOT,Kotlik,Kotlik,AK,5669,21383,3016,5366,,,,,
+KOY,Olga Bay,Olga Bay,AK,82,316,59,39,,,,,
+KOZ,Ouzinkie,Ouzinkie,AK,1424,5330,987,1402,,,,,
+KPB,POINT BAKER,Point Baker,AK,8,170,25,4,3,3,,,
+KPC,Port Clarence,Port Clarence,AK,9,36,4,53,,,,,
+KPN,Kipnuk,Kipnuk,AK,5073,19158,2370,6692,,,,,
+KPR,Port Williams,Port Williams,AK,39,392,72,31,,,,,
+KPV,Perryville,Perryville,AK,388,2474,284,398,,,,,
+KPY,Port Bailey,Port Bailey,AK,58,350,64,64,,,,,
+KQA,AKUTAN,Akutan,AK,1083,5742,957,1040,0,0,,,
+KSM,ST MARY'S,St. Mary's,AK,6560,24155,3348,6020,4189,4333,,,
+KTB,THORNE BAY,Thorne Bay,AK,127,2404,324,173,155,199,,,
+KTN,Ketchikan International,Ketchikan,AK,232709,355013,5154,232001,143404,174044,0.1736,10.44,1.34
+KTS,BREVIG MISSION,Brevig Mission,AK,3114,7940,911,3052,2173,2173,,,
+KUK,Kasigluk,Kasigluk,AK,5897,17694,2977,5456,,,,,
+KVC,KING COVE,King Cove,AK,270,4027,525,381,1486,1486,,,
+KVL,KIVALINA,Kivalina,AK,3727,7855,940,4158,2843,2942,,,
+KWK,Kwigillingok,Kwigillingok,AK,2899,12450,1691,3549,,,,,
+KWN,Quinhagak,Quinhagak,AK,6382,19723,2737,6568,,,,,
+KWP,West Point,West Point,AK,91,429,78,109,,,,,
+KWT,KWETHLUK,Kwethluk,AK,4206,13000,2189,4210,3490,3490,,,
+KXA,KASAAN,Kasaan,AK,4,368,50,4,4,4,,,
+KY1,Danville,Danville,KY,14,16,1,0,,,,,
+KY3,Mount Sterling,Mount Sterling,KY,12,13,1,0,,,,,
+KY6,Mayfield,Mayfield,KY,12,13,1,0,,,,,
+KY7,Morehead,Morehead,KY,12,13,1,0,,,,,
+KYK,KARLUK,Karluk,AK,257,1255,229,278,268,268,,,
+KYU,KOYUKUK,Koyukuk,AK,1616,3225,394,1483,750,821,,,
+KZB,Zachar Bay,Zachar Bay,AK,69,476,94,69,,,,,
+LA2,Hammond,Hammond,LA,14,40,3,3,,,,,
+LAF,Purdue University,Lafayette,IN,19114,34679,623,7800,15061,15621,0.2196,18.69,7.69
+LAL,Lakeland Linder International,Lakeland,FL,128534,182582,1037,84826,102301,105095,,,
+LAN,Capital Region International,Lansing,MI,117292,177558,2308,118649,121780,122327,0.2374,20.63,2.86
+LAR,Laramie Regional,Laramie,WY,20666,33292,647,19312,19321,19321,0.1984,23.44,2.45
+LAS,Harry Reid International,Las Vegas,NV,25138396,32033386,194899,27322081,26074656,32517698,0.2652,17.9,3.04
+LAW,Lawton-Fort Sill Regional,Lawton/Fort Sill,OK,36829,69936,1033,43167,40888,40888,0.2265,16.22,1.59
+LAX,Los Angeles International,Los Angeles,CA,35895351,43785269,252670,37182213,36279538,47248042,0.2099,18.29,2.28
+LBB,Lubbock Preston Smith International,Lubbock,TX,580187,767245,7882,576523,579832,638917,0.1629,15.27,1.57
+LBE,Arnold Palmer Regional,Latrobe,PA,26422,36021,214,68094,59729,59729,,,
+LBF,North Platte Regional/Lee Bird Field,North Platte,NE,17929,32071,641,15988,15641,15677,0.2152,20.76,3.68
+LBL,Liberal Mid-America Regional,Liberal,KS,10065,31215,624,9255,9306,9765,0.151,14.92,1.19
+LCH,Lake Charles Regional,Lake Charles,LA,94787,120853,1947,92772,91726,123930,0.1412,15.16,2.37
+LCI,Laconia Municipal,Laconia,NH,138,302,33,48,284,284,,,
+LCK,Rickenbacker International,Columbus,OH,167529,195824,1134,161995,176091,213397,0.2768,13.54,3.76
+LCQ,Lake City Gateway,Lake City,FL,2006,3498,39,2,2,2,,,
+LEB,Lebanon Municipal,Lebanon-Hanover,NH,8893,18490,2056,9884,9718,9718,,,
+LEE,Leesburg International,Leesburg,FL,26,57,7,20,40,49,,,
+LEW,Auburn/Lewiston Municipal,Lewiston/Auburn,ME,40,96,12,34,50,50,,,
+LEX,Blue Grass,Lexington,KY,802738,997615,11286,799811,812092,963587,0.2057,17.73,3.38
+LFT,Lafayette Regional/Paul Fournet Field,Lafayette,LA,284925,357156,5299,294415,298933,324866,0.219,18.77,2.47
+LGA,Laguardia,New York,NY,15905313,19756457,168700,16396790,16495934,19351423,0.2573,26.84,8.68
+LGB,Long Beach (Daugherty Field),Long Beach,CA,1766644,2320291,14884,1905932,1748325,2150175,0.1836,12.59,0.94
+LGC,Lagrange/Callaway,LaGrange,GA,0,0,0,0,7,7,,,
+LGU,Logan-Cache,Logan,UT,979,1812,14,1427,1433,1433,,,
+LIH,LIHUE,Lihue,HI,1760052,2431279,15725,1820840,1855803,2142094,0.1486,10.56,1.12
+LIT,Bill and Hillary Clinton Ntl/Adams Field,Little Rock,AR,1147111,1497548,15561,1148525,1130761,1251258,0.191,15.63,2.24
+LIZ,Limestone,Limestone,ME,0,0,0,0,,,,,
+LKE,Seattle,Seattle,WA,24588,45366,5117,26611,,,,,
+LKK,Kulik Lake,Kulik Lake,AK,733,2316,277,698,,,,,
+LKP,LAKE PLACID,Lake Placid,NY,39,88,11,14,83,83,,,
+LMA,Lake Minchumina,Lake Minchumina,AK,349,761,133,423,,,,,
+LMT,Crater Lake/Klamath Regional,Klamath Falls,OR,0,0,0,0,7,7,,,
+LNA,Palm Beach County Park,West Palm Beach,FL,2,8,1,33,49,49,,,
+LNI,Lonely,Lonely,AK,5,9,1,5,,,,,
+LNK,Lincoln,Lincoln,NE,164134,213922,3778,136168,145177,161198,0.2075,21.8,5.64
+LNS,LANCASTER,Lancaster,PA,20683,32966,1219,18243,18668,18757,,,
+LNY,LANAI,Lanai,HI,55665,96997,8898,45937,42094,50828,,,
+LOZ,London/Corbin/Magee,London/Corbin,KY,0,8,1,0,3,3,,,
+LPS,Lopez Island,Lopez Island,WA,479,1308,173,2161,,,,,
+LPW,Little Port Walter,Little Port Walter,AK,6,6,2,12,,,,,
+LQK,PICKENS COUNTY,Pickens,SC,0,17,2,0,11,11,,,
+LRD,Laredo International,Laredo,TX,133077,180621,2750,154296,147561,173848,0.1461,14.14,1.5
+LRF,Jacksonville,Jacksonville,AR,117,180,1,59,,,,,
+LRU,Las Cruces International,Las Cruces,NM,1245,2666,194,1989,1991,1991,,,
+LSE,La Crosse Regional,La Crosse,WI,60770,91032,1148,45027,52596,52596,0.2172,12.43,2.73
+LSF,Columbus,Columbus,GA,15115,21373,138,1428,,,,,
+LSR,Lost River,Lost River,AK,8,36,4,8,,,,,
+LSV,Las Vegas,Las Vegas,NV,73,180,1,160,,,,,
+LUK,Cincinnati Municipal/Lunken Field,Cincinnati,OH,1755,8608,103,1307,1191,1474,,,
+LUP,KALAUPAPA,Kalaupapa,HI,4731,13896,1544,3707,3707,3707,,,
+LUR,Cape Lisburne,Cape Lisburne,AK,103,333,37,77,,,,,
+LVD,Lime Village,Lime Village,AK,47,276,48,23,,,,,
+LVK,Livermore Municipal,Livermore,CA,5,7,1,32,45,54,,,
+LWB,Greenbrier Valley,Lewisburg,WV,11851,35883,662,9232,9956,10595,0.2332,20.11,2.61
+LWC,Lawrence Regional,Lawrence,KS,1,7,1,0,4,4,,,
+LWM,Lawrence Municipal,Lawrence,MA,10,32,4,8,72,72,,,
+LWS,Lewiston/Nez Perce County,Lewiston,ID,35727,53599,746,43548,36538,46623,0.1043,17.67,0.21
+LYH,Lynchburg Regional/Preston Glenn Field,Lynchburg,VA,88528,118612,2352,75487,79895,79895,0.304,16.7,6.36
+LZU,Gwinnett County/Briscoe Field,Lawrenceville,GA,45,117,12,0,76,76,,,
+M91,Springfield Robertson County,Springfield,TN,33,148,10,32,32,32,,,
+MA1,Edgartown,Edgartown,MA,15,16,2,6,,,,,
+MA2,Montague,Montague,MA,14,32,4,10,,,,,
+MA4,Marshfield,Marshfield,MA,28,80,10,37,,,,,
+MA5,Northampton,Northampton,MA,8,32,4,7,,,,,
+MA6,Hopedale,Hopedale,MA,4,8,1,3,,,,,
+MAF,Midland International Air And Space Port,Midland/Odessa,TX,714275,1078781,10553,782497,768062,930449,0.1501,15.12,1.37
+MAZ,Eugenio Maria De Hostos,Mayaguez,PR,8637,13462,1496,9027,9254,11565,,,
+MBL,Manistee County/Blacker,Manistee/Ludington,MI,7991,15737,538,8607,8624,8624,,,
+MBS,MBS International,Saginaw/Bay City/Midland,MI,109433,140488,2260,117355,119124,119588,0.223,21.07,3.85
+MCC,McClellan Airfield,Sacramento,CA,10,15,2,23,52,52,,,
+MCE,Merced Yosemite Regional,Merced,CA,6544,11107,1008,4937,4950,4950,,,
+MCG,McGrath,McGrath,AK,3641,9143,1056,3587,3090,3146,,,
+MCI,Kansas City International,Kansas City,MO,5738279,7576308,52907,5712238,5631761,6793453,0.2161,14.88,2
+MCK,McCook Ben Nelson Regional,McCook,NE,2532,5589,621,2532,2540,2585,,,
+MCN,Middle Georgia Regional,Macon,GA,14885,27362,695,17165,16506,24773,,,
+MCO,Orlando International,Orlando,FL,27977970,34072130,189977,27698531,27557384,35336446,0.2692,19.6,4.23
+MCW,Mason City Municipal,Mason City,IA,9570,29500,590,8630,8630,8630,0.231,16.05,3.37
+MD1,Michellville,Michellville,MD,11,16,2,1,,,,,
+MDH,Southern Illinois,Carbondale,IL,250,360,2,147,137,219,,,
+MDO,Middleton Island,Middleton Island,AK,34,147,23,0,,,,,
+MDT,Harrisburg International,Harrisburg,PA,859890,1042783,11706,803348,894413,972188,0.2253,15.77,3.47
+MDW,Chicago Midway International,Chicago,IL,9568554,12333075,77157,9598707,9442273,11570980,0.3084,15.42,2.78
+ME1,Rangeley,Rangeley,ME,7,24,3,2,,,,,
+ME2,Islesboro,Islesboro,ME,26,72,9,24,,,,,
+ME3,Belfast,Belfast,ME,7,16,2,10,,,,,
+MEI,Key Field,Meridian,MS,18784,31517,632,19370,19934,19934,0.1371,14.8,1.51
+MEM,Memphis International,Memphis,TN,2329517,3128667,26708,2393478,2423782,2975720,0.2097,14.71,2.61
+MEO,Manteo,Manteo,NC,6,16,2,0,,,,,
+MFD,Mansfield Lahm Regional,Mansfield,OH,11,404,3,0,3,3,,,
+MFE,McAllen International,Mission/McAllen/Edinburg,TX,544794,662432,6338,595835,583721,651953,0.18,14.37,1.58
+MFR,Rogue Valley International/Medford,Medford,OR,534315,706341,7988,532321,572771,700508,0.163,17.98,1.97
+MFV,Accomack County,Melfa,VA,8,8,1,0,2,2,,,
+MGM,Montgomery Regional (Dannelly Field),Montgomery,AL,218199,279835,4193,203864,213757,218717,0.3033,17.91,3.15
+MGW,Morgantown Municipal/Walter L Bill Hart Field,Morgantown,WV,14607,32430,651,13644,16550,23010,0.2583,20.6,6.73
+MHE,Mitchell Municipal,Mitchell,SD,47,51,3,45,52,52,,,
+MHK,Manhattan Regional,Manhattan/Ft. Riley,KS,83642,124718,1709,87974,90717,100965,0.177,14.58,2.42
+MHM,MINCHUMINA,Minchumina,AK,33,120,14,12,198,198,,,
+MHR,Sacramento Mather,Sacramento,CA,175,329,6,72,104,149,,,
+MHT,Manchester Boston Regional,Manchester,NH,652408,866177,8246,674430,699780,787190,0.193,15.32,1.51
+MHV,Mojave Air & Space Port/Rutan Field,Mojave,CA,24,27,3,0,0,0,,,
+MI2,Holland,Holland,MI,5,36,3,6,,,,,
+MI3,Howell,Howell,MI,0,16,2,0,,,,,
+MIA,Miami International,Miami,FL,26245775,32437921,191345,26461737,26883274,32884405,0.2621,21.45,3.81
+MIE,Delaware County Regional,Muncie/Anderson/Newcastle,IN,2,16,2,96,99,99,,,
+MIV,Millville Municipal,Millville,NJ,10,16,1,2,13,13,,,
+MJX,Ocean County,Toms River,NJ,0,13,1,0,11,11,,,
+MKC,Charles B Wheeler Downtown,Kansas City,MO,5015,18046,142,4723,4546,6088,,,
+MKE,General Mitchell International,Milwaukee,WI,2851279,3863768,32331,2938529,2933144,3551384,0.2102,16.87,2.72
+MKG,MUSKEGON COUNTY,Muskegon,MI,9386,29427,641,6167,6543,6543,,,
+MKK,Molokai,Hoolehua,HI,85327,116105,12774,74247,74147,89789,,,
+MKL,Jackson Regional,Jackson,TN,12400,26914,617,8739,8740,8851,,,
+MLB,Melbourne Orlando International,Melbourne,FL,316550,387986,3170,318660,299835,370950,0.1802,15.92,1.99
+MLI,Quad Cities International,Moline,IL,351232,458444,6318,344548,371620,387329,0.2046,17.99,3.82
+MLL,Marshall,Marshall,AK,4695,15297,2150,4381,,,,,
+MLU,Monroe Regional,Monroe,LA,127098,162214,2217,113439,116904,117361,0.1554,15.84,1.26
+MLY,MANLEY HOT SPRINGS,Manley Hot Springs,AK,617,1992,249,612,94,112,,,
+MMH,MAMMOTH YOSEMITE,Mammoth Lakes,CA,3470,6419,229,3527,3567,3567,,,
+MMU,Morristown Municipal,Morristown,NJ,322,1268,133,1791,2378,2378,,,
+MNT,Minto,Minto,AK,674,2036,255,699,,,,,
+MNZ,Hamilton Municipal,Manassas,VA,17,54,6,22,0,0,,,
+MO1,Mosby,Mosby,MO,8,18,2,2,,,,,
+MOB,Mobile Regional,Mobile,AL,319353,382862,5695,337718,382393,432224,0.176,15.25,2.55
+MOD,Modesto City-County-Harry Sham Field,Modesto,CA,43,131,8,20,18,18,,,
+MOT,Minot International,Minot,ND,166827,212464,2781,181400,183199,219577,0.189,21.23,2.2
+MOU,MOUNTAIN VILLAGE,Mountain Village,AK,5576,13624,1740,5461,3821,3821,,,
+MPB,Miami,Miami,FL,97,227,28,86,,,,,
+MPR,McPherson,McPherson,KS,15,16,1,0,0,0,,,
+MPV,Edward F Knapp State,Montpelier/Barre,VT,19,40,5,23,48,48,,,
+MQJ,Indianapolis Regional,Indianapolis,IN,2,12,1,6,26,26,,,
+MQT,Marquette,Marquette,MI,61314,81643,1351,52307,,,0.2594,17.89,2.95
+MQY,SMYRNA,Smyrna,TN,838,14928,642,1233,1168,1289,,,
+MRC,Maury County Regional,Columbia,TN,0,0,0,0,0,0,,,
+MRF,Marfa Municipal,Marfa,TX,3,14,1,0,12,12,,,
+MRI,Merrill Field,Anchorage,AK,6515,15779,2639,6333,34608,36994,,,
+MRK,Marco Island,Marco Island,FL,21,97,12,25,,,,,
+MRN,Foothills Regional,Morganton,NC,0,8,1,0,2,2,,,
+MRY,Monterey Regional,Monterey,CA,334969,439519,5399,325500,343669,392866,0.1954,19.13,3.11
+MS4,Batesville,Batesville,MS,5,13,1,0,,,,,
+MSL,Northwest Alabama Regional,Muscle Shoals,AL,8835,19303,632,9142,9142,9142,,,
+MSN,Dane County Regional/Truax Field,Madison,WI,1312471,1655617,16676,1213292,1310439,1544337,0.1867,17.49,3.11
+MSO,Missoula Montana,Missoula,MT,540289,666250,6018,524133,548223,667943,0.1655,18.25,1.92
+MSP,Minneapolis-St Paul International/Wold-Chamberlain,Minneapolis,MN,17196704,21190954,154180,17699989,17338020,21484483,0.1936,19.12,1.86
+MSS,Massena International-Richards Field,Massena,NY,5129,7648,956,5499,5538,5835,,,
+MSV,Sullivan County International,Monticello,NY,23,56,7,19,53,53,,,
+MSY,Louis Armstrong New Orleans International,New Orleans,LA,5970461,8117790,51405,6353231,6170603,7669570,0.2412,13.93,2.25
+MTH,The Florida Keys Marathon International,Marathon,FL,62,432,41,100,165,165,,,
+MTJ,Montrose Regional,Montrose/Delta,CO,254541,352516,2829,261163,259017,322061,0.2113,20.26,3.07
+MTM,METLAKATLA,Metlakatla,AK,352,5181,827,357,354,354,,,
+MTN,Martin State,Baltimore,MD,60,188,22,54,124,151,,,
+MTO,Coles County Memorial,Mattoon/Charleston,IL,453,689,4,103,112,112,,,
+MTP,MONTAUK,Montauk Point,NY,263,608,76,586,839,839,,,
+MTX,Fairbanks,Fairbanks,AK,171,1350,225,194,,,,,
+MUE,Waimea-Kohala,Kamuela,HI,4752,8316,924,4125,4125,4125,,,
+MUO,Mountain Home,Mountain Home,ID,0,0,0,0,,,,,
+MVL,MORRISVILLE-STOWE STATE,Morrisville,VT,19,40,5,18,74,74,,,
+MVW,Burlington/Mount Vernon,Burlington/Mount Vernon,WA,2,12,2,2,,,,,
+MVY,MARTHA'S VINEYARD,Martha's Vineyard,MA,83588,133568,6032,88193,94362,148628,0.2564,19.6,3.37
+MWA,Veterans Airport of Southern Illinois,Marion/Herrin,IL,12004,21324,662,13227,13140,13628,,,
+MWH,Grant County International,Moses Lake,WA,5,24,3,176,3,3,,,
+MWL,Mineral Wells Regional,Mineral Wells,TX,3,14,1,29,38,38,,,
+MWO,Middletown Regional/Hook Field,Middletown,OH,0,8,1,12,12,12,,,
+MXY,McCarthy,McCarthy,AK,81,288,79,174,,,,,
+MYH,Marble Canyon,Marble Canyon,AZ,13,47,3,0,,,,,
+MYK,MAY CREEK,May Creek,AK,16,243,79,19,7,7,,,
+MYL,McCall Municipal,McCall,ID,12,30,4,3,34,34,,,
+MYR,Myrtle Beach International,Myrtle Beach,SC,1609154,2061569,15691,1793447,1742631,2242651,0.2238,13.71,2.75
+MYU,MEKORYUK,Mekoryuk,AK,1607,4949,553,1533,1401,1428,,,
+MZJ,PINAL AIRPARK,Marana,AZ,0,1079,3,0,0,0,,,
+N1C,Cherry Point,Cherry Point,NC,786,3043,15,435,,,,,
+N1Y,Canandaigua,Canandaigua,NY,0,8,1,7,,,,,
+N2C,Monroe,Monroe,NC,16,40,5,0,,,,,
+N2Y,Seneca Falls,Seneca Falls,NY,4,8,1,8,,,,,
+N3Y,Ticonderoga,Ticonderoga,NY,8,8,1,0,,,,,
+N4Y,Southampton,Southampton,NY,7,30,5,9,,,,,
+N6Y,Ellenville,Ellenville,NY,4,8,1,0,,,,,
+N8C,Oak Island,Oak Island,NC,5,8,1,0,,,,,
+NC2,Smithfield,Smithfield,NC,26,56,7,0,,,,,
+NC4,Currituck,Currituck,NC,25,54,5,8,,,,,
+NC8,Burlington,Burlington,NC,5,16,2,0,,,,,
+NCN,Chenega,Chenega,AK,380,1062,118,427,,,,,
+NCO,North Kingstown,North Kingstown,RI,9,43,3,0,,,,,
+NEW,Lakefront,New Orleans,LA,61,108,9,73,199,219,,,
+NGU,Norfolk,Norfolk,VA,2,826,3,0,,,,,
+NH4,Moultonboro,Moultonboro,NH,2,8,1,0,,,,,
+NHK,Patuxent River,Patuxent River,MD,57,108,1,59,,,,,
+NHZ,Brunswick,Brunswick,ME,12,40,5,14,,,,,
+NIB,Nikolai,Nikolai,AK,1221,3221,375,1360,,,,,
+NIN,Ninilchik,Ninilchik,AK,0,6,1,0,,,,,
+NIP,Jacksonville,Jacksonville,FL,0,398,3,0,,,,,
+NJ1,Berlin,Berlin,NJ,23,64,9,43,,,,,
+NJ2,West Creek,West Creek,NJ,3,24,3,15,,,,,
+NJ4,Ocean City,Ocean City,NJ,11,24,3,30,,,,,
+NJK,El Centro,El Centro,CA,156,360,2,0,,,,,
+NKI,Naukiti,Naukiti,AK,32,598,71,38,,,,,
+NKX,San Diego,San Diego,CA,16122,29059,187,1519,,,,,
+NLG,Nelson Lagoon,Nelson Lagoon,AK,18,855,112,53,,,,,
+NM1,Belen,Belen,NM,0,0,0,0,,,,,
+NME,Nightmute,Nightmute,AK,3737,11656,1520,2930,,,,,
+NNK,Naknek,Naknek,AK,10,22,4,6,,,,,
+NNL,Nondalton,Nondalton,AK,191,1182,174,332,,,,,
+NOT,Novato,Novato,CA,4,21,3,0,,,,,
+NPA,Pensacola,Pensacola,FL,0,357,2,0,,,,,
+NPT,Newport,Newport,RI,206,536,67,167,,,,,
+NTU,Oceana,Oceana,VA,34,136,2,34,,,,,
+NUI,Nuiqsut,Nuiqsut,AK,3767,11218,1723,3652,,,,,
+NUL,NULATO,Nulato,AK,3360,6495,801,3259,2397,2442,,,
+NUP,Nunapitchuk,Nunapitchuk,AK,4774,14660,2456,4242,,,,,
+NUQ,Mountain View,Mountain View,CA,224,639,61,102,,,,,
+NUW,Whidbey Island,Whidbey Island,WA,0,0,0,0,,,,,
+NV5,Gerlach,Gerlach,NV,5,304,16,587,,,,,
+NV6,Pahrump,Pahrump,NV,10,36,4,5,,,,,
+NY1,Kingston,Kingston,NY,7,16,2,22,,,,,
+NY3,Brockport,Brockport,NY,1,8,1,8,,,,,
+NY7,Skaneateles,Skaneateles,NY,32,80,10,13,,,,,
+NYL,Yuma MCAS/Yuma International,Yuma,AZ,0,290,1,0,86427,86698,,,
+NYS,New York,New York,NY,3191,7664,958,2692,,,,,
+NZY,San Diego,San Diego,CA,0,0,0,0,,,,,
+OAJ,Albert J Ellis,Jacksonville/Camp Lejeune,NC,143076,185976,3076,159793,193423,222170,0.1952,18.42,2.04
+OAK,San Francisco Bay Oakland International,Oakland,CA,4032588,5483392,37932,4710142,4040971,6087840,0.2548,12.66,0.64
+OBE,OKEECHOBEE COUNTY,Okeechobee,FL,1,749,91,1,61,61,,,
+OBU,KOBUK,Kobuk,AK,2972,6771,780,2942,1030,1147,,,
+OCA,Key Largo,Key Largo,FL,0,9,1,44,,,,,
+OCE,Ocean City,Ocean City,MD,28,64,8,20,,,,,
+OCF,Ocala International-Jim Taylor Field,Ocala,FL,58,219,25,71,159,181,,,
+ODM,Oakland,Oakland,MD,3,8,1,0,,,,,
+ODW,Oak Harbor,Oak Harbor,WA,13,12,2,4,,,,,
+OFF,Omaha,Omaha,NE,139,369,2,120,,,,,
+OGD,Ogden-Hinckley,Ogden,UT,12758,15775,115,14187,14980,14980,,,
+OGG,Kahului,Kahului,HI,3433942,4506339,32889,3446441,3463273,4198495,0.158,10.9,1.13
+OGS,Ogdensburg International,Ogdensburg,NY,29537,53131,395,12396,12505,12505,,,
+OIC,Lt Warren Eaton,Norwich,NY,3,16,2,0,0,0,,,
+OKC,Okc Will Rogers International,Oklahoma City,OK,2303700,3076685,26267,2309246,2293309,2739172,0.1872,15.13,1.96
+OLF,L M Clayton,Wolf Point,MT,3152,6210,690,3039,3039,3039,,,
+OLH,Old Harbor,Old Harbor,AK,1918,5803,891,2184,,,,,
+OLM,Olympia Regional,Olympia,WA,7,18,3,10,25,42,,,
+OLS,Nogales International,Nogales,AZ,36,38,2,0,0,0,,,
+OLV,Olive Branch/Taylor Field,Olive Branch,MS,4,8,1,0,2,2,,,
+OMA,Eppley Airfield,Omaha,NE,2629150,3455292,26858,2586743,2621318,3118045,0.1984,15.38,2.27
+OME,NOME,Nome,AK,72702,140977,8634,72212,72108,73658,0.2117,6.59,1.28
+ONH,Oneonta,Oneonta,NY,5,8,1,4,,,,,
+ONM,Socorro Municipal,Socorro,NM,3,9,1,0,0,0,,,
+ONN,Onion Bay,Onion Bay,AK,28,137,24,19,,,,,
+ONT,Ontario International,Ontario,CA,3472276,4716308,28507,3516463,3485118,4284767,0.1948,14.06,1.21
+OOK,TOKSOOK BAY,Toksook,AK,5457,16159,2084,4684,3680,3889,,,
+OPF,Miami-Opa Locka Exec,Miami,FL,52073,115416,2039,31603,32323,50922,,,
+OQG,Tracy Arm,Tracy Arm,AK,11,12,2,0,,,,,
+OR3,Florence,Florence,OR,2,12,2,0,,,,,
+OR4,Bend,Bend,OR,13,35,5,6,,,,,
+ORD,Chicago O'Hare International,Chicago,IL,42576399,53576765,435633,40338286,42849984,51666849,0.2766,28.86,8.37
+ORF,Norfolk International,Norfolk,VA,2529893,3249695,27159,2506911,2554661,3001485,0.2107,16.94,2.58
+ORH,Worcester Regional,Worcester,MA,116810,163851,1430,105152,107452,127682,0.2484,16.18,2.43
+ORI,PORT LIONS,Port Lions,AK,1433,5722,1032,1320,1278,1278,,,
+ORL,Exec,Orlando,FL,146,440,44,189,468,594,,,
+ORT,NORTHWAY,Northway,AK,45,63,17,9,9,9,,,
+ORV,Noorvik,Noorvik,AK,4579,10100,1170,4844,,,,,
+OSC,Oscoda/Wurtsmith,Oscoda,MI,0,0,0,0,4,4,,,
+OSH,Wittman Regional,Oshkosh,WI,6,302,3,7,9,9,,,
+OSU,Ohio State University,Columbus,OH,17,73,8,24,85,96,,,
+OTH,Southwest Oregon Regional,North Bend/Coos Bay,OR,25933,34566,488,25059,29493,46860,0.3814,18.72,5.06
+OTS,Anacortes,Anacortes,WA,2,6,1,2,,,,,
+OTZ,Ralph Wien Memorial,Kotzebue,AK,60843,137263,8252,58998,58801,58801,0.1652,6.34,0.56
+OWB,Owensboro/Daviess County Regional,Owensboro,KY,8598,18278,646,9194,9202,13360,,,
+OWD,Norwood Memorial,Norwood,MA,906,2369,271,252,882,882,,,
+OWK,Central Maine/Norridgewock,Norridgewock,ME,6,8,1,3,3,3,,,
+OXC,WATERBURY-OXFORD,Waterbury,CT,91,307,34,135,213,303,,,
+OXR,OXNARD,Oxnard/Ventura,CA,4,18,2,13,54,66,,,
+P1A,Farmington,Farmington,PA,19,40,5,2,,,,,
+PA2,Bedford,Bedford,PA,3,8,1,0,,,,,
+PA4,Carlisle,Carlisle,PA,7,8,1,1,,,,,
+PA5,West Chester,West Chester,PA,15,48,6,52,,,,,
+PAE,Seattle Paine Field International,Everett,WA,312058,395043,3777,291677,290353,342980,0.1214,14.02,0.82
+PAH,Barkley Regional,Paducah,KY,18065,30643,690,13613,13711,14499,0.2043,13.71,2.84
+PAM,Panama City,Panama City,FL,102,378,2,609,,,,,
+PAO,PALO ALTO,Palo Alto,CA,1,8,1,2,48,48,,,
+PAQ,"Warren ""Bud"" Woods Palmer Municipal",Palmer,AK,5,93,12,30,2,2,,,
+PBG,Plattsburgh International,Plattsburgh,NY,73526,90029,969,89911,76280,80117,0.4439,17.08,5.45
+PBI,Palm Beach International,West Palm Beach/Palm Beach,FL,4280615,5472269,33385,4244302,4394881,5255948,0.2605,16.55,5
+PBK,Pack Creek,Pack Creek,AK,439,766,137,303,,,,,
+PBX,Pike County/Hatcher Field,Pikeville,KY,12,16,1,0,0,0,,,
+PCA,Portage Creek,Portage Creek,AK,2,42,6,0,,,,,
+PCT,,Princeton,NJ,42,104,13,37,0,0,,,
+PDB,Pedro Bay,Pedro Bay,AK,50,429,65,44,,,,,
+PDK,Dekalb-Peachtree,Atlanta,GA,253,981,97,168,3669,3669,,,
+PDT,Eastern Oregon Regional at Pendleton,Pendleton,OR,6103,8022,1000,6738,7169,7169,,,
+PDX,Portland International,Portland,OR,9339627,11563376,82653,9022021,9493945,11992401,0.1761,16.4,1.75
+PEC,PELICAN,Pelican,AK,909,3660,425,942,932,932,,,
+PGA,Page Municipal,Page,AZ,13155,25439,1134,19901,23287,28267,,,
+PGD,PUNTA GORDA,Punta Gorda,FL,1137881,1321709,7427,1100078,1184452,1428607,0.2116,12.36,4.72
+PGL,Pascagoula,Pascagoula,MS,2,14,1,0,,,,,
+PGM,PORT GRAHAM,Port Graham,AK,2048,7064,1404,2340,2116,2116,,,
+PGV,PITT-GREENVILLE,Greenville,NC,37861,57557,1084,42980,42832,42832,,,
+PHF,Newport News/Williamsburg International,Newport News/Williamsburg,VA,51813,71988,1422,66262,61255,61255,,,
+PHL,Philadelphia International,Philadelphia,PA,14815745,18715933,140738,14966347,15115860,18490517,0.2457,22.12,3.52
+PHO,POINT HOPE,Point Hope,AK,4152,9833,1274,4439,3968,4229,,,
+PHX,Phoenix Sky Harbor International,Phoenix,AZ,25291395,32020867,214589,25266328,25250427,31242771,0.2378,16.62,2.03
+PIA,General Downing - Peoria International,Peoria,IL,395963,507892,6026,391725,439675,496612,0.2269,18.29,3.17
+PIB,Hattiesburg/Laurel Regional,Hattiesburg/Laurel,MS,18659,34293,649,17021,17033,17069,0.1836,14.26,1.08
+PIE,St Pete-Clearwater International,St. Petersburg,FL,1390768,1627146,9187,1340123,1361151,1699352,0.2084,14.53,4.9
+PIH,Pocatello Regional,Pocatello,ID,15826,31597,516,22024,18483,19342,0.0626,13.43,0.17
+PIP,Pilot Point,Pilot Point,AK,406,2449,371,356,,,,,
+PIR,Pierre Regional,Pierre,SD,19017,33250,665,14987,14995,14995,0.1569,19.18,1.88
+PIT,Pittsburgh International,Pittsburgh,PA,4794703,6326564,50479,4825504,4851941,5670826,0.19,16.65,2.33
+PIZ,Point Lay LRRS,Point Lay,AK,1669,3992,610,1815,1719,1867,,,
+PKA,NAPASKIAK,Napaskiak,AK,1679,6231,1171,1649,1614,1614,,,
+PKB,Mid-Ohio Valley Regional,Parkersburg,WV,6072,17092,578,6299,5833,8446,,,
+PLN,Pellston Regional/Emmet County,Pellston,MI,27774,39545,777,31659,31685,31685,0.2064,15.9,3.87
+PML,Port Moller,Port Moller,AK,54,250,31,93,,,,,
+PNE,NORTHEAST PHILADELPHIA,Philadelphia,PA,117,261,26,45,87,123,,,
+PNS,Pensacola International,Pensacola,FL,1532712,1935342,15812,1542767,1582400,1915276,0.2156,14.07,2.87
+PNX,Sherman-Denison,Sherman-Denison,TX,6,21,3,6,,,,,
+POB,Fayetteville,Fayetteville,NC,261,841,6,203,,,,,
+POU,Hudson Valley Regional,Poughkeepsie,NY,19,56,7,20,33,42,,,
+PPC,Prospect Creek,Prospect Creek,AK,305,851,103,448,,,,,
+PPG,Pago Pago International,Pago Pago,TT,43421,60114,2057,42942,44381,58636,,,
+PPM,Pompano Beach,Pompano Beach,FL,10,24,3,10,,,,,
+PPV,Port Protection,Port Protection,AK,30,614,75,54,,,,,
+PQI,Presque Isle International,Presque Isle/Houlton,ME,21154,49428,354,21431,21457,21457,0.0567,16.73,1.78
+PQS,Pilot Station,Pilot Station,AK,5883,21481,3077,5229,,,,,
+PRB,Paso Robles Municipal,Paso Robles,CA,11,21,2,8,26,26,,,
+PRC,Prescott Regional/Ernest A Love Field,Prescott,AZ,32381,51612,1037,25318,25757,37112,0.1467,19.92,1.26
+PSC,Tri-Cities,Pasco/Kennewick/Richland,WA,534341,653406,7351,521932,556035,652002,0.1222,17.89,1.67
+PSE,Mercedita,Ponce,PR,91701,115598,685,92210,78119,119177,0.0981,13.29,1.58
+PSF,Pittsfield Municipal,Pittsfield,MA,64,157,17,62,96,96,,,
+PSG,Petersburg James A Johnson,Petersburg,AK,51819,91567,710,53085,24828,24828,0.1236,9.8,0.71
+PSK,New River Valley,Dublin,VA,4,8,1,0,0,0,,,
+PSM,Portsmouth International at Pease,Portsmouth,NH,86324,107154,677,80719,80988,80988,0.2601,16.97,1.79
+PSP,Palm Springs International,Palm Springs,CA,1624179,2227025,17515,1680589,1701933,2113639,0.1984,17.42,3.16
+PTA,Port Alsworth,Port Alsworth,AK,45,642,103,116,,,,,
+PTD,Potsdam Municipal/Damon Field,Port Alexander,AK,111,267,89,129,28,28,,,
+PTH,PORT HEIDEN,Port Heiden,AK,758,3802,461,858,823,823,,,
+PTK,Oakland County International,Pontiac,MI,392,1759,52,361,450,495,,,
+PTL,Port Armstrong,Port Armstrong,AK,12,60,20,28,,,,,
+PTT,Pratt Regional,Pratt,KS,0,0,0,0,0,0,,,
+PTU,PLATINUM,Platinum,AK,806,4085,567,772,720,828,,,
+PTV,Porterville Municipal,Porterville,CA,0,0,0,0,12,12,,,
+PUB,Pueblo Memorial,Pueblo,CO,4405,24621,656,3439,1924,1924,,,
+PUC,Carbon County Regional/Buck Davis Field,Price,UT,1,9,1,0,0,0,,,
+PUL,Poulsbo,Poulsbo,WA,41,84,11,40,,,,,
+PUW,Pullman/Moscow Regional,Pullman,WA,71650,98446,1265,73950,75524,91326,,,
+PVC,Provincetown Municipal,Provincetown,MA,4589,9700,1080,5641,5793,5793,,,
+PVD,Rhode Island Tf Green International,Providence,RI,2043686,2613328,20539,2119121,2220137,2462054,0.2087,15.57,2.31
+PVU,Provo Municipal,Provo,UT,577318,678276,4948,531898,540279,684594,0.1376,18.81,1.41
+PVW,Hale County,Plainview,TX,2,7,1,0,0,0,,,
+PWA,Wiley Post,Oklahoma City,OK,14,37,2,0,149,149,,,
+PWK,Chicago Exec,Chicago,IL,307,1250,112,207,1044,1179,,,
+PWM,Portland International Jetport,Portland,ME,1286729,1574231,14175,1286128,1295394,1563815,0.1916,16.84,2.18
+PWT,Bremerton Ntl,Bremerton,WA,0,16,2,3,10,10,,,
+PYM,Plymouth Municipal,Plymouth,MA,50,200,22,22,63,63,,,
+QAJ,Globe,Globe,AZ,4,9,1,12,,,,,
+QMA,Kennesaw,Kennesaw,GA,8,48,6,14,,,,,
+QMN,Mansfield,Mansfield,MA,9,16,2,18,,,,,
+QQG,Westminster,Westminster,MD,1,8,1,2,,,,,
+QQQ,Grass Valley,Grass Valley,CA,5,8,1,1,,,,,
+QQT,Peachtree City,Peachtree City,GA,1,11,1,0,,,,,
+RAC,Batten International,Racine,WI,11,19,1,0,3,3,,,
+RAP,Rapid City Regional,Rapid City,SD,465822,567277,6517,454529,498014,566242,0.1888,19.34,2.36
+RBD,Dallas Exec,Dallas/Fort Worth,TX,1,16,2,24,32,32,,,
+RBF,Big Bear City,Big Bear City,CA,6,8,1,4,,,,,
+RBG,Roseburg Regional,Roseburg,OR,0,0,0,0,0,0,,,
+RBH,Brooks Lodge,Brooks Lodge,AK,6835,11105,1171,5762,,,,,
+RBK,Murrieta/Temecula,Murrieta/Temecula,CA,11,22,3,8,,,,,
+RBL,Red Bluff Municipal,Red Bluff,CA,0,0,0,0,1,1,,,
+RBN,Fort Jefferson,Fort Jefferson,FL,17681,23130,2313,18884,,,,,
+RBW,Lowcountry Regional,Walterboro,SC,2,8,1,2,52,52,,,
+RBY,RUBY,Ruby,AK,3227,6142,747,3527,2220,2430,,,
+RCE,Clarence E Page Municipal,Roche Harbor,WA,4329,8927,1162,4390,4084,4084,,,
+RDB,Red Dog,Red Dog,AK,14324,21721,372,16067,,,,,
+RDD,Redding Regional,Redding,CA,99184,136965,1953,89591,102352,148320,0.1964,19.51,4.45
+RDG,Reading Regional/Carl A Spaatz Field,Reading,PA,20,61,7,517,104,104,,,
+RDM,Roberts Field,Bend/Redmond,OR,634784,855786,9364,640658,694143,871734,0.1763,18.82,2.02
+RDU,Raleigh-Durham International,Raleigh/Durham,NC,7873905,10228960,72320,7699357,7774510,9965700,0.214,17.85,2.55
+RDV,RED DEVIL,Red Devil,AK,102,958,157,84,100,100,,,
+RFD,Chicago/Rockford International,Rockford,IL,166984,195961,1103,146997,144963,171711,0.2776,12.7,3.39
+RHI,Rhinelander/Oneida County,Rhinelander,WI,28234,40983,814,29718,30325,36236,0.1418,14.09,1.21
+RIC,Richmond International,Richmond,VA,2544612,3247137,28348,2504117,2572535,3046671,0.2178,17.46,2.54
+RIL,Rifle Garfield County,Rifle,CO,148,421,32,151,203,203,,,
+RIV,MARCH ARB,Riverside,CA,946,3370,16,3838,3683,3683,,,
+RIW,Central Wyoming Regional,Riverton/Lander,WY,25383,37500,750,25972,25979,25979,0.1639,17.82,2.14
+RKD,Knox County Regional,Rockland,ME,6606,12197,1357,6709,12858,14072,,,
+RKH,Rock Hill,Rock Hill,SC,7,16,2,0,,,,,
+RKS,Southwest Wyoming Regional,Rock Springs,WY,25576,37798,756,26304,26344,26650,0.1736,20.79,2.46
+RLD,RICHLAND,Richland,WA,0,6,1,0,0,0,,,
+RLU,Bornite/Ruby Creek,Bornite/Ruby Creek,AK,57,228,26,13,,,,,
+RME,Griffiss International,Rome,NY,68,146,13,41,73,73,,,
+RMP,RAMPART,Rampart,AK,760,2366,293,827,648,729,,,
+RNO,Reno/Tahoe International,Reno,NV,2447928,3258225,23997,2433271,2455283,2710250,0.1972,17.42,1.42
+RNT,Renton Municipal,Renton,WA,1261,2275,375,1153,1130,1130,,,
+ROA,Roanoke/Blacksburg Regional (Woodrum Field),Roanoke,VA,420550,541282,8250,410324,438975,467208,0.2777,19.31,4.44
+ROC,Frederick Douglass/Greater Rochester International,Rochester,NY,1398528,1747942,17144,1383299,1414122,1446002,0.2332,17.26,2.5
+ROG,Rogers Exec - Carter Field,Rogers,AR,17,53,4,23,24,33,,,
+ROP,Rota,Rota,TT,7554,12511,1571,9744,,,,,
+ROW,Roswell Air Center,Roswell,NM,53769,86466,1395,48652,46303,46380,0.1992,16.5,1.8
+RQH,Perkasie,Perkasie,PA,3,16,2,0,,,,,
+RQI,Nixon Fork Mine,Nixon Fork Mine,AK,5,18,2,0,,,,,
+RQM,Sterling,Sterling,MA,1,8,1,0,,,,,
+RQZ,Mary Esther,Mary Esther,FL,0,0,0,0,,,,,
+RSH,RUSSIAN MISSION,Russian Mission,AK,3717,14092,1991,3228,3088,3088,,,
+RSJ,Rosario,Rosario,WA,1137,2727,364,1308,,,,,
+RST,Rochester International,Rochester,MN,111932,152572,2146,106262,106261,106261,0.2683,19.02,3.41
+RSW,Southwest Florida International,Fort Myers,FL,5551263,6901344,40999,5468085,5428237,6903284,0.2221,16.29,3.61
+RUI,Ruidoso,Ruidoso,NM,287,1170,39,0,,,,,
+RUT,Rutland/Southern Vermont Regional,Rutland,VT,4823,9373,1043,5118,5156,5156,,,
+RVS,Tulsa Riverside,Tulsa,OK,6,16,2,0,28,28,,,
+RWI,Rocky Mount/Wilson Regional,Rocky Mount,NC,1,8,1,17,25,25,,,
+RYE,Greeley,Greeley,CO,1,49,3,0,,,,,
+S24,Sandusky County Regional,Fremont,OH,1,16,1,0,0,0,,,
+SAA,Shively Field,Saratoga,WY,9,55,4,19,47,47,,,
+SAC,Sacramento Exec,Sacramento,CA,14,66,7,34,42,42,,,
+SAD,Safford Regional/1lt Duane Spalsbury Field,Safford,AZ,21,90,10,757,759,759,,,
+SAF,Santa Fe Regional,Santa Fe,NM,218254,279164,4571,199237,230947,256469,0.2143,20.79,2.38
+SAN,San Diego International,San Diego,CA,13642829,17276678,112912,12681397,12918042,14503634,0.2795,21.37,5.03
+SAT,San Antonio International,San Antonio,TX,5076183,6696027,43588,5383658,5145905,6448487,0.1919,13.29,1.74
+SAV,Savannah/Hilton Head International,Savannah,GA,2085802,2745196,23626,2083530,2154553,2659011,0.2104,15.94,2.57
+SBA,Santa Barbara Municipal,Santa Barbara,CA,763017,1106593,9510,742007,765499,887071,0.1918,16.89,1.62
+SBD,San Bernardino International,San Bernardino,CA,33376,42634,312,27358,24430,44141,,,
+SBM,Sheboygan County Memorial International,Sheboygan,WI,2,27,2,22,26,26,,,
+SBN,South Bend International,South Bend,IN,541040,728029,9054,540202,600646,715488,0.2524,21.95,4.36
+SBP,San Luis Obispo County Regional,San Luis Obispo,CA,423523,566648,5974,393021,443885,487949,0.2131,19.92,2.7
+SBY,Salisbury-Ocean City Wicomico Regional,Salisbury,MD,72311,105558,1866,66629,68971,68971,,,
+SC6,Charleston,Charleston,SC,3,46,5,2,,,,,
+SCA,Sidney Municipal,Sidney,OH,1,9,1,0,1,1,,,
+SCC,DEADHORSE,Deadhorse,AK,103147,155123,3685,105093,104581,104581,0.1242,9.58,1.02
+SCE,State College,State College,PA,160183,207187,4026,150294,,,0.2235,18.39,3.36
+SCF,Phoenix,Phoenix,AZ,81245,113841,3827,57644,,,,,
+SCK,Stockton Metro,Stockton,CA,66562,81231,515,63500,66464,66464,0.3223,12.14,1.91
+SCM,SCAMMON BAY,Scammon Bay,AK,5789,15399,1780,4978,3853,3853,,,
+SDF,Louisville Muhammad Ali International,Louisville,KY,2226457,3000847,27016,2283979,2296739,2558225,0.1852,16.36,2.5
+SDM,Brown Field Municipal,San Diego,CA,66,138,6,95,132,154,,,
+SDP,SAND POINT,Sandpoint,AK,3984,8982,291,3775,2645,2645,,,
+SDX,Sedona,Sedona,AZ,10,22,3,7,,,,,
+SDY,Sidney-Richland Regional,Sidney,MT,7136,15012,1668,7110,7110,7110,,,
+SEA,Seattle-Tacoma International,Seattle,WA,25267142,31038024,205387,25637696,25753047,32252082,0.2185,21.87,2.7
+SEE,Gillespie Field,San Diego,CA,5,15,2,41,50,50,,,
+SEF,Sebring Regional,Sebring,FL,24,101,9,5,57,57,,,
+SFB,Orlando Sanford International,Sanford,FL,1562051,1846498,10487,1500550,1551588,1996952,0.2684,17.3,5.74
+SFF,Felts Field,Spokane,WA,1175,3921,434,8,18,18,,,
+SFM,Sanford Seacoast Regional,Sanford,ME,14,88,11,4,44,44,,,
+SFO,San Francisco International,San Francisco,CA,26534386,32538405,189250,26430468,26684355,34567470,0.2621,23.63,11.16
+SFZ,North Central State,Smithfield,RI,12,48,6,0,6,6,,,
+SGF,Springfield-Branson Ntl,Springfield,MO,757206,904371,11532,755991,764260,926261,0.2045,16.88,2.4
+SGR,Sugar Land Regional,Sugar Land,TX,24,98,9,33,205,219,,,
+SGU,St George Regional,St. George,UT,236879,297272,4864,209346,250483,285474,0.129,20.73,1.22
+SGY,SKAGWAY,Skagway,AK,5717,12606,1283,5436,4657,4657,,,
+SHD,Shenandoah Valley Regional,Staunton,VA,12777,38384,703,8967,9012,9012,0.2061,18.34,4.64
+SHG,SHUNGNAK,Shungnak,AK,3453,8103,949,3393,1588,1642,,,
+SHH,SHISHMAREF,Shishmaref,AK,3546,8616,1050,3688,3407,3407,,,
+SHR,Sheridan County,Sheridan,WY,31648,39220,784,29921,29932,29932,0.1548,23.64,3.82
+SHV,Shreveport Regional,Shreveport,LA,375689,483820,6908,396534,406664,466994,0.2104,16.88,2.59
+SHX,SHAGELUK,Shageluk,AK,647,3753,546,520,540,540,,,
+SIG,Fernando Luis Ribas Dominicci,San Juan,PR,9856,17365,2338,16767,13687,13687,,,
+SIT,SITKA ROCKY GUTIERREZ,Sitka,AK,120119,196418,2482,125741,96043,106287,0.1506,11.07,1.14
+SJC,Norman Y Mineta San Jose International,San Jose,CA,4848629,6684962,46506,5488943,5166957,7087786,0.1978,14.28,0.81
+SJT,San Angelo Regional/Mathis Field,San Angelo,TX,50859,73254,1084,52151,52595,52801,0.1742,16.7,1.47
+SJU,Luis Munoz Marin International,San Juan,PR,6509283,7672896,58338,6741259,6791764,7292710,0.2379,15.21,4
+SKJ,Sitkinak,Sitkinak,AK,34,136,23,38,,,,,
+SKK,Shaktoolik,Shaktoolik,AK,3581,9834,1221,3400,,,,,
+SKW,SKWENTNA,Skwentna,AK,56,319,90,102,102,102,,,
+SLC,Salt Lake City International,Salt Lake City,UT,13529140,16839671,124886,13480584,13565188,16839705,0.1608,18.36,1.29
+SLE,McNary Field,Salem,OR,4,6,1,17560,11729,26454,,,
+SLK,Adirondack Regional,Saranac Lake/Lake Placid,NY,4325,9234,1028,4546,4711,5508,,,
+SLN,Salina Regional,Salina,KS,33930,54103,1081,29401,42921,50827,0.1626,16.01,6.18
+SLQ,SLEETMUTE,Sleetmute,AK,212,1863,287,212,553,553,,,
+SLR,Sulphur Springs Municipal,Sulphur Springs,TX,2,8,1,0,0,0,,,
+SMF,Sacramento International,Sacramento,CA,6666504,8715550,59351,6833006,6880097,8485239,0.2044,14.16,1.06
+SMK,ST MICHAEL,St. Michael,AK,3982,10577,1341,3838,1919,1919,,,
+SMO,Santa Monica Municipal,Santa Monica,CA,15211,29221,983,26,190,190,,,
+SMX,Santa Maria Public/Capt G Allan Hancock Field,Santa Maria,CA,25329,48291,516,13286,12164,12178,0.1845,14.47,1.01
+SNA,John Wayne/Orange County,Santa Ana,CA,5492451,6938715,51031,5470870,5504319,6511870,0.2101,16.14,1.88
+SNP,ST PAUL ISLAND,St. Paul,AK,1141,2705,177,1304,1290,1543,,,
+SNS,Salinas Municipal,Salinas/Monterey,CA,37,60,2,0,1,1,,,
+SNY,Sidney Municipal/Lloyd W Carr Field,Sidney,NE,2,8,1,0,0,0,,,
+SOP,Moore County,Pinehurst/Southern Pines,NC,54,196,20,18,115,115,,,
+SOV,SELDOVIA,Seldovia,AK,3778,10958,2166,4500,4076,4076,,,
+SOW,Show Low Regional,Show Low,AZ,10369,17737,592,9765,9767,9767,,,
+SPG,Albert Whitted,Tampa,FL,30,64,8,31,96,96,,,
+SPI,Abraham Lincoln Capital,Springfield,IL,52722,86652,947,48576,49334,61175,0.2102,13.46,3.56
+SPN,Saipan,Saipan,TT,128500,185010,10292,180176,,,0.1352,12.01,0.58
+SPS,Sheppard AFB/Wichita Falls Municipal,Wichita Falls,TX,34678,51633,754,35178,32588,32588,0.1437,17,2.04
+SQI,Whiteside County/Jos H Bittorf Field,Sterling/Rockfalls,IL,1,16,2,0,0,0,,,
+SQL,SAN CARLOS,San Carlos,CA,5,16,2,157,296,305,,,
+SQV,Sequim,Sequim,WA,0,13,2,2,,,,,
+SRQ,Sarasota/Bradenton International,Sarasota/Bradenton,FL,2286168,2854149,18438,2154284,2177190,2478119,0.2014,15.52,3.37
+SRV,STONY RIVER 2,Stony River,AK,156,1255,188,100,225,225,,,
+SSI,St Simons Island,Brunswick,GA,80,323,35,47,736,736,,,
+STC,St. Cloud Regional,St. Cloud,MN,26346,32012,181,28050,29724,29724,,,
+STG,St. George Island,St. George Island,AK,374,1555,172,290,,,,,
+STL,St Louis Lambert International,St. Louis,MO,7340522,10007996,70142,7552610,7472899,9083265,0.2627,12.6,1.7
+STP,St Paul Downtown Holman Field,Minneapolis/St. Paul,MN,13,76,5,11,23,23,,,
+STS,Charles M Schulz/Sonoma County,Santa Rosa,CA,448040,607971,6968,408218,480073,544008,0.1876,17.47,1.72
+STT,CYRIL E KING,Charlotte Amalie,VI,802178,1018118,18723,814680,852922,941499,0.2365,16.14,4.2
+STX,Henry E Rohlsen,Christiansted,VI,238302,304855,10462,272339,247286,285672,0.2485,14.33,3.26
+SUA,Witham Field,Stuart,FL,2554,4639,569,1929,7212,7212,,,
+SUN,Friedman Memorial,Sun Valley/Hailey/Ketchum,ID,152854,229595,3269,136759,155152,180877,0.1511,19.69,2.39
+SUO,ROSEBUD SIOUX TRIBAL,Sunriver,OR,10,12,2,15,0,0,,,
+SUS,Spirit of St. Louis,St. Louis,MO,52,151,12,38,89,122,,,
+SUU,Fairfield,Fairfield,CA,0,0,0,101,,,,,
+SUX,Sioux Gateway/Brig General Bud Day Field,Sioux City,IA,32132,46830,917,30215,32054,32054,0.2212,20.39,5.4
+SVA,SAVOONGA,Savoonga,AK,4728,8835,1075,4824,3359,3359,,,
+SVC,Grant County,Silver City/Hurley,NM,6563,11259,1251,6646,6672,6906,,,
+SVN,Savannah,Savannah,GA,0,479,2,145,,,,,
+SVS,STEVENS VILLAGE,Stevens Village,AK,569,1624,200,504,235,235,,,
+SVW,Sparrevohn,Sparrevohn,AK,0,0,0,0,,,,,
+SWD,SEWARD,Seward,AK,5,188,26,3,0,0,,,
+SWF,New York Stewart International,Newburgh/Poughkeepsie,NY,129700,153099,930,155441,166020,267252,0.3224,14.41,3.13
+SWO,Stillwater Regional,Stillwater,OK,30251,53521,768,34182,34063,43134,0.1617,18.23,1.03
+SXP,Nunam Iqua,Sheldon Point,AK,2642,11047,1525,2275,1773,1836,,,
+SXQ,Soldotna,Soldotna,AK,1704,5427,663,6,4,4,,,
+SYA,Shemya,Shemya,AK,0,0,0,0,,,,,
+SYB,Seal Bay,Seal Bay,AK,152,808,144,178,,,,,
+SYR,Syracuse Hancock International,Syracuse,NY,1414970,1755333,16405,1434090,1431423,1699273,0.2109,19.67,2.83
+SZL,Knob Noster,Knob Noster,MO,94,366,2,0,,,,,
+T4X,Llano,Llano,TX,2068,2862,96,2077,,,,,
+T6X,Houston,Houston,TX,20,49,4,0,,,,,
+T82,Gillespie County,Fredericksburg,TX,0,0,0,0,7,7,,,
+T8X,Dallas,Dallas,TX,3,17,2,0,,,,,
+TAL,Ralph M Calhoun Memorial,Tanana,AK,2210,3611,478,2412,1942,2138,,,
+TBN,Waynesville-St Robert Regional Forney Field,Fort Leonard Wood,MO,10360,16758,564,11400,11400,11400,,,
+TBR,Statesboro-Bulloch County,Statesboro,GA,2,8,1,0,6,6,,,
+TCL,Tuscaloosa Ntl,Tuscaloosa,AL,5438,10221,129,3088,3121,3983,,,
+TCM,Tacoma,Tacoma,WA,212,814,4,245,,,,,
+TCS,Truth Or Consequences Municipal,Truth Or Consequences,NM,3,8,1,0,0,0,,,
+TCT,TAKOTNA,Takotna,AK,660,2375,275,522,403,403,,,
+TDF,Raleigh Regional at Person County,Roxboro,NC,0,0,0,0,0,0,,,
+TDZ,Toledo Exec,Toledo,OH,3,19,2,0,0,0,,,
+TEB,TETERBORO,Teterboro,NJ,23109,46448,3132,10311,14920,19666,,,
+TEH,Tetlin,Tetlin,AK,8,9,3,5,,,,,
+TEK,Tatitlek,Tatitlek,AK,487,1242,140,519,,,,,
+TEX,Telluride Regional,Telluride,CO,8259,13441,472,10692,10823,10823,,,
+THV,York,York,PA,9,24,3,4,,,,,
+TIK,Oklahoma City,Oklahoma City,OK,118,336,2,127,,,,,
+TIQ,Tinian,Tinian,TT,23030,41745,7811,25461,,,,,
+TIW,TACOMA NARROWS,Tacoma,WA,67,146,22,43,95,123,,,
+TIX,Space Coast Regional,Titusville,FL,0,15,1,8,16,16,,,
+TKA,TALKEETNA,Talkeetna,AK,1,36,6,0,0,0,,,
+TKE,TENAKEE,Tenakee,AK,955,3376,407,920,492,519,,,
+TKF,Truckee,Truckee,CA,39,101,11,183,,,,,
+TKI,McKinney Ntl,Tokeen,AK,5,7,1,5,98,98,,,
+TKJ,Tok,Tok,AK,604,1341,481,480,,,,,
+TLA,Teller,Teller,AK,2861,6105,688,2780,,,,,
+TLH,Tallahassee International,Tallahassee,FL,437281,544284,6656,462994,423302,531888,0.1646,15.75,1.88
+TLJ,Tatalina,Tatalina,AK,6,27,3,16,,,,,
+TLT,TULUKSAK,Tuluksak,AK,3316,11339,1946,2902,2795,2795,,,
+TMA,Henry Tift Myers,Tifton,GA,0,8,1,0,1,1,,,
+TMB,Miami Exec,Miami,FL,140,811,76,125,314,382,,,
+TN7,Winchester,Winchester,TN,3,18,2,0,,,,,
+TN8,Nashville,Nashville,TN,445,1316,80,468,,,,,
+TN9,Sevierville,Sevierville,TN,4,32,4,17,,,,,
+TNC,Tin City,Tin City,AK,261,667,73,220,,,,,
+TNK,Tununak,Tununak,AK,3670,11429,1485,3128,,,,,
+TNT,Dade-Collier Training and Transition,Miami,FL,3101,5634,66,1168,0,0,,,
+TOG,Togiak,Togiak,AK,3081,11304,1344,3237,2544,2544,,,
+TOL,Eugene F Kranz Toledo Express,Toledo,OH,74645,89302,502,64597,67351,67351,0.3169,13.24,2.72
+TPA,Tampa International,Tampa,FL,11960602,14996117,87403,12036542,11823731,14684392,0.231,16.33,3.03
+TPF,Peter O Knight,Tampa,FL,11,24,3,26,164,164,,,
+TPL,Draughon-Miller Central Texas Regional,Temple,TX,7,12,1,0,2,2,,,
+TRI,Tri-Cities,Bristol/Johnson City/Kingsport,TN,280479,357754,4868,250065,275561,314058,0.2127,13.21,2.96
+TRM,Jacqueline Cochran Regional,Thermal,CA,178,463,45,324,351,351,,,
+TSG,Tanacross,Tanacross,AK,17,27,3,0,,,,,
+TSM,Taos,Taos,NM,7446,12894,432,8378,,,,,
+TSP,Tehachapi Municipal,Tehachapi,CA,0,0,0,0,0,0,,,
+TSS,New York,New York,NY,10,66,11,12,,,,,
+TTN,TRENTON MERCER,Trenton,NJ,150726,195327,1122,173884,102483,162657,0.2498,19.13,2.93
+TUL,Tulsa International,Tulsa,OK,1642393,2266920,20113,1639757,1612760,1863624,0.1802,15.49,1.64
+TUP,Tupelo Regional,Tupelo,MS,17239,27665,727,18533,19030,27016,,,
+TUS,Tucson International,Tucson,AZ,1881068,2463108,20699,1936563,1886082,2121307,0.1723,15.67,1.51
+TVC,Cherry Capital,Traverse City,MI,467686,592789,6811,455849,480115,583001,0.2663,18.86,4.02
+TVF,Thief River Falls Regional,Thief River Falls,MN,8754,27960,622,8624,8899,8899,,,
+TVI,Thomasville Regional,Thomasville,GA,6,26,3,1,62,62,,,
+TVL,LAKE TAHOE,Lake Tahoe,CA,3,13,2,13,71,71,,,
+TWA,Twin Hills,Twin Hills,AK,1795,5196,608,1794,,,,,
+TWD,Port Townsend,Port Townsend,WA,1,24,4,2,,,,,
+TWF,Joslin Field/Magic Valley Regional,Twin Falls,ID,44161,66198,1003,33815,33788,33788,0.0442,13.15,0.24
+TXK,Texarkana Regional-Webb Field,Texarkana,AR,34678,49922,711,35533,34044,34044,0.1394,16.35,1.47
+TXX,Fulshear,Fulshear,TX,8,8,1,0,,,,,
+TYE,Tyonek,Tyonek,AK,1533,3256,884,1811,,,,,
+TYR,Tyler Pounds Regional,Tyler,TX,49186,71062,1064,52540,51835,51835,0.1873,15.03,1.11
+TYS,McGhee Tyson,Knoxville,TN,1891395,2334890,23089,1784777,1857060,2207679,0.2273,16.97,3.33
+UAM,Guam,Guam,TT,35,465,2,0,,,,,
+UBF,Chatham,Chatham,MA,82,192,24,98,,,,,
+UDD,Bermuda Dunes,Bermuda Dunes,CA,33,101,13,66,,,,,
+UES,WAUKESHA COUNTY,Waukesha,WI,8,24,3,2,56,56,,,
+UGB,Pilot Point,Pilot Point,AK,2,6,1,0,,,,,
+UGI,Uganik,Uganik,AK,49,382,69,71,,,,,
+UGN,Waukegan Ntl,Waukegan,IL,81,952,72,186,219,219,,,
+UGS,Ugashik,Ugashik,AK,115,1427,228,108,,,,,
+UIN,Quincy Regional-Baldwin Field,Quincy,IL,5990,16847,712,3653,3657,3657,,,
+UKI,Ukiah Municipal,Ukiah,CA,1,6,1,0,0,0,,,
+UMT,Umiat,Umiat,AK,86,347,50,51,,,,,
+UNK,UNALAKLEET,Unalakleet,AK,7833,24856,3051,6912,5090,6065,,,
+UNU,Dodge County,Juneau,WI,2,6,1,0,1,1,,,
+UOX,UNIVERSITY-OXFORD,Oxford,MS,104,1954,43,608,769,769,,,
+USA,Concord,Concord,NC,244917,326469,1918,175514,,,0.4296,14.21,4.95
+UST,St. Augustine,St. Augustine,FL,64,202,22,53,,,,,
+UT1,Heber,Heber,UT,21,61,7,34,,,,,
+UTO,Utopia,Utopia,AK,5,54,6,64,,,,,
+UUK,Kuparuk,Kuparuk,AK,0,0,0,0,,,,,
+UXK,Petaluma,Petaluma,CA,1,6,1,0,,,,,
+UXR,Monument Valley,Monument Valley,UT,242,363,26,855,,,,,
+VA4,Leesburg,Leesburg,VA,49,142,16,12,,,,,
+VA5,Richmond,Richmond,VA,12,16,2,6,,,,,
+VA8,Richmond,Richmond,VA,19,80,9,19,,,,,
+VAK,CHEVAK,Chevak,AK,8336,22178,2561,7387,5718,6000,,,
+VBG,Lompoc,Lompoc,CA,0,0,0,0,,,,,
+VCT,Victoria Regional,Victoria,TX,14358,31900,638,14427,14817,22078,0.1959,14.29,1.51
+VCV,Southern California Logistics,Victorville,CA,7451,18984,112,1926,1908,2431,,,
+VDI,Vidalia Regional,Vidalia,GA,3,33,3,13,49,49,,,
+VDZ,Valdez Pioneer Field,Valdez,AK,1222,3784,508,3673,3658,3658,,,
+VEE,VENETIE,Venetie,AK,2712,5856,718,2786,1528,1564,,,
+VEL,Vernal Regional,Vernal,UT,11829,17940,598,11958,12116,13560,,,
+VGC,Hamilton Municipal,Hamilton,NY,15,40,5,23,48,48,,,
+VGT,NORTH LAS VEGAS,Las Vegas,NV,39,83,7,26,1988,2018,,,
+VIK,Kavik River,Kavik River,AK,18,77,13,40,,,,,
+VIS,Visalia Municipal,Visalia,CA,14,27,4,12,18,18,,,
+VLD,Valdosta Regional,Valdosta,GA,55599,74299,1026,56525,58419,78430,,,
+VNC,Venice Municipal,Venice,FL,27,122,13,23,149,149,,,
+VNY,VAN NUYS,Van Nuys,CA,1094,3072,296,2224,2170,2197,,,
+VPS,Eglin AFB/Destin-Ft Walton Beach,Valparaiso,FL,1262938,1607078,11233,1220461,1267305,1594894,0.2212,16.46,2.71
+VPZ,Porter County Regional,Valparaiso,IN,20,30,1,0,0,0,,,
+VQQ,Cecil,Jacksonville,FL,2,16,2,10,21,21,,,
+VQS,ANTONIO RIVERA RODRIGUEZ,Vieques,PR,15776,32824,3904,37130,34150,34150,,,
+VRB,Vero Beach Regional,Vero Beach,FL,173097,239199,1844,123399,123348,170358,0.2955,19.2,4.36
+VSF,Hartness State (Springfield),Springfield,VT,4,8,1,2,12,12,,,
+VT2,Warren,Warren,VT,2,8,1,0,,,,,
+VUO,Pearson Field,Vancouver,WA,11,48,8,10,19,19,,,
+VWC,Gallatin,Gallatin,TN,12,26,2,0,,,,,
+VWD,Hanford,Hanford,CA,9,16,2,24,,,,,
+VWE,Chelan,Chelan,WA,21,78,13,18,,,,,
+VWG,Garibaldi,Garibaldi,OR,4,12,2,0,,,,,
+VWK,Saratoga Springs,Saratoga Springs,NY,115,272,34,134,,,,,
+VYS,Illinois Valley Regional-Walter A Duncan Field,Peru,IL,5,8,1,0,0,0,,,
+VZA,Marvel Creek Mine,Marvel Creek Mine,AK,0,6,1,0,,,,,
+VZY,Katmai Lodge,Katmai Lodge,AK,189,272,17,32,,,,,
+W95,OCRACOKE ISLAND,Ocracoke,NC,6,16,2,0,7,7,,,
+WA9,Brewster,Brewster,WA,19,54,6,0,,,,,
+WAA,Wales,Wales,AK,1002,3201,375,1186,,,,,
+WAR,Warsaw,Warsaw,IN,10,42,4,0,,,,,
+WBB,STEBBINS,Stebbins,AK,3786,10566,1365,3554,2100,2100,,,
+WBQ,BEAVER,Beaver,AK,975,2841,352,986,847,924,,,
+WCR,CHANDALAR LAKE,Chandalar,AK,57,160,19,62,62,62,,,
+WFB,Ketchikan,Ketchikan,AK,13177,26974,3811,5646,,,,,
+WGO,Winchester,Winchester,VA,9,32,4,2,,,,,
+WHD,Hyder,Hyder,AK,2,12,2,32,,,,,
+WJF,General Wm J Fox Airfield,Lancaster,CA,0,0,0,11,12,12,,,
+WLK,SELAWIK,Selawik,AK,3969,9839,1164,4243,3879,3879,,,
+WMK,Meyers Chuck,Meyers Chuck,AK,2,172,26,8,,,,,
+WMO,WHITE MOUNTAIN,White Mountain,AK,3687,7401,841,3653,1360,1360,,,
+WNA,NAPAKIAK,Napakiak,AK,1859,7765,1469,2019,1983,1983,,,
+WQC,Hamilton,Hamilton,MT,5,13,2,1,,,,,
+WQU,Portales,Portales,NM,3,8,1,0,,,,,
+WQX,Kiavak,Kiavak,AK,3,6,1,5,,,,,
+WRG,WRANGELL,Wrangell,AK,51301,92122,717,53263,14465,14465,0.1512,5.68,0.79
+WRI,Fort Dix,Fort Dix,NJ,117,180,1,202,,,,,
+WSG,Washington,Washington,PA,2,8,1,0,,,,,
+WSM,Wiseman,Wiseman,AK,0,27,3,0,,,,,
+WSN,SOUTH NAKNEK NR 2,South Naknek,AK,221,1473,233,225,65,95,,,
+WST,WESTERLY STATE,Westerly,RI,14294,30089,3877,19930,20043,21714,,,
+WSX,Westsound,Westsound,WA,684,1975,265,752,,,,,
+WTK,NOATAK,Noatak,AK,3834,8777,994,4590,3981,3981,,,
+WTL,Tuntutuliak,Tuntutuliak,AK,5033,16424,2568,4505,,,,,
+WVI,Watsonville Municipal,Watsonville,CA,3,16,2,4,7,7,,,
+WVL,Waterville Regional,Augusta/Waterville,ME,21,59,6,36,75,75,,,
+WWA,Wasilla,Wasilla,AK,11,87,10,10,,,,,
+WWD,Cape May County,Cape May,NJ,39,96,12,28,45,45,,,
+WWP,Whale Pass,Whale Pass,AK,27,662,81,14,,,,,
+WWT,Newtok,Newtok,AK,3942,11913,1586,3305,,,,,
+WYS,Yellowstone,West Yellowstone,MT,11594,18410,367,11523,11685,13171,0.1763,17.27,0.5
+XNA,Northwest Arkansas Ntl,Fayetteville,AR,1270402,1612780,19338,1225074,1303383,1621234,0.1766,17.28,2.42
+XWA,Williston Basin International,Williston,ND,98887,132761,2316,104292,103959,104353,0.2063,26.14,2.64
+XXE,Lakewood,Lakewood,NJ,2,8,1,16,,,,,
+XXP,Lakeport,Lakeport,CA,0,0,0,0,,,,,
+XXR,Mariposa,Mariposa,CA,3,8,1,0,,,,,
+XXX,Mena,Mena,AR,0,8,1,0,,,,,
+XXY,Fortuna,Fortuna,CA,0,0,0,0,,,,,
+YAK,YAKUTAT,Yakutat,AK,23640,90996,714,24331,11708,13382,0.1705,7.07,0.7
+YIP,Willow Run,Detroit,MI,12973,23185,242,6262,4366,6301,,,
+YKM,Yakima Air Trml/McAllister Field,Yakima,WA,43618,57230,741,46175,49441,49441,,,
+YNG,Youngstown/Warren Regional,Youngstown/Warren,OH,18825,57327,350,12706,11041,11207,,,
+YUM,Yuma,Yuma,AZ,79167,119234,1689,84931,,,0.1306,16.77,0.78
+ZNC,Nyac,Nyac,AK,93,545,77,28,,,,,
+ZXF,Illinois Creek,Illinois Creek,AK,0,0,0,0,,,,,
+ZXH,Chomondely Sound,Chomondely Sound,AK,1,18,3,10,,,,,
+ZXU,North Kingstown,North Kingstown,RI,126,234,21,30,,,,,

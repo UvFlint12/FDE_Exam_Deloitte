@@ -1,0 +1,40 @@
+{
+  "period": {
+    "start": "2025-10",
+    "end": "2026-09",
+    "label": "Oct 2025 to Sep 2026"
+  },
+  "previous_label": "Oct 2024 to Sep 2025",
+  "forecast": {
+    "base": 2026,
+    "target": 2035
+  },
+  "us_passengers": 971388623,
+  "flight_time_fit": {
+    "gate": [
+      55.984,
+      0.110903
+    ],
+    "air": [
+      30.9501,
+      0.108835
+    ]
+  },
+  "sources": [
+    {
+      "name": "BTS T-100 Segment (all carriers)",
+      "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FMG&QO_fu146_anzr=Nv4%20Pn44vr45",
+      "downloaded": "2026-12-29"
+    },
+    {
+      "name": "BTS On-Time Performance",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9.zip",
+      "downloaded": "2026-12-29"
+    },
+    {
+      "name": "FAA Terminal Area Forecast 2025",
+      "url": "https://taf.faa.gov/Downloads/APO100_TAF_Final_2025.zip",
+      "downloaded": "2026-12-29"
+    }
+  ]
+}
