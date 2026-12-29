@@ -1,0 +1,429 @@
+"""The calculations the model can ask for. Each returns finished facts, a table, sources and caveats.
+
+Texts for the model hold numbers only as fact slots, because the model may copy them into its answer.
+"""
+from datetime import date
+from functools import cache
+from itertools import combinations
+from typing import Annotated, Literal, TypedDict
+
+import pandas as pd
+from langchain_core.tools import tool
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.data import is_stale, load, resolve
+from app.estimates import VARIATION, long_haul, unmet_demand as estimate_unmet
+from app.scoring import MEDIUM_HUB_SHARE, RANKED_SHARE, WEIGHTS, add_limits, merged_weights, rank_range, score_airports
+
+TRAFFIC, DELAYS, FORECAST = 0, 1, 2    # positions in the manifest's source list
+GROUPS = {"Strong candidate": "strong_candidate", "Strong demand, solve the other limit first": "solve_limit_first",
+          "Possible candidate": "possible_candidate", "Not on its own": "not_on_its_own",
+          "Not a candidate now": "not_now"}
+CARGO_NOTE = .25    # say so when cargo is at least this part of the long-haul flights
+
+# fact name: (column, kind of number)
+METRICS = {
+    "score": ("score", "points"), "congestion": ("congestion", "points"), "passengers": ("passengers", "count"),
+    "seats": ("seats", "count"), "flights": ("flights", "count"), "load_factor": ("load_factor", "percent"),
+    "prize": ("prize", "people"), "growth": ("growth", "change"), "late": ("late_share", "percent"),
+    "taxi_out": ("taxi_out_min", "minutes"), "atc_delay": ("atc_delay_min", "minutes")}
+# kind: (scale, decimals, format, wording of a difference)
+KINDS = {"points": (1, 0, "{:.0f} out of 100", "{:.0f} points {}"), "count": (1, 0, "{:,.0f}", "{:,.0f} {}"),
+         "percent": (100, 1, "{:.1f}%", "{:.1f} percentage points {}"),
+         "change": (100, 1, "{:+.1f}%", "{:.1f} percentage points {}"),
+         "minutes": (1, 1, "{:.1f} minutes", "{:.1f} minutes {}")}
+MISSING = "not available"
+
+
+class ToolResult(TypedDict):
+    step: str
+    facts: dict[str, str]
+    table: dict
+    sources: list[dict]
+    assumptions: list[str]
+    caveats: list[str]
+
+
+# ---------- numbers to text ----------
+
+def people(x: float) -> str:
+    return f"{x / 1e6:.1f} million" if abs(x) >= 999_500 else f"{round(x, -3):,.0f}"
+
+
+def show(x, kind: str) -> str:
+    if x is None or pd.isna(x):
+        return MISSING
+    if kind == "people":
+        return people(x)
+    scale, decimals, text, _ = KINDS[kind]
+    return text.format(round(x * scale, decimals) + 0)
+
+
+def difference(a, b, kind: str) -> str:
+    """Finished wording for a - b, taken from the rounded values so it agrees with the figures shown."""
+    if pd.isna(a) or pd.isna(b):
+        return MISSING
+    more, less = ("more", "fewer") if kind in ("count", "people") else ("higher", "lower")
+    if kind == "people":
+        return "about the same" if round(a - b, -3) == 0 else f"{people(abs(a - b))} {more if a > b else less}"
+    scale, decimals, _, text = KINDS[kind]
+    gap = round(round(a * scale, decimals) - round(b * scale, decimals), decimals)
+    return "about the same" if gap == 0 else text.format(abs(gap), more if gap > 0 else less)
+
+
+def highest_of(ranks: pd.Series, code: str) -> str:
+    if code not in ranks.index:
+        return "not ranked"
+    if pd.isna(ranks[code]):
+        return MISSING
+    n = int(ranks[code])
+    if n == 1:
+        return f"highest of {ranks.count()}"
+    ending = "th" if n % 100 in (11, 12, 13) else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{ending} highest of {ranks.count()}"
+
+
+# ---------- shared parts ----------
+
+@cache
+def standard_scores() -> pd.DataFrame:
+    snap = load()
+    us = snap.manifest["us_passengers"]
+    return add_limits(score_airports(snap.airports, us), snap.constraints, us)
+
+
+@cache
+def unmet_shares() -> pd.Series:
+    """Middle estimate of unmet demand for every ranked airport, as a share of passengers carried."""
+    routes = {code: rows for code, rows in load().routes.groupby("origin")}
+    found = {code: estimate_unmet(routes[code], code) for code in standard_scores().index}
+    return pd.Series({code: u["middle"]["share"] if u else None for code, u in found.items()}, dtype=float)
+
+
+def place(code: str) -> str:
+    a = load().airports.loc[code]
+    return f"{a.city}, {a.state} ({code})"
+
+
+def figures(code: str, scored: pd.DataFrame) -> pd.Series:
+    """The ranked row, or the same columns for an airport that is too small to rank."""
+    if code in scored.index:
+        return scored.loc[code]
+    snap = load()
+    a = snap.airports.loc[code].copy()
+    a["load_factor"] = a.passengers / a.seats if a.seats else None
+    a["growth"] = a.passengers / a.prev_passengers - 1 if a.prev_passengers else None
+    a["prize"] = a.enpl_2035 - a.enpl_2026
+    a["score"] = a["congestion"] = None
+    cap = snap.constraints[snap.constraints.code == code]
+    a["limit_text"] = cap.text.iloc[0] if len(cap) else "None known"
+    a["limit_url"] = cap.source_url.iloc[0] if len(cap) else ""
+    a["partial"] = False
+    return a
+
+
+def airport_facts(code: str, scored: pd.DataFrame, names: list[str]) -> dict[str, str]:
+    row, ranked = figures(code, scored), code in scored.index
+    out = {"name": place(code), "limit": row.limit_text, "size": "small"}
+    if row.passengers >= MEDIUM_HUB_SHARE * load().manifest["us_passengers"]:
+        out["size"] = "medium or large"
+    for name in names:
+        column, kind = METRICS[name]
+        out[name] = show(row[column], kind)
+    if ranked:
+        out |= {"band": row.band, "recommendation": row.recommendation,
+                "us_rank": f"{scored.index.get_loc(code) + 1} of {len(scored)}"}
+    else:
+        out |= {"score": "not ranked", "band": "not ranked", "recommendation": "not ranked", "us_rank": "not ranked"}
+    return {f"{code}.{k}": v for k, v in out.items()}
+
+
+def weights_text(weights: dict) -> str:
+    names = {"full_planes": "full planes", "prize": "size of prize", "growth": "growth", "congestion": "congestion"}
+    return ", ".join(f"{names[k]} {v:g}" for k, v in weights.items())
+
+
+def notes_on_airports(codes: list[str], scored: pd.DataFrame) -> tuple[list[str], dict[str, str]]:
+    """Caveats that depend on which airports are shown."""
+    notes, facts = [], {}
+    for code in codes:
+        if code not in scored.index:
+            notes.append(f"[[{code}.name]] is not ranked, because it handles less than [[ranked_minimum]] of US "
+                         "boardings and a few flights can swing its figures.")
+            facts["ranked_minimum"] = f"{RANKED_SHARE:.2%}"
+        elif scored.partial[code]:
+            notes.append(f"[[{code}.name]] has partial data: some figures are missing, so the other parts of its "
+                         "score weigh more.")
+    if any(figures(c, scored).limit_text == "None known" for c in codes):
+        notes.append("No known limit does not prove that there is none. Only published limits and long taxi-out "
+                     "times are checked.")
+    return notes, facts
+
+
+def limit_sources(codes: list[str], scored: pd.DataFrame) -> list[dict]:
+    urls = {c: figures(c, scored).limit_url for c in codes}
+    return [{"name": f"Limit at {c}", "url": u} for c, u in urls.items() if u]
+
+
+def finish(step, facts, columns, rows, sources, assumptions, caveats, extra_sources=()) -> ToolResult:
+    m = load().manifest
+    facts = facts | {"period": m["period"]["label"], "previous_period": m["previous_label"],
+                     "forecast_base": str(m["forecast"]["base"]), "forecast_target": str(m["forecast"]["target"])}
+    caveats = list(caveats)
+    if is_stale(m, date.today()):
+        caveats.append("The data may be out of date: it covers [[period]]. Run the refresh script.")
+    return ToolResult(step=step, facts=facts, table={"columns": columns, "rows": rows}, assumptions=assumptions,
+                      sources=[{k: m["sources"][i][k] for k in ("name", "url")} for i in sources]
+                      + list(extra_sources), caveats=caveats)
+
+
+SCORE_ASSUMPTIONS = [
+    "Passenger demand stands in for profit. Building cost, financing and fares are not included.",
+    "The score compares airports with each other. It is not an absolute measure.",
+    "Added passengers are the FAA forecast for [[forecast_target]] minus [[forecast_base]]. It is a projection, "
+    "not a fact."]
+TERMINAL_CAVEAT = ("No public feed of gate counts or terminal floor area exists, so terminal pressure is inferred "
+                   "from demand and not measured.")
+
+
+# ---------- tools ----------
+
+class Weights(BaseModel):
+    """Relative weights. Parts left out keep their standard weight."""
+    model_config = ConfigDict(extra="forbid")
+    full_planes: float | None = Field(None, description="Standard 35")
+    prize: float | None = Field(None, description="Added passengers by the forecast year. Standard 25")
+    growth: float | None = Field(None, description="Standard 20")
+    congestion: float | None = Field(None, description="Standard 20")
+
+
+@tool
+def rank_airports(
+    states: Annotated[list[str] | None, Field(description="Two-letter codes, such as MA. Turn a region into its "
+                                                          "states. Leave out for the whole US")] = None,
+    airports: Annotated[list[str] | None, Field(description="Three-letter codes, to rank only these")] = None,
+    weights: Annotated[Weights | None, Field(description="Only for what-if questions. To make one part matter most, "
+                                                         "set it to 60")] = None,
+    size: Annotated[Literal["all", "medium_large"], Field(description="medium_large leaves out small airports")] = "all",
+    limit: Annotated[int, Field(ge=1, le=25, description="How many airports to return")] = 10,
+) -> ToolResult:
+    """Rank US airports as candidates for terminal investment, with score, recommendation and other limits.
+
+    The score (0 to 100) combines full planes, added passengers by 2035, growth and congestion. Use it for "which
+    airports", "best", "strong candidates" and "what if" questions. The recommendation is decided here, not by you.
+    """
+    snap = load()
+    us = snap.manifest["us_passengers"]
+    chosen = weights.model_dump(exclude_none=True) if weights else {}
+    used = merged_weights(chosen)
+    scored = standard_scores() if used == WEIGHTS else add_limits(
+        score_airports(snap.airports, us, used), snap.constraints, us)
+
+    pool = scored
+    if states:
+        wanted = [s.strip().upper() for s in states]
+        if any(len(s) != 2 for s in wanted):
+            raise ValueError(f"States must be two-letter codes, got {states}")
+        unknown = set(wanted) - set(snap.airports.state)
+        if unknown:
+            raise ValueError(f"Unknown state codes: {', '.join(sorted(unknown))}")
+        pool = pool[pool.state.isin(wanted)]
+    left_out = []
+    if airports:
+        codes = list(dict.fromkeys(resolve(a, snap) for a in airports))
+        left_out = [c for c in codes if c not in scored.index]
+        pool = pool[pool.index.isin(codes)]
+    if size == "medium_large":
+        pool = pool[pool.passengers >= MEDIUM_HUB_SHARE * us]
+    if pool.empty:
+        raise ValueError("No airport here is ranked. "
+                         + (f"{', '.join(left_out)}: too small to rank. " if left_out else "")
+                         + "Use airport_metrics to see the figures of a single airport.")
+
+    ranks = rank_range(pool, list(pool.index), used)
+    shown = pool.head(limit)
+    names = ["score", "congestion", "load_factor", "prize", "growth", "late", "taxi_out", "atc_delay"]
+    facts = {}
+    for code in shown.index:
+        r = ranks.loc[code]
+        facts |= airport_facts(code, scored, names)
+        facts[f"{code}.rank"] = f"{r['rank']} of {len(pool)}"
+        facts[f"{code}.rank_range"] = (f"{r.best} under every weighting tested" if r.best == r.worst
+                                       else f"{r.best} to {r.worst}")
+    for text, key in GROUPS.items():
+        facts[f"group.{key}"] = "; ".join(place(c) for c in shown.index[shown.recommendation == text]) or "none"
+    facts |= {"compared_count": str(len(pool)), "shown_count": str(len(shown)), "ranked_count": str(len(scored)),
+              "weights": weights_text(used), "standard_weights": weights_text(WEIGHTS),
+              "ranked_minimum": f"{RANKED_SHARE:.2%}", "weight_change": "50%"}
+
+    notes, more = notes_on_airports([*shown.index, *left_out], scored)
+    facts |= more | {f"{c}.name": place(c) for c in left_out}
+    caveats = [TERMINAL_CAVEAT, *notes]
+    if used != WEIGHTS:
+        caveats.insert(0, "This ranking uses changed weights: [[weights]]. The standard weights are "
+                          "[[standard_weights]].")
+    if len(shown) < len(pool):
+        caveats.append("Only the top [[shown_count]] of [[compared_count]] airports are shown.")
+    if ((shown.band == "strong") & (shown.passengers < MEDIUM_HUB_SHARE * us)).any():
+        caveats.append("Small airports can score high, because full planes and growth are compared as percentages. "
+                       "Check the added passengers next to the score, or rank medium and large airports only.")
+
+    f = lambda code, name: facts[f"{code}.{name}"]    # noqa: E731
+    return finish(
+        f"Ranked {len(pool)} airports", facts,
+        ["Airport", "Code", "Score", "Rank", "Rank range", "US rank", "Recommendation", "Other limit", "Seats filled",
+         f"Added passengers by {snap.manifest['forecast']['target']}", "Growth", "Late departures", "Taxi-out",
+         "Air-traffic-control delay"],
+        [[f(c, "name"), c, f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f"{ranks.best[c]}-{ranks.worst[c]}",
+          f(c, "us_rank"), f(c, "recommendation"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"), f(c, "growth"),
+          f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index],
+        [TRAFFIC, DELAYS, FORECAST],
+        SCORE_ASSUMPTIONS + ["Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
+                             "boardings. Weights: [[weights]].",
+                             "The rank range shows the best and worst rank when each weight in turn is lowered or "
+                             "raised by [[weight_change]]."],
+        caveats, limit_sources(list(shown.index), scored))
+
+
+@tool
+def airport_metrics(
+    airports: Annotated[list[str], Field(description="One to five three-letter codes. LA means LAX unless the user "
+                                                     "says otherwise, Santa Ana is SNA")],
+) -> ToolResult:
+    """Show one to five US airports side by side: traffic, seats filled, growth, congestion, score and limits.
+
+    Use it to compare airports, for congestion questions and for any question about a single airport. For each pair
+    it returns finished differences, such as LAX_vs_SNA.taxi_out, so never subtract yourself. Late departures are
+    15 minutes or more. Air-traffic-control delay is per arriving flight.
+    """
+    snap = load()
+    codes = list(dict.fromkeys(resolve(a, snap) for a in airports))
+    if not 1 <= len(codes) <= 5:
+        raise ValueError("Give one to five airports")
+    scored = standard_scores()
+    facts = {}
+    for code in codes:
+        facts |= airport_facts(code, scored, list(METRICS))
+    for a, b in combinations(codes, 2):
+        for name, (column, kind) in METRICS.items():
+            facts[f"{a}_vs_{b}.{name}"] = difference(figures(a, scored)[column], figures(b, scored)[column], kind)
+    notes, more = notes_on_airports(codes, scored)
+    rows = {"Score": "score", "US rank": "us_rank", "Recommendation": "recommendation", "Other limit": "limit",
+            "Late departures": "late", "Taxi-out": "taxi_out", "Air-traffic-control delay": "atc_delay",
+            "Congestion index": "congestion", "Passengers": "passengers", "Seats": "seats", "Flights": "flights",
+            "Seats filled": "load_factor", "Growth": "growth",
+            f"Added passengers by {snap.manifest['forecast']['target']}": "prize"}
+    return finish(
+        f"Compared {', '.join(codes)}" if len(codes) > 1 else f"Looked up {codes[0]}", facts | more,
+        ["Measure", *[place(c) for c in codes]],
+        [[label, *[facts[f"{c}.{name}"] for c in codes]] for label, name in rows.items()],
+        [TRAFFIC, DELAYS, FORECAST],
+        SCORE_ASSUMPTIONS + ["Passengers, seats and flights count departures only.",
+                             "The congestion index is the average position among ranked airports for late departures, "
+                             "taxi-out time and air-traffic-control delay. Higher is worse."],
+        ["Delay figures cover domestic flights of the larger US airlines only.", TERMINAL_CAVEAT, *notes],
+        limit_sources(codes, scored))
+
+
+@tool
+def long_haul_share(
+    airport: Annotated[str, Field(description="Three-letter code")],
+    hours: Annotated[float, Field(description="Long haul means this many hours or more, gate to gate. From 4 to 20. "
+                                              "Keep 6 unless the user names another threshold")] = 6,
+) -> ToolResult:
+    """Percentage of departing flights that are long haul, for passenger, cargo and all flights together.
+
+    Always report all of these shares, because cargo can change the picture.
+    """
+    snap = load()
+    code = resolve(airport, snap)
+    x = long_haul(snap.long_haul, code, hours)
+    start, per_mile = snap.manifest["flight_time_fit"]["gate"]
+
+    def share(part):
+        if part["share"] is None:
+            return "no such flights"
+        return f"{part['share']:.1%} ({part['long']:,.0f} of {part['flights']:,.0f} flights)"
+
+    def percent(v):
+        return "no such flights" if v is None else f"{v:.1%}"
+
+    known = snap.airports.index
+    facts = {f"{code}.name": place(code), f"{code}.passenger": share(x["passenger"]), f"{code}.cargo": share(x["cargo"]),
+             f"{code}.combined": share(x["combined"]), f"{code}.air_time": percent(x["air_time_share"]),
+             f"{code}.cargo_part": percent(x["cargo_part_of_long"]),
+             f"{code}.estimated_part": percent(x["estimated_part_of_long"]),
+             f"{code}.top_destinations": "; ".join(place(d) if d in known else d for d, _ in x["top_dests"]) or "none",
+             "hours": f"{hours:g} hours", "miles": f"{(hours * 60 - start) / per_mile:,.0f} miles"}
+    caveats = []
+    if (x["cargo_part_of_long"] or 0) >= CARGO_NOTE:
+        caveats.append(f"Cargo flights make up [[{code}.cargo_part]] of the long-haul flights, so the combined share "
+                       f"says little about passenger travel. For passenger flights alone it is [[{code}.passenger]].")
+    if x["estimated_part_of_long"]:
+        caveats.append(f"Foreign airlines do not report flight times, so [[{code}.estimated_part]] of the long-haul "
+                       "flights are judged by distance: [[hours]] is about [[miles]].")
+    if x["combined"]["long"]:
+        caveats.append(f"Measured by time in the air instead of gate to gate, the combined share would be "
+                       f"[[{code}.air_time]].")
+    return finish(
+        f"Calculated the long-haul share at {code}", facts, ["Flights", "All departures", "Long haul", "Share"],
+        [[label, f"{x[k]['flights']:,.0f}", f"{x[k]['long']:,.0f}", percent(x[k]["share"])] for label, k in
+         (("Passenger", "passenger"), ("Cargo", "cargo"), ("Combined", "combined"))],
+        [TRAFFIC],
+        ["Long haul means [[hours]] or more, gate to gate. There is no official definition.",
+         "The test uses the average time of each airline, aircraft type, route and month."], caveats)
+
+
+@tool
+def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]) -> ToolResult:
+    """Estimate how many more passengers wanted to fly from an airport than its flights could carry, and why.
+
+    Report the range from low to high, say that it is an estimate, and explain the cause with the limit and the
+    ranks against other airports (seats filled, taxi-out time, air-traffic-control delay).
+    """
+    snap = load()
+    code = resolve(airport, snap)
+    u = estimate_unmet(snap.routes, code)
+    if u is None:
+        raise ValueError(f"{code} has too few passenger flights per route to estimate unmet demand")
+    scored, shares = standard_scores(), unmet_shares()
+    row = figures(code, scored)
+    facts = airport_facts(code, scored, ["load_factor", "taxi_out", "atc_delay", "late"])
+    for case in VARIATION:
+        c = u[case]
+        facts |= {f"{code}.{case}": f"{people(c['passengers'])} passengers a year",
+                  f"{code}.share_{case}": f"{c['share']:.1%}",
+                  f"{code}.flights_{case}": f"{c['flights_per_day']:,.0f} flights a day",
+                  f"variation_{case}": f"{VARIATION[case]:.0%}"}
+    facts[f"{code}.top_routes"] = "; ".join(
+        f"{place(d) if d in snap.airports.index else d}" for d, _ in u["top_routes"])
+    ranks = {"load_factor": scored.load_factor, "taxi_out": scored.taxi_out_min, "atc_delay": scored.atc_delay_min,
+             "unmet_share": shares}
+    kinds = {"load_factor": "percent", "taxi_out": "minutes", "atc_delay": "minutes", "unmet_share": "percent"}
+    for name, values in ranks.items():
+        facts[f"{code}.{name}_rank"] = highest_of(values.rank(ascending=False, method="min"), code)
+        facts[f"typical.{name}"] = show(values.median(), kinds[name])
+
+    notes, more = notes_on_airports([code], scored)
+    evidence = [[label, show(value, kinds[name]), facts[f"typical.{name}"], facts[f"{code}.{name}_rank"]]
+                for label, name, value in (
+                    ("Unmet demand, middle case", "unmet_share", u["middle"]["share"]),
+                    ("Seats filled", "load_factor", row.load_factor), ("Taxi-out", "taxi_out", row.taxi_out_min),
+                    ("Air-traffic-control delay", "atc_delay", row.atc_delay_min))]
+    return finish(
+        f"Estimated unmet demand at {code}", facts | more, ["Measure", "This airport", "Typical", "Position"],
+        [[f"{case.capitalize()} case", f"{facts[f'{code}.{case}']}, {facts[f'{code}.share_{case}']} of those carried",
+          "-", facts[f"{code}.flights_{case}"]] for case in VARIATION]
+        + evidence + [["Other limit", row.limit_text, "-", "-"]],
+        [TRAFFIC, DELAYS],
+        ["Daily demand on each route is assumed to vary around an average. From how full the planes were, the model "
+         "solves for the demand that did not fit.",
+         "The low, middle and high cases assume that daily demand varies by [[variation_low]], [[variation_middle]] "
+         "and [[variation_high]] around its average.",
+         "Typical means the middle value of all ranked airports."],
+        ["This is an estimate and not a published figure. Nobody reports how many people could not get a seat.",
+         "The real loss is probably lower, because some of these passengers took another flight.", *notes],
+        limit_sources([code], scored))
+
+
+TOOLS = [rank_airports, airport_metrics, long_haul_share, unmet_demand]

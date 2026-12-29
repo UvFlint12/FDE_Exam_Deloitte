@@ -1,0 +1,146 @@
+from datetime import date
+
+import pytest
+
+import app.tools as tools
+from app.data import load
+from app.facts import verify
+from app.tools import TOOLS
+
+NEW_ENGLAND = ["MA", "ME", "NH", "VT", "CT", "RI"]
+
+
+def call(tool, **kw):
+    return next(t for t in TOOLS if t.name == tool).invoke(kw)
+
+
+def assert_sound(r):
+    assert r["facts"]["period"] and r["sources"] and r["assumptions"] and r["table"]["rows"] and r["step"]
+    assert all(s["url"].startswith("https://") for s in r["sources"])
+    cells = [str(v) for row in r["table"]["rows"] for v in row]
+    assert not [v for v in [*r["facts"].values(), *cells] if "nan" in v.lower() or v in ("", "None")]
+    assert all(len(row) == len(r["table"]["columns"]) for row in r["table"]["rows"])
+    for text in r["assumptions"] + r["caveats"]:
+        assert verify(text, r["facts"]) == []
+
+
+@pytest.mark.parametrize("name,args", [
+    ("rank_airports", dict(states=NEW_ENGLAND)), ("rank_airports", {}), ("rank_airports", dict(weights={"growth": 60})),
+    ("rank_airports", dict(size="medium_large", limit=25)), ("airport_metrics", dict(airports=["LAX", "SNA"])),
+    ("airport_metrics", dict(airports=["BOS"])), ("long_haul_share", dict(airport="ANC")),
+    ("long_haul_share", dict(airport="BOS", hours=8.5)), ("unmet_demand", dict(airport="SFO"))])
+def test_every_result_is_complete_and_its_own_text_passes_verify(name, args):
+    assert_sound(call(name, **args))
+
+
+def test_new_england_groups_match_the_table():
+    r = call("rank_airports", states=NEW_ENGLAND)
+    f, c = r["facts"], r["table"]["columns"]
+    group = {"Strong candidate": "strong_candidate", "Strong demand, solve the other limit first": "solve_limit_first",
+             "Possible candidate": "possible_candidate", "Not on its own": "not_on_its_own",
+             "Not a candidate now": "not_now"}
+    assert len(r["table"]["rows"]) >= 5
+    for row in r["table"]["rows"]:
+        code = row[c.index("Code")]
+        assert code in f["group." + group[f[f"{code}.recommendation"]]]
+        assert "of" in f[f"{code}.us_rank"]
+
+
+def test_metrics_return_finished_differences():
+    f = call("airport_metrics", airports=["LAX", "SNA"])["facts"]
+    a = load().airports.passengers
+    assert f["LAX_vs_SNA.passengers"] == f"{a['LAX'] - a['SNA']:,.0f} more"
+    assert f["LAX_vs_SNA.taxi_out"].endswith("minutes higher")
+    assert "11.8 million" in f["SNA.limit"]
+
+
+def test_differences_agree_with_the_figures_shown():
+    f = call("airport_metrics", airports=["LAX", "SNA"])["facts"]
+    shown = [float(f[f"{c}.taxi_out"].split()[0]) for c in ("LAX", "SNA")]
+    assert float(f["LAX_vs_SNA.taxi_out"].split()[0]) == pytest.approx(shown[0] - shown[1])
+
+
+def test_equal_values_are_about_the_same():
+    f = call("airport_metrics", airports=["LAX", "LAX"])["facts"]
+    assert not [k for k in f if "_vs_" in k]          # a repeated airport is counted once
+
+
+def test_size_filter_removes_small_airports():
+    everyone = call("rank_airports", limit=25)
+    big = call("rank_airports", limit=25, size="medium_large")
+    assert "small" in {v for k, v in everyone["facts"].items() if k.endswith(".size")}
+    assert {v for k, v in big["facts"].items() if k.endswith(".size")} == {"medium or large"}
+    assert any("small airports" in c.lower() for c in everyone["caveats"])
+    assert int(big["facts"]["compared_count"]) < int(everyone["facts"]["compared_count"])
+
+
+def test_what_if_does_not_hide_the_weights():
+    r = call("rank_airports", weights={"growth": 60})
+    assert "growth 60" in r["facts"]["weights"] and any("weights" in c for c in r["caveats"])
+    assert not any("changed weights" in c for c in call("rank_airports")["caveats"])
+
+
+def test_cargo_caveat_only_when_cargo_dominates():
+    assert any("cargo" in c.lower() for c in call("long_haul_share", airport="ANC")["caveats"])
+    assert not any("cargo" in c.lower() for c in call("long_haul_share", airport="BOS")["caveats"])
+
+
+def test_unmet_demand_is_called_an_estimate():
+    r = call("unmet_demand", airport="SFO")
+    assert any("estimate" in c and "not a published figure" in c for c in r["caveats"])
+    assert "highest of" in r["facts"]["SFO.atc_delay_rank"]
+
+
+@pytest.mark.parametrize("name,args,word", [
+    ("airport_metrics", dict(airports=["LHR"]), "LHR"), ("airport_metrics", dict(airports=[]), "one to five"),
+    ("airport_metrics", dict(airports=["BOS", "LAX", "SFO", "SNA", "ANC", "JFK"]), "one to five"),
+    ("rank_airports", dict(states=["New England"]), "two-letter"), ("rank_airports", dict(states=["ZZ"]), "ZZ"),
+    ("rank_airports", dict(weights={"noise": 3}), "noise"), ("rank_airports", dict(airports=["ORH"]), "too small"),
+    ("rank_airports", dict(limit=0), "limit"), ("long_haul_share", dict(airport="ANC", hours=2), "4")])
+def test_bad_input_gives_a_useful_error(name, args, word):
+    with pytest.raises(ValueError, match=word):
+        call(name, **args)
+
+
+def test_small_and_partial_airports():
+    a = load().airports
+    cutoff = .0005 * load().manifest["us_passengers"]
+    cargo_only = a.index[(a.passengers == 0)][0]
+    tiny = a.index[a.passengers.between(1, 2000)][0]
+    small = "ORH"
+    for code in (cargo_only, tiny, small):
+        r = call("airport_metrics", airports=[code, "BOS"])
+        assert_sound(r)
+        assert r["facts"][f"{code}.score"] == "not ranked"
+        assert any("not ranked" in c for c in r["caveats"])
+        assert_sound(call("long_haul_share", airport=code))
+    with pytest.raises(ValueError, match="too few passenger flights"):
+        call("unmet_demand", airport=cargo_only)
+    assert_sound(call("unmet_demand", airport=small))
+    for code in a.index[(a.passengers >= cutoff) & a.late_share.isna()]:
+        r = call("airport_metrics", airports=[code])
+        assert_sound(r)
+        assert any("partial data" in c for c in r["caveats"])
+
+
+def test_either_code_works():
+    assert call("airport_metrics", airports=["djt"])["facts"] == call("airport_metrics", airports=["PBI"])["facts"]
+
+
+def test_old_snapshot_adds_a_warning(monkeypatch):
+    class Later(date):
+        @classmethod
+        def today(cls):
+            return cls(2035, 1, 1)
+    monkeypatch.setattr(tools, "date", Later)
+    r = call("unmet_demand", airport="SFO")
+    assert_sound(r)
+    assert any("out of date" in c for c in r["caveats"])
+
+
+def test_positions_read_as_words():
+    import pandas as pd
+    ranks = pd.Series([1, 2, 3, 11, 22, None], index=list("abcdef"))
+    assert [tools.highest_of(ranks, c) for c in "abcdefz"] == [
+        "highest of 5", "2nd highest of 5", "3rd highest of 5", "11th highest of 5", "22nd highest of 5",
+        "not available", "not ranked"]
