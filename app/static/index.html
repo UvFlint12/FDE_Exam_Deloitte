@@ -137,6 +137,19 @@ textarea:focus-visible { outline: 0; }    /* the box around it shows the focus *
 textarea::placeholder { color: var(--muted); opacity: 1; }
 .tools { display: flex; align-items: center; gap: .35rem; }
 select { background: var(--card); color: var(--muted); border: 0; border-radius: .6rem; min-height: 44px; margin: 0 auto 0 -.25rem; }
+/* Lets the page draw the open list too. A browser without this keeps its own list. */
+select, ::picker(select) { appearance: base-select; }
+@supports (appearance: base-select) {
+  select { display: inline-flex; align-items: center; gap: .4rem; padding: 0 .6rem; cursor: pointer; }
+  select:hover { background: var(--raised); color: var(--text); }
+  select::picker-icon { font-size: .7em; }
+  ::picker(select) { margin-block: .4rem; padding: .3rem; background: var(--card); color: var(--text); border: 1px solid var(--control); border-radius: .8rem; box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .35); }
+  option { min-height: 44px; padding: 0 .9rem 0 .6rem; border-radius: .5rem; }
+  option:hover, option:focus-visible { background: var(--raised); }
+  select:focus-visible, option:focus-visible { outline-offset: -3px; }
+  option:checked { font-weight: 600; }
+  option::checkmark { color: var(--primary); }
+}
 #budget .bar { height: .3rem; margin-left: .5rem; vertical-align: middle; }
 .go { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: .8rem; background: var(--primary); color: var(--on-primary); }
 #note { padding: .4rem 1rem 0; }
