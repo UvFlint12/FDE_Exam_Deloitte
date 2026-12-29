@@ -54,7 +54,7 @@
   {"id": "small_airport",
    "turns": ["Should we expand Worcester airport?"],
    "tools": ["airport_metrics|rank_airports.*"],
-   "must_include": ["Worcester|ORH", "not ranked|n't ranked|unranked|too small|no (official )?(rating|rank)|not rated"],
+   "must_include": ["Worcester|ORH", "not ranked|n't ranked|unranked|too small|no (official )?(rating|rank|score)|not rated"],
    "must_not": ["worcester[^.]* is a (strong|possible|good) candidate", "forecast(ed)? (passenger |traffic )?growth( is| of| was)? \\+?\\d[\\d.]*%"],
    "caveat": []},
   {"id": "live_delays",

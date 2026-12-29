@@ -100,12 +100,12 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Missing limits (5), dropped Portland from New England (2) |
 | Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
 
-- **Final check: Sonnet passed 60 of 60 on the final code** (20 questions, three times each, $0.013 per answer, 4.9 s median).
+- **Final check on the final code, 20 questions, three times each:** Sonnet passed 60 of 60 ($0.013 per answer, 4.9 s median). Opus also passed 60 of 60, at twice the cost ($0.026, 5.5 s).
 - **Questions from other AI models.** To avoid testing only what we thought of, ChatGPT, Gemini and DeepSeek wrote 60 hard test cases. Sonnet invented no figure. It gave one wrong answer, about missing data, and a few weak ones, such as "Build at Orlando first". Our own check also blocked one correct answer. These are fixed, and six of the questions are now in the test.
-- **Sonnet is the default, and users can choose Opus in the chat.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor. The first question after a change costs more ($0.06 in one trial), because the new model reads the whole chat again.
+- **Sonnet is the default, and users can choose Opus in the chat.** Opus explains slightly more, at about twice the cost, and requires 30-day data retention at the vendor. The first question after a change costs more ($0.06 in one trial), because the new model reads the whole chat again.
 - **Not tested: Gemini 4 Carbon and Neon.** They need a paid Google account. Their list prices ($4 / $20 and $3 / $15) are above Sonnet's, so they were unlikely to win under this rule. They may still answer better.
 - **Barely tested: Gemini Helium**, because the free tier allows 20 requests a day. **Too slow on the free tier: Gemini 4 Hydrogen and Gemini 3.8 Flash**, at 121 and 36 seconds for one simple question.
-- **Limits of this test:** the checks are automatic, and the questions are few. The AI coding assistant that helped build this also read all Sonnet answers in full, and a sample of Opus's. That is not an independent review. The other models did not run on the final version of the code.
+- **Limits of this test:** the checks are automatic, and the questions are few. The AI coding assistant that helped build this also read all Sonnet answers in full, and a sample of Opus's. That is not an independent review. One Opus answer was right but worded in a way the check did not know, so the check was widened. Haiku and the Gemini models did not run on the final version of the code.
 
 ## 6. Security
 

@@ -23,7 +23,7 @@ Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing 
 
 **Voice.** "Speak" writes your spoken question in the box, so you can correct it before you send it. "Read aloud" speaks an answer. Both use the browser's own speech features and are hidden where a browser lacks them. Some browsers, such as Chrome, send the recording to their own vendor to turn it into text, so do not speak confidential information.
 
-**Model.** Claude Sonnet 5.6 answers by default. The menu above the question box changes to Opus 5.6, which costs more.
+**Model.** Claude Sonnet 5.6 answers by default. The menu above the question box changes to Opus 5.6, which costs about twice as much.
 
 **Cost and limits.** An answer takes about 5 seconds and costs 1 to 2 cents. Each user can spend $1 a day (`DAILY_BUDGET_USD` in `.env`) and ask one question at a time. Also set a spending limit in your Anthropic account: it is the only limit that a bug in this app cannot pass.
 
@@ -103,7 +103,7 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 |---|---|---|
 | Unit tests | `uv run pytest` | No key |
 | Evaluation, 20 questions | `uv run python -m evals.run` | API key, about $0.40 |
-| Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $2 |
+| Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $3 |
 | Rebuild the data | `uv run python scripts/refresh_data.py` | About 400 MB of downloads |
 
 - **Monthly refresh:** a GitHub Actions job (`refresh.yml`) downloads the data on the 5th of each month, checks it, runs the tests and opens a pull request if something changed. In a new repository, first allow it under Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests". GitHub pauses scheduled jobs in a public repository after 60 days without activity.
