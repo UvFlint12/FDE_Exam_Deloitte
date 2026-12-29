@@ -50,6 +50,11 @@ def people(x: float) -> str:
     return f"{x / 1e6:.1f} million" if abs(x) >= 999_500 else f"{round(x, -3):,.0f}"
 
 
+def per_day(flights: float) -> str:
+    n = round(flights)
+    return "under 1 flight a day" if n == 0 else f"{n:,} flight{'' if n == 1 else 's'} a day"
+
+
 def show(x, kind: str) -> str:
     if x is None or pd.isna(x):
         return MISSING
@@ -271,10 +276,10 @@ def rank_airports(
     f = lambda code, name: facts[f"{code}.{name}"]    # noqa: E731
     return finish(
         f"Ranked {len(pool)} airports", facts,
-        ["Airport", "Code", "Score", "Rank", "Rank range", "US rank", "Recommendation", "Other limit", "Seats filled",
+        ["Airport", "Score", "Rank", "Rank range", "US rank", "Recommendation", "Other limit", "Seats filled",
          f"Added passengers by {snap.manifest['forecast']['target']}", "Growth", "Late departures", "Taxi-out",
          "Air-traffic-control delay"],
-        [[f(c, "name"), c, f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f"{ranks.best[c]}-{ranks.worst[c]}",
+        [[f(c, "name"), f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f"{ranks.best[c]}-{ranks.worst[c]}",
           f(c, "us_rank"), f(c, "recommendation"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"), f(c, "growth"),
           f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index],
         [TRAFFIC, DELAYS, FORECAST],
@@ -393,7 +398,7 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
         c = u[case]
         facts |= {f"{code}.{case}": f"{people(c['passengers'])} passengers a year",
                   f"{code}.share_{case}": f"{c['share']:.1%}",
-                  f"{code}.flights_{case}": f"{c['flights_per_day']:,.0f} flights a day",
+                  f"{code}.flights_{case}": per_day(c["flights_per_day"]),
                   f"variation_{case}": f"{VARIATION[case]:.0%}"}
     facts[f"{code}.top_routes"] = "; ".join(
         f"{place(d) if d in snap.airports.index else d}" for d, _ in u["top_routes"])
@@ -412,8 +417,8 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
                     ("Air-traffic-control delay", "atc_delay", row.atc_delay_min))]
     return finish(
         f"Estimated unmet demand at {code}", facts | more, ["Measure", "This airport", "Typical", "Position"],
-        [[f"{case.capitalize()} case", f"{facts[f'{code}.{case}']}, {facts[f'{code}.share_{case}']} of those carried",
-          "-", facts[f"{code}.flights_{case}"]] for case in VARIATION]
+        [[f"{case.capitalize()} case", f"{facts[f'{code}.{case}']}, {facts[f'{code}.flights_{case}']}, "
+          f"{facts[f'{code}.share_{case}']} of those carried", "-", "-"] for case in VARIATION]
         + evidence + [["Other limit", row.limit_text, "-", "-"]],
         [TRAFFIC, DELAYS],
         ["Daily demand on each route is assumed to vary around an average. From how full the planes were, the model "

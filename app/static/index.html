@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport Investment Agent</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8fafc, #0b1220);
+  --card: light-dark(#ffffff, #131c2e);
+  --text: light-dark(#0f172a, #e2e8f0);
+  --muted: light-dark(#475569, #a3b1c6);
+  --line: light-dark(#dde3ea, #2a3852);
+  --control: light-dark(#64748b, #7c8ba5);
+  --primary: light-dark(#1e3a5f, #8db4e8);
+  --on-primary: light-dark(#ffffff, #0b1220);
+  --alert: light-dark(#b42318, #ff9c8f);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, sans-serif;
+}
+header, main, form { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .75rem; }
+h1 { font-size: 1.05rem; margin: 0; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; text-wrap: balance; }
+main { flex: 1; padding-block: 1rem 2rem; }
+button {
+  font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--control);
+  border-radius: .5rem; padding: .6rem 1rem; min-height: 44px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--primary); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#welcome { padding-block: 8vh 1rem; }
+#welcome p { color: var(--muted); max-width: 42rem; margin: 0 0 1.5rem; }
+#samples { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+#samples button { text-align: left; }
+.turn { margin-bottom: 2rem; scroll-margin-top: 1rem; }
+.question {
+  width: fit-content; max-width: 85%; margin: 0 0 1rem auto; padding: .6rem 1rem; border-radius: 1rem 1rem .25rem 1rem;
+  background: var(--primary); color: var(--on-primary); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.steps { list-style: none; margin: 0 0 .75rem; padding: 0; color: var(--muted); font-size: .9rem; }
+.steps li::before { content: "✓ "; }
+.steps .waiting::before { content: ""; }
+.waiting { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
+.answer { margin: 0 0 1rem; max-width: 46rem; white-space: pre-line; overflow-wrap: anywhere; }
+.error { color: var(--alert); font-weight: 600; }
+.meta { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; margin-bottom: .75rem; }
+summary { padding: .7rem 1rem; cursor: pointer; font-weight: 600; border-radius: .75rem; }
+.body { padding: 0 1rem 1rem; font-size: .9rem; }
+.body h3 { font-size: .9rem; margin: 1rem 0 .25rem; }
+.body ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.body p { margin: .75rem 0 0; color: var(--muted); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: .45rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { color: var(--muted); font-weight: 600; vertical-align: bottom; }
+tr > :first-child { position: sticky; left: 0; background: var(--card); min-width: 8rem; font-weight: 600; }
+td { white-space: nowrap; }
+td.long { white-space: normal; min-width: 14rem; }
+a { color: var(--primary); }
+form { position: sticky; bottom: 0; background: var(--bg); padding-block: .75rem 1rem; border-top: 1px solid var(--line); }
+form label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .3rem; }
+.row { display: flex; gap: .6rem; align-items: flex-end; }
+textarea {
+  flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--card); resize: none;
+  border: 1px solid var(--control); border-radius: .5rem; padding: .6rem .8rem;
+  field-sizing: content; min-height: 44px; max-height: 10rem;
+}
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Airport Investment Agent</h1>
+  <button type="button" id="restart">New chat</button>
+</header>
+
+<main>
+  <section id="welcome">
+    <h2>Which US airports are worth a closer look?</h2>
+    <p>Ask about terminal investment, congestion, long-haul flights or unmet demand. Every figure is calculated by code
+      from public BTS and FAA data. The language model only explains it.</p>
+    <div id="samples">
+      <button type="button">Which airports in New England are strong candidates for terminal expansion?</button>
+      <button type="button">Compare LA and Santa Ana airport congestion levels.</button>
+      <button type="button">What is the percentage of long haul flights out of Anchorage airport?</button>
+      <button type="button">What is the unmet flight demand in SFO airport and why?</button>
+    </div>
+  </section>
+  <div id="chat"></div>
+  <div id="live" class="hidden" aria-live="polite"></div>
+</main>
+
+<form id="form">
+  <label for="input">Your question</label>
+  <div class="row">
+    <textarea id="input" rows="1" maxlength="1000" autofocus></textarea>
+    <button class="primary" id="send">Send</button>
+  </div>
+</form>
+
+<script>
+const $ = id => document.getElementById(id);
+const session = crypto.randomUUID();
+
+// All text goes in as text, never as HTML, so an answer cannot add markup or scripts.
+function add(parent, tag, text = "", className = "") {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function addList(parent, title, items) {
+  if (!items.length) return;
+  add(parent, "h3", title);
+  const ul = add(parent, "ul");
+  for (const item of items) add(ul, "li", item);
+}
+
+function addEvidence(parent, e) {
+  const details = add(parent, "details");
+  details.open = true;
+  add(details, "summary", `Evidence: ${e.step}`);
+  const body = add(details, "div", "", "body");
+
+  const scroll = add(body, "div", "", "scroll");
+  scroll.tabIndex = 0;
+  scroll.setAttribute("role", "region");
+  scroll.setAttribute("aria-label", `Table: ${e.step}`);
+  const table = add(scroll, "table");
+  const head = add(add(table, "thead"), "tr");
+  for (const column of e.table.columns) add(head, "th", column).scope = "col";
+  const rows = add(table, "tbody");
+  for (const row of e.table.rows) {
+    const tr = add(rows, "tr");
+    row.forEach((cell, i) => {
+      if (i === 0) add(tr, "th", cell).scope = "row";
+      else add(tr, "td", cell, cell.length > 30 ? "long" : "");
+    });
+  }
+
+  const about = add(body, "p", `Period: ${e.period}. Sources: `);
+  e.sources.forEach((s, i) => {
+    if (i) about.append(", ");
+    if (!s.url.startsWith("https://")) return about.append(s.name);
+    const a = add(about, "a", s.name);
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+  addList(body, "Caveats", e.caveats);
+  addList(body, "Assumptions", e.assumptions);
+}
+
+async function* readLines(response) {
+  let rest = "";
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    const parts = (rest + value).split("\n");
+    rest = parts.pop();
+    for (const part of parts) yield JSON.parse(part);
+  }
+}
+
+async function send(question) {
+  $("send").disabled = true;
+  $("welcome").hidden = true;
+  $("input").value = "";
+  const turn = add($("chat"), "article", "", "turn");
+  add(turn, "p", question, "question");
+  const steps = add(turn, "ul", "", "steps");
+  const waiting = add(steps, "li", "Working on it…", "waiting");
+  turn.scrollIntoView({ block: "start" });
+
+  let last = null;
+  try {
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session, message: question }),
+    });
+    if (!response.ok) throw new Error(response.status);
+    for await (const event of readLines(response)) {
+      if (event.type !== "step") { last = event; continue; }
+      const done = document.createElement("li");
+      done.textContent = event.text;
+      waiting.before(done);
+      $("live").textContent = event.text;
+    }
+  } catch {
+    last = null;
+  }
+  last ??= { type: "error", text: "The connection to the server was lost. Check that it is running and send again." };
+
+  waiting.remove();
+  add(turn, "p", last.text, last.type === "error" ? "answer error" : "answer");
+  $("live").textContent = last.text;
+  if (last.type === "error") {
+    $("input").value ||= question;
+  } else {
+    for (const e of last.evidence) addEvidence(turn, e);
+    const cost = last.cost_usd == null ? "" : `, $${last.cost_usd.toFixed(3)}`;
+    add(turn, "p", `Answered in ${last.seconds} s${cost}`, "meta");
+  }
+  turn.scrollIntoView({ block: "start" });
+  $("send").disabled = false;
+  $("input").focus({ preventScroll: true });
+}
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const question = $("input").value.trim();
+  if (question && !$("send").disabled) send(question);
+});
+$("input").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    $("form").requestSubmit();
+  }
+});
+for (const button of $("samples").children) button.addEventListener("click", () => send(button.textContent));
+$("restart").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>

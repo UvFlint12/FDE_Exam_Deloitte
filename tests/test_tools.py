@@ -41,7 +41,7 @@ def test_new_england_groups_match_the_table():
              "Not a candidate now": "not_now"}
     assert len(r["table"]["rows"]) >= 5
     for row in r["table"]["rows"]:
-        code = row[c.index("Code")]
+        code = row[c.index("Airport")][-4:-1]
         assert code in f["group." + group[f[f"{code}.recommendation"]]]
         assert "of" in f[f"{code}.us_rank"]
 
@@ -144,3 +144,10 @@ def test_positions_read_as_words():
     assert [tools.highest_of(ranks, c) for c in "abcdefz"] == [
         "highest of 5", "2nd highest of 5", "3rd highest of 5", "11th highest of 5", "22nd highest of 5",
         "not available", "not ranked"]
+
+
+def test_one_flight_a_day_is_singular_and_flights_are_not_a_position():
+    r = call("unmet_demand", airport="OAK")
+    assert [tools.per_day(n) for n in (.2, 1.4, 5.0)] == ["under 1 flight a day", "1 flight a day", "5 flights a day"]
+    low = r["table"]["rows"][0]
+    assert "flights a day" in r["table"]["rows"][2][1] and low[2:] == ["-", "-"]
