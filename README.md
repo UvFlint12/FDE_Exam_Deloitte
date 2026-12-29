@@ -98,6 +98,7 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 | Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $1 |
 | Rebuild the data | `uv run python scripts/refresh_data.py` | About 400 MB of downloads |
 
+- **Monthly refresh:** a GitHub Actions job (`refresh.yml`) downloads the data on the 5th of each month, checks it, runs the tests and opens a pull request if something changed. In a new repository, first allow it under Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests". GitHub pauses scheduled jobs in a public repository after 60 days without activity.
 - **Another model:** start the server with `MODEL=claude-opus-5-6` in front of the command. Gemini models also need `GEMINI_API_KEY`.
 - **LangSmith (optional):** set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` to trace every step, or add `--langsmith` to an evaluation. It is off by default because LangSmith stores the questions and answers.
 - **Log:** each answer adds one line to `logs/`: tools used, time, tokens and cost, but not the question.

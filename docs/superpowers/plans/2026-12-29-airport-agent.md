@@ -524,9 +524,9 @@ Expected labels below follow the prototype. Set them from the final snapshot bef
 
 **Files:** Create `.github/workflows/refresh.yml`; Modify `README.md`
 
-- [ ] **Step 1: Write the workflow:** monthly and on demand; permissions `contents: write` and `pull-requests: write` only; run `scripts/refresh_data.py`, then `pytest`, then push a branch and open a pull request with `gh pr create`. No change in `data/` means no pull request. A failed validation fails the job.
-- [ ] **Step 2: Run it once by hand** after the push. Two things are unknown: whether BTS allows downloads from GitHub's servers, and whether the repository allows Actions to open pull requests (a setting that is off by default). If BTS refuses, keep the script, remove the workflow and say so in the README.
-- [ ] **Step 3: Commit** `ci: monthly data refresh`
+- [x] **Step 1: Write the workflow:** monthly and on demand; permissions `contents: write` and `pull-requests: write` only; run `scripts/refresh_data.py`, then `pytest`, then push a branch and open a pull request with `gh pr create`. No change in `data/` means no pull request. A failed validation fails the job.
+- [x] **Step 2: Run it once by hand** after the push. Two things are unknown: whether BTS allows downloads from GitHub's servers, and whether the repository allows Actions to open pull requests (a setting that is off by default). If BTS refuses, keep the script, remove the workflow and say so in the README.
+- [x] **Step 3: Commit** `ci: monthly data refresh`
 
 ---
 

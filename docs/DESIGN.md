@@ -17,7 +17,7 @@ An investment firm wants to know which US airports are worth modernizing. An ana
 
 All are public and need no key. Except for live status, every answer uses the same 12 months, October 2025 to September 2026, and compares them with the 12 months before.
 
-**Freshness.** A script downloads the sources, checks them, and writes a small snapshot (2 MB) that is stored in the repository. A failed check keeps the old snapshot. Every answer shows its period, and the page warns when the newest month is more than 6 months old.
+**Freshness.** A script downloads the sources, checks them, and writes a small snapshot (2 MB) that is stored in the repository. A failed check keeps the old snapshot. A monthly GitHub job runs the same script and opens a pull request when the data changed, so a person approves every update. A new yearly edition of the FAA forecast still needs a manual change of its address. Every answer shows its period, and the page warns when the newest month is more than 6 months old.
 
 **Why not RAG?** RAG finds passages of text that resemble a question. Our questions need exact rows and sums, so a table lookup is both simpler and exact. RAG would suit documents such as airport master plans (section 8).
 
@@ -132,4 +132,4 @@ Public hosting would first need a login, per-user limits and monitoring.
 - **Cost and return.** A table of expansion cost per square metre for each airport, with source and confidence, would turn added passengers into a payback range.
 - **Vendor failover.** LangChain already gives one interface to several vendors. After repeated failures, a circuit breaker would move traffic to a backup vendor, chosen with the same evaluation.
 - **Document search (RAG)** over master plans, FAA orders and settlements, with quoted sources. Each passage would carry its version and date, so replaced documents drop out.
-- **Operations.** A scheduled data refresh that a person approves, voice input, cloud hosting, and alerts built on the answer log.
+- **Operations.** Voice input, cloud hosting, and alerts built on the answer log.
