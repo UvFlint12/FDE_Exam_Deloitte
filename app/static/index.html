@@ -129,6 +129,10 @@ td .bar { margin-left: .6rem; }
 
 form { position: sticky; bottom: 0; z-index: 1; padding-block: 1.25rem 1rem; background: linear-gradient(transparent, var(--bg) 1.25rem); }
 form > div { max-width: 60rem; margin-inline: auto; }
+#warning:not(:empty) {
+  display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; padding: .5rem 1rem; color: var(--text); border-radius: .8rem;
+  background: color-mix(in srgb, var(--warn) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+}
 .box { background: var(--card); border: 1px solid var(--control); border-radius: 1.1rem; padding: .6rem .6rem .5rem 1rem; }
 .box:has(textarea:focus-visible) { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 .box label { display: block; font-size: .8rem; color: var(--muted); }
@@ -136,7 +140,7 @@ textarea { display: block; width: 100%; background: none; border: 0; resize: non
 textarea:focus-visible { outline: 0; }    /* the box around it shows the focus */
 textarea::placeholder { color: var(--muted); opacity: 1; }
 .tools { display: flex; align-items: center; gap: .35rem; }
-select { background: var(--card); color: var(--muted); border: 0; border-radius: .6rem; min-height: 44px; margin: 0 auto 0 -.25rem; }
+select { background: var(--card); color: var(--muted); border: 0; border-radius: .6rem; min-height: 44px; margin: 0 auto 0 -.6rem; }
 /* Lets the page draw the open list too. A browser without this keeps its own list. */
 select, ::picker(select) { appearance: base-select; }
 @supports (appearance: base-select) {
@@ -206,10 +210,10 @@ select, ::picker(select) { appearance: base-select; }
 </main>
 
 <form id="form" class="wide"><div>
+  <p id="warning" class="meta" role="status"></p>
   <div class="box">
     <label for="input">Your question</label>
     <textarea id="input" rows="1" maxlength="1000" placeholder="For example: what if growth matters most?" autofocus></textarea>
-    <p id="warning" class="meta" role="status"></p>
     <div class="tools">
       <select id="model" aria-label="Model" autocomplete="off">
         <option value="claude-sonnet-5-6">Sonnet 5.6 (default)</option>
@@ -499,8 +503,10 @@ $("input").addEventListener("keydown", e => {
 });
 for (const button of $("samples").children) button.addEventListener("click", () => send(button.lastChild.textContent));
 $("model").addEventListener("change", () => {
-  $("warning").textContent = $("model").selectedIndex === 0 ? ""
-    : "Opus 5.6 costs about 1.4 times as much per question, and more right after a change, because it reads the whole chat again. Your daily budget runs out sooner.";
+  $("warning").textContent = "";
+  if ($("model").selectedIndex === 0) return;
+  addIcon($("warning"), "warn");
+  add($("warning"), "span", "Opus 5.6 uses your daily budget faster: about 1.4 times the cost per question, and more right after you switch.");
 });
 $("restart").addEventListener("click", () => location.reload());
 
