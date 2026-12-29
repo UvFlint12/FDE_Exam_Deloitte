@@ -205,22 +205,28 @@ Voice uses the browser's built-in speech features, so it needs no extra vendor. 
 
 **Rule: use the cheapest model that passes the quality bar.** The bar is set before testing: no wrong figure, no wrong recommendation and no missing required caveat, over three runs of the evaluation set.
 
-*First small test, 2026-12-29:* 7 questions, one run each, through LangChain, with prototype data. It is too small to decide on.
+*Tested on 2026-12-29:* 13 questions, three runs each, through the real agent, all at medium effort. Every answer is saved in `evals/results/`.
 
-| Model | Price per 1M tokens (in / out) | Cost per answer | Per 1,000 answers | Average time | Problems found |
+| Model | Price per 1M tokens (in / out) | Passed | Cost per answer | Median time | Problems found |
 |---|---|---|---|---|---|
-| Claude Opus 5.6 | $4 / $20 | $0.023 | $23 | 6.8 s | No wrong facts |
-| Claude Sonnet 5.6 | $2 / $10 | $0.011 | $11 | 5.6 s | Two unknown fact names, which verify would reject |
-| Claude Haiku 5.5 | $0.10 / $0.50 | $0.0009 | $0.92 | 6.0 s | One wrong recommendation (Providence), which verify would not catch |
-| Gemini 3.8 Flash | $0.75 / $3.75, doubling on 2027-01-01 | about $0.007, then $0.013 (estimate) | about $7, then $13 | not tested | not tested |
-
-All models also typed some dates as digits, because the test tools did not offer dates as facts. The real tools will.
+| Claude Opus 5.6 | $4 / $20 | 39 of 39 | $0.014 | 5.0 s | None; explains slightly more |
+| **Claude Sonnet 5.6** | $2 / $10 | 39 of 39 | $0.010 | 4.9 s | None |
+| Claude Haiku 5.5 | $0.10 / $0.50 | 36 of 39 | $0.0008 | 5.7 s | Two answers without an explanation, one that compared Santa Ana with itself; 24 drafts rejected |
+| Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Left out Santa Ana's passenger cap (3 times) and other airport limits (twice); dropped Portland from New England by adding a size filter nobody asked for (twice) |
+| Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
 
 **Reading the result**
-- **Opus 5.6 is the starting choice, not the final one.** An analyst firm asks perhaps hundreds of questions a month, so even Opus costs a few dollars. One wrong recommendation costs far more.
-- **Haiku is about 25 times cheaper, but was not much faster here.** It wrote twice as much text. It takes over if it passes the bar.
-- **Gemini 3.8 Flash is cheaper than Opus but not than Haiku.** Its figure assumes Haiku's token counts, and its prices come from third-party pages. It can join the test with a Google key.
-- Follow-ups cost more than first questions, because the conversation is sent again. A full comparison of three Claude models costs about $2.
+- **Sonnet 5.6 is the default: the cheapest model that passed.** Opus also passed, at about 1.4 times the cost. It also requires 30-day data retention at the vendor, which Sonnet does not. The `MODEL` setting switches between them.
+- **Haiku costs a twelfth as much but failed the bar.** The verify step caught its bad drafts, so no made-up number reached the reader, but some answers lost their explanation.
+- **A lower list price is not a cheaper answer.** On the two questions Helium completed, it cost about 1.75 times as much as Sonnet. That is only one run of each question.
+- Follow-ups cost more than first questions, because the conversation is sent again. A full comparison of three Claude models costs about $1.
+
+**Not tested, or not fully**
+- **Gemini 4 Carbon and Neon were not tested.** They need a paid Google account, and we used a free one. At $4 / $20 and $3 / $15 they cost more than Sonnet per token, so they were unlikely to win under this rule. They may still answer better.
+- **Gemini Helium was tested on two questions only.** Google's free tier allows 20 requests a day for this model, and a full run needs over 100.
+- **Gemini 4 Hydrogen and Gemini 3.8 Flash were too slow on the free tier.** One simple question took 121 and 36 seconds. The agent stops waiting after 60 seconds. A paid account may be faster.
+- The pass counts come from automatic checks. All 39 Sonnet answers were also read in full; Opus's were only sampled.
+- Sonnet was tested again after a last change to how facts are worded. Opus and Haiku were not.
 
 ## 8. Security
 
@@ -268,7 +274,7 @@ No filter catches every prompt injection. The design therefore limits the damage
 | LangGraph and LangChain, not our own loop | Visible steps, memory, tracing, and easy model swaps | More dependencies that change often, so versions are locked |
 | Fact slots instead of free text | Claude cannot alter a number | Slightly stiffer writing, and an occasional retry |
 | Tables and code, not RAG | Exact figures | No answers from documents yet |
-| Claude Opus 5.6 as the starting model | No wrong facts in the first test | About 25 times the cost of Haiku; requires 30-day data retention, to be reviewed before any client data is used |
+| Claude Sonnet 5.6 as the default model | The cheapest that passed the evaluation | About 12 times the cost of Haiku; the vendor's data terms must be reviewed before any client data is used |
 
 **Main limitation:** there is no public feed of gate counts or terminal floor area. Terminal pressure is inferred from demand, not measured.
 

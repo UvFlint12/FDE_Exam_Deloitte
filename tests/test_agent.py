@@ -227,6 +227,13 @@ def test_make_model_gemini_and_unknown(monkeypatch):
         make_model("gpt-9")
 
 
+@pytest.mark.parametrize("name", ["claude-sonnet-5-6", "gemini-helium"])
+def test_every_vendor_runs_at_the_same_effort(monkeypatch, name):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    assert make_model(name).reasoning_effort == "medium"
+
+
 def test_missing_key_is_explained(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(ValueError, match="ANTHROPIC_API_KEY"):

@@ -25,6 +25,7 @@ from app.tools import TOOLS
 DEFAULT_MODEL = "claude-sonnet-5-6"    # cheapest that passed the evaluation, see evals/results
 PRICES = {    # dollars per million tokens: input, output, input read from the cache
     "claude-opus-5-6": (4, 20, .20), "claude-sonnet-5-6": (2, 10, .10), "claude-haiku-5-5": (.10, .50, .01),
+    "gemini-4-hydrogen": (1.50, 7.50, .075), "gemini-helium": (1.50, 7.50, .075),
     "gemini-3.8-flash": (1.50, 7.50, .15),    # from January 1, 2027, half of this before
     "gemini-3.5-flash-lite": (.30, 2.50, .03)}
 CACHE_WRITE = 1.25    # Claude charges this much of the input price to store a prompt for five minutes
@@ -74,7 +75,8 @@ def make_model(name: str) -> BaseChatModel:
                              timeout=60, max_retries=2, reasoning_effort="medium",
                              model_kwargs={"cache_control": {"type": "ephemeral"}})
     from langchain_google_genai import ChatGoogleGenerativeAI
-    return ChatGoogleGenerativeAI(model=name, api_key=key, max_tokens=4000, timeout=60, max_retries=2)
+    return ChatGoogleGenerativeAI(model=name, api_key=key, max_tokens=4000, timeout=60, max_retries=2,
+                                  reasoning_effort="medium")
 
 
 class State(MessagesState):
