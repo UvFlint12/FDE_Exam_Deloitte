@@ -82,6 +82,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 - **Fact slots.** A tool returns named facts. Claude writes `[[t1.BOS.score]]`, and code fills in "74 out of 100". The `verify` step rejects a draft with a typed figure, an unknown fact, or a recommendation that differs from the code's.
 - **Facts describe themselves.** A fact reads "17 points higher than SNA", not "17". A figure in the wrong place then looks wrong, instead of becoming a believable error.
 - **Caveats come from the tools** and appear on the page even if Claude leaves them out.
+- **Nothing is shown before it is checked**, so the answer does not stream from the model. The page shows each calculation as it finishes, then reveals the checked text word by word.
 - **The answer and its evidence sit side by side** on a wide screen: Claude's words on the left, the code's table on the right. A reader can check a claim without leaving it.
 - **Voice stays in the browser.** Speech becomes text in the question box, and the user checks it before sending. The agent only ever sees text. The cost is quality that depends on the browser, and some browsers send the recording to their own vendor.
 - **What remains:** small counts in words, such as "two airports", are allowed. The recommendation check looks for the known labels, so it can miss other wording. Claude can also still put a correct figure in a misleading sentence. The evidence table and the evaluation reduce this risk but do not remove it.

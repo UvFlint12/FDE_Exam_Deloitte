@@ -77,6 +77,11 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -
 .waiting { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .word, .under, details, tbody tr { animation: appear .2s both; }
+  tbody tr { animation-delay: calc(sibling-index() * 70ms); }
+}
 .answer { margin: 0; max-width: 44rem; white-space: pre-line; overflow-wrap: anywhere; }
 .lead { font-size: 1.2rem; line-height: 1.45; font-weight: 600; letter-spacing: -.01em; margin-bottom: 1rem; }
 .error { color: var(--alert); font-weight: 600; }
@@ -287,6 +292,19 @@ function addCell(tr, column, text) {
   if (/^\d+ out of 100$/.test(text) || column === "Score" && /^\d+$/.test(text)) addBar(td, parseInt(text));
 }
 
+// The answer is checked before it gets here, so it cannot stream from the model. Its words appear one by one instead.
+// All of them are on the page from the start, so nothing jumps and a screen reader gets the whole text.
+function typeOut(paragraphs) {
+  const words = paragraphs.flatMap(p => {
+    const parts = p.textContent.match(/\S+\s*/g) ?? [];
+    p.textContent = "";
+    return parts.map(part => add(p, "span", part, "word"));
+  });
+  const pace = Math.min(20, 4000 / words.length);    // milliseconds per word, at most 4 seconds in all
+  words.forEach((word, i) => { word.style.animationDelay = `${i * pace}ms`; });
+  return words.length * pace;
+}
+
 function addList(parent, title, items) {
   if (!items.length) return;
   add(parent, "h3", title);
@@ -473,7 +491,9 @@ async function send(question) {
     const lead = end > 0 && end <= 300 ? end : 0;
     if (lead) add(say, "p", last.text.slice(0, lead), "answer lead");
     add(say, "p", last.text.slice(lead).trim(), "answer");
+    const typing = typeOut([...say.querySelectorAll(".answer")]);
     const under = add(say, "div", "", "under");
+    under.style.animationDelay = `${typing}ms`;
     addReadAloud(under, last.text);
     const cost = last.cost_usd == null ? "" : `, $${last.cost_usd.toFixed(3)}`;
     const name = model.textContent.replace(" (default)", "");
