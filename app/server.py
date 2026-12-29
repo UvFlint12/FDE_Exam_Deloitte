@@ -1,4 +1,4 @@
-"""Local web server: the chat page and a streaming /chat endpoint."""
+"""Local web server: the chat page, a streaming /chat endpoint, and /rank for the weight sliders."""
 import json
 import logging
 import os
@@ -12,12 +12,12 @@ from uuid import UUID
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
+from app.agent import DEFAULT_MODEL, ask, build_graph, for_page, make_model, run_tool
 from app.limits import Limits
 
 PAGE = Path(__file__).parent / "static" / "index.html"
@@ -49,6 +49,14 @@ def create_app(models=make_model) -> FastAPI:
     @app.get("/")
     def page():
         return FileResponse(PAGE, headers={"Content-Security-Policy": POLICY})
+
+    @app.post("/rank")
+    def rank(inputs: dict):
+        """The ranking again with other weights. No model, so no cost, no budget and no lock."""
+        done = run_tool({"name": "rank_airports", "args": inputs, "id": "rank"}, 1)
+        if not done.artifact:
+            return JSONResponse({"text": done.content.removeprefix("ERROR: ")}, 400)
+        return for_page(done.artifact)
 
     @app.post("/chat")
     def chat(q: Question, request: Request):

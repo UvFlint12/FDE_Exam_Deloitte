@@ -19,6 +19,8 @@ uv run python -m app.server
 
 Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing else needs downloading. Only questions about delays right now call the FAA.
 
+**Weights.** Each ranking has four sliders. Move one, and the scores and ranks change at once. This uses no AI and costs nothing. The recommendation always uses the standard weights.
+
 **Voice.** "Speak" writes your spoken question in the box, so you can correct it before you send it. "Read aloud" speaks an answer. Both use the browser's own speech features and are hidden where a browser lacks them. Some browsers, such as Chrome, send the recording to their own vendor to turn it into text, so do not speak confidential information.
 
 **Model.** Claude Sonnet 5.6 answers by default. The menu above the question box changes to Opus 5.6, which costs more.

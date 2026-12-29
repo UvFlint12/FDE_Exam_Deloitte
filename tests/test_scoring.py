@@ -1,8 +1,10 @@
+from itertools import product
+
 import pandas as pd
 import pytest
 
 from app.data import load
-from app.scoring import WEIGHTS, add_limits, percentile, rank_range, recommendation, score_airports
+from app.scoring import WEIGHTS, add_limits, merged_weights, percentile, rank_range, recommendation, score_airports
 
 COLUMNS = ["passengers", "seats", "prev_passengers", "enpl_2026", "enpl_2035", "late_share", "taxi_out_min",
            "atc_delay_min"]
@@ -37,6 +39,15 @@ def test_weights_change_the_order():
 def test_partial_weights_keep_the_other_defaults():
     pd.testing.assert_frame_equal(score_airports(FOUR, 300, {"growth": 50}),
                                   score_airports(FOUR, 300, {**WEIGHTS, "growth": 50}))
+
+
+def test_weights_are_percentages_that_add_up_to_100():
+    assert merged_weights({"congestion": 60}) == {"full_planes": 25, "prize": 18, "growth": 14, "congestion": 43}
+    exact = {"full_planes": 26.25, "prize": 18.75, "growth": 15, "congestion": 40}
+    assert merged_weights(exact) == exact
+    for some in product((0, 1, 7, 35, 100), repeat=4):
+        if any(some):
+            assert sum(merged_weights(dict(zip(WEIGHTS, some))).values()) == 100
 
 
 def test_rank_range_over_eight_variants():

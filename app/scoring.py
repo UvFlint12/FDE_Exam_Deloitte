@@ -13,12 +13,21 @@ def percentile(s: pd.Series) -> pd.Series:
 
 
 def merged_weights(weights: dict | None) -> dict:
+    """Percentages that add up to 100: as given if they already do, or whole numbers. So the weights shown are exactly
+    the weights used."""
     out = WEIGHTS | (weights or {})
     if set(out) != set(WEIGHTS):
         raise ValueError(f"Unknown weight. Use only: {', '.join(WEIGHTS)}")
     if any(not 0 <= w <= 1000 for w in out.values()) or sum(out.values()) == 0:
-        raise ValueError("Weights must be from 0 to 1000, and at least one must be above 0")
-    return out
+        raise ValueError("At least one weight must be above 0, and none may be below 0 or above 1000")
+    total = sum(out.values())
+    if total == 100:
+        return out
+    exact = {k: w / total * 100 for k, w in out.items()}
+    whole = {k: int(x) for k, x in exact.items()}
+    for k in sorted(exact, key=lambda k: whole[k] - exact[k])[:100 - sum(whole.values())]:
+        whole[k] += 1
+    return whole
 
 
 def weighted_score(parts: pd.DataFrame, weights: dict) -> pd.Series:

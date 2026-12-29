@@ -96,14 +96,18 @@ def all_facts(messages) -> dict[str, str]:
     return {name: value for r in results(messages) for name, value in r["facts"].items()}
 
 
+def for_page(r: dict) -> dict:
+    """One result as the page shows it, with the values filled in."""
+    return {"step": r["step"], "period": r["facts"][f"{r['id']}.period"], "table": r["table"], "sources": r["sources"],
+            "assumptions": [fill(t, r["facts"]) for t in r["assumptions"]],
+            "caveats": [fill(t, r["facts"]) for t in r["caveats"]], "controls": r.get("controls")}
+
+
 def evidence(state: State, text: str) -> list[dict]:
     """The results of this question, and earlier ones that the text refers to."""
     used = {name.split(".")[0] for name in SLOT.findall(text)}
     now = {r["id"] for r in results(state["messages"][state["start"]:])}
-    return [{"step": r["step"], "period": r["facts"][f"{r['id']}.period"], "table": r["table"], "sources": r["sources"],
-             "assumptions": [fill(t, r["facts"]) for t in r["assumptions"]],
-             "caveats": [fill(t, r["facts"]) for t in r["caveats"]]}
-            for r in results(state["messages"]) if r["id"] in now | used]
+    return [for_page(r) for r in results(state["messages"]) if r["id"] in now | used]
 
 
 def run_tool(call: dict, number: int) -> ToolMessage:

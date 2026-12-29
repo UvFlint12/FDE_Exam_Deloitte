@@ -79,8 +79,8 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -
 @media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
 @keyframes appear { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .word, .under, details, tbody tr { animation: appear .2s both; }
-  tbody tr { animation-delay: calc(sibling-index() * 70ms); }
+  .word, .under, details, table:not(.live) tbody tr { animation: appear .2s both; }
+  table:not(.live) tbody tr { animation-delay: calc(sibling-index() * 70ms); }
 }
 .answer { margin: 0; max-width: 44rem; white-space: pre-line; overflow-wrap: anywhere; }
 .lead { font-size: 1.2rem; line-height: 1.45; font-weight: 600; letter-spacing: -.01em; margin-bottom: 1rem; }
@@ -95,7 +95,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -
 
 details { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; margin-bottom: .75rem; overflow: hidden; }
 /* The airport board. A real one is dark in daylight too, so it stays dark in light mode. */
-summary, .scroll { color-scheme: dark; background: var(--card); color: var(--text); }
+summary, .weights, .scroll { color-scheme: dark; background: var(--card); color: var(--text); }
 summary, thead th { font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; }
 summary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; padding: .7rem 1rem; cursor: pointer; font-weight: 600; font-size: .95rem; }
 summary::-webkit-details-marker { display: none; }
@@ -109,6 +109,13 @@ details[open] summary svg { transform: rotate(180deg); }
   font: 700 1rem/1.75rem var(--mono); letter-spacing: 1.1ch; white-space: nowrap; color: #f5f1e6;
   background: linear-gradient(transparent 48%, #0a0c0b 48% 52%, transparent 52%), repeating-linear-gradient(90deg, #2d3531 0 calc(2.1ch - 2px), transparent 0 2.1ch);
 }
+.weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0 1.5rem; padding: .7rem 1rem .5rem; border-top: 1px solid var(--line); font-size: .875rem; }
+.weights label { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.weights output { font: 600 .82rem/1.6rem var(--mono); }
+.weights input { width: 100%; height: 2rem; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.weights > div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .25rem; min-height: 44px; }
+.weights .meta { flex: 1 1 16rem; }
+.weights .quiet:not(:disabled) { color: var(--primary); }
 .scroll { overflow-x: auto; border-top: 1px solid var(--line); }
 /* Always visible, because macOS hides scroll bars and the ranking has more columns than fit. */
 .scroll::-webkit-scrollbar { height: .7rem; }
@@ -127,6 +134,7 @@ td .bar { margin-left: .6rem; }
 .verdict { display: flex; gap: .4rem; }
 .good { color: var(--good); }
 .warn { color: var(--warn); }
+.alert { color: var(--alert); }
 .maybe, .no { color: var(--muted); }
 .body { padding: .9rem 1rem 1rem; font-size: .875rem; color: var(--muted); }
 .body h3 { font-size: .875rem; color: var(--text); margin: .75rem 0 .25rem; }
@@ -280,6 +288,8 @@ const VERDICTS = {
   "Not a candidate now": "no",
 };
 
+const PARTS = { full_planes: "Full planes", prize: "Size of prize", growth: "Growth", congestion: "Congestion" };
+
 function addCell(tr, column, text) {
   const td = add(tr, "td", "", text.length > 30 ? "long" : "");
   if (VERDICTS[text]) {
@@ -289,6 +299,7 @@ function addCell(tr, column, text) {
     return;
   }
   td.textContent = text;
+  if (column === "Change" && text !== "0") td.className = text[0] === "+" ? "good" : "alert";
   if (/^\d+ out of 100$/.test(text) || column === "Score" && /^\d+$/.test(text)) addBar(td, parseInt(text));
 }
 
@@ -320,30 +331,48 @@ function addEvidence(parent, e) {
   // Every second part is an airport code, because split() keeps what the brackets match.
   e.step.replaceAll(", ", " ").split(/\b(?!FAA)([A-Z]{3})\b/).forEach((part, i) => add(title, "span", part, i % 2 ? "code" : ""));
   addIcon(add(summary, "small", `${e.period} `), "down");
+  if (e.controls) addWeights(details, e, changed => { drawTable(table, changed.table); drawNotes(body, changed); });
 
   const scroll = add(details, "div", "", "scroll");
   scroll.tabIndex = 0;
   scroll.setAttribute("role", "region");
   scroll.setAttribute("aria-label", `Table: ${e.step}`);
   const table = add(scroll, "table");
+  const body = add(details, "div", "", "body");
+  drawTable(table, e.table);
+  drawNotes(body, e);
+}
+
+// Drawn again, the rows slide from their old places to the new ones.
+function drawTable(table, { columns, rows }) {
+  const old = new Map([...table.querySelectorAll("tbody tr")].map(tr => [tr.firstChild.textContent, tr.getBoundingClientRect().top]));
+  table.classList.toggle("live", old.size > 0);
+  table.textContent = "";
   const head = add(add(table, "thead"), "tr");
-  for (const column of e.table.columns) {
+  for (const column of columns) {
     const th = add(head, "th");
     th.scope = "col";
     addPlace(th, column);
   }
-  const rows = add(table, "tbody");
-  for (const row of e.table.rows) {
-    const tr = add(rows, "tr");
+  const tbody = add(table, "tbody");
+  for (const row of rows) {
+    const tr = add(tbody, "tr");
     row.forEach((cell, i) => {
-      if (i) return addCell(tr, e.table.columns[i], cell);
+      if (i) return addCell(tr, columns[i], cell);
       const th = add(tr, "th");
       th.scope = "row";
       addPlace(th, cell);
     });
   }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const tr of tbody.children) {
+    const moved = old.get(tr.firstChild.textContent) - tr.getBoundingClientRect().top;
+    if (moved) tr.animate([{ transform: `translateY(${moved}px)` }, {}], { duration: 200, easing: "ease-out" });
+  }
+}
 
-  const body = add(details, "div", "", "body");
+function drawNotes(body, e) {
+  body.textContent = "";
   const about = add(body, "p", "Sources: ");
   e.sources.forEach((s, i) => {
     if (i) about.append(", ");
@@ -355,6 +384,84 @@ function addEvidence(parent, e) {
   });
   addList(body, "Caveats", e.caveats);
   addList(body, "Assumptions", e.assumptions);
+}
+
+// ---------- live weights ----------
+// The server ranks again with the same tested code, so the formula exists only once. No model is used.
+function addWeights(parent, e, redraw) {
+  const box = add(parent, "div", "", "weights");
+  const sliders = Object.entries(PARTS).map(([key, name]) => {
+    const label = add(box, "label", name);
+    const output = add(label, "output");
+    const input = add(label, "input");
+    Object.assign(input, { type: "range", min: 0, max: 100, value: e.controls.weights[key] });
+    input.addEventListener("input", rankAgain);
+    return { key, input, output };
+  });
+  const row = add(box, "div");
+  const note = add(row, "p", "", "meta");
+  note.setAttribute("role", "status");
+  const [reset, explain] = ["Reset", "Explain this ranking"].map(text => {
+    const button = add(row, "button", text, "quiet");
+    button.type = "button";
+    return button;
+  });
+  let weights, busy = false, again = false, resets = 0;
+
+  function show(result, text) {
+    weights = result.controls.weights;
+    for (const { key, output } of sliders) output.textContent = `${weights[key]}%`;
+    tell(text);
+    reset.disabled = explain.disabled = result === e;
+  }
+  function tell(text) {    // only when it is new, or a screen reader repeats it at every step
+    if (note.textContent !== text) note.textContent = text;
+  }
+
+  // One request at a time. Moves made in the meantime are answered together by the next one.
+  async function rankAgain() {
+    again = true;
+    if (busy) return;
+    busy = true;
+    while (again) {
+      again = false;
+      const before = resets;
+      try {
+        const chosen = Object.fromEntries(sliders.map(({ key, input }) => [key, +input.value]));
+        const response = await fetch("/rank", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...e.controls, weights: chosen }),
+        });
+        const result = await response.json();
+        if (before !== resets) continue;    // an answer that arrives after "Reset" is out of date
+        if (!response.ok) { tell(result.text); continue; }
+        redraw(result);
+        show(result, "Your weights. The written answer used other weights. Recommendations always use the standard weights.");
+      } catch {
+        tell("The ranking could not be updated. Check that the server is running.");
+      }
+    }
+    busy = false;
+  }
+  reset.addEventListener("click", () => {
+    resets++;
+    again = false;
+    for (const { key, input } of sliders) input.value = e.controls.weights[key];
+    redraw(e);
+    show(e, start);
+  });
+  explain.addEventListener("click", () => {
+    if ($("send").disabled) return;
+    const { airports, states, size } = e.controls;
+    const which = airports?.join(", ") || `${size === "all" ? "" : "medium and large "}airports in ${states?.join(", ") || "the US"}`;
+    const parts = sliders.map(({ key }) => `${PARTS[key].toLowerCase()} ${weights[key]}%`).join(", ");
+    const draft = $("input").value;
+    send(`Rank ${which} with these weights: ${parts}. What changes against the standard weights, and why?`);
+    $("input").value = draft;
+  });
+  const start = "Move a slider to see how other weights change the ranking.";
+  show(e, start);
 }
 
 // ---------- voice, with the browser's own speech features ----------

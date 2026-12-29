@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from app import agent
 from app.agent import DEFAULT_MODEL
 from app.server import PAGE, create_app
+from app.scoring import WEIGHTS
 from app.tools import GROUPS
 from tests.test_agent import FakeModel
 
@@ -92,6 +93,31 @@ def test_only_the_models_in_the_menu_are_accepted():
 def test_page_knows_every_recommendation():
     page = PAGE.read_text()
     assert [label for label in GROUPS if f'"{label}":' not in page] == []
+
+
+# ---------- live weights ----------
+
+def test_sliders_rank_again_with_the_same_filter_and_without_a_model():
+    c = client(["call:rank_airports {\"states\": [\"MA\", \"ME\"]}", "[[t1.BOS.score]]"])
+    evidence = lines(chat(c))[-1]["evidence"][0]
+    assert evidence["controls"] == {"states": ["MA", "ME"], "airports": None, "size": "all", "limit": 10,
+                                    "weights": WEIGHTS}
+    r = c.post("/rank", json=evidence["controls"] | {"weights": dict.fromkeys(WEIGHTS, 50)})
+    assert r.status_code == 200 and r.json()["controls"]["weights"] == dict.fromkeys(WEIGHTS, 25)
+    assert {row[0] for row in r.json()["table"]["rows"]} == {row[0] for row in evidence["table"]["rows"]}
+    assert "Change" in r.json()["table"]["columns"]
+    assert "[[" not in " ".join(r.json()["caveats"] + r.json()["assumptions"])
+
+
+@pytest.mark.parametrize("weights", [dict.fromkeys(WEIGHTS, 0), {"growth": -5}, {"noise": 1}, {"growth": "x"}])
+def test_bad_slider_weights_are_refused(weights):
+    r = client().post("/rank", json={"weights": weights})
+    assert r.status_code == 400 and r.json()["text"]
+
+
+def test_page_has_a_slider_for_every_weight():
+    page = PAGE.read_text()
+    assert [w for w in WEIGHTS if f"{w}:" not in page] == []
 
 
 # ---------- usage limits ----------

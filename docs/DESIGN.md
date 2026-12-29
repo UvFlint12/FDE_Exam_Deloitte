@@ -37,8 +37,9 @@ All are public and need no key. Except for live status, every answer uses the sa
 - **Demand stands in for profit.** Building costs vary too much between airports to estimate honestly from public data.
 - **Percentiles** make different units comparable and stop one extreme airport from distorting the scale. In return, a score is only relative to other airports.
 - **Congestion describes the airfield, not the terminal,** because no public feed measures terminals. Long taxi-out times can therefore raise a score and also trigger the runway label below. The label then decides the recommendation. Without the congestion part, Boston would score 70 instead of 74, with the same recommendation.
-- **The weights are a judgment.** The analyst can change them in chat. Every ranking also shows the best and worst rank when each weight is halved or raised by half.
-- **Missing data** (fewer than 300 reported flights) shifts the weight to the other parts, and the answer says so.
+- **The weights are a judgment,** so the analyst can test others, in chat or with sliders on the ranking. The sliders call the same Python code and no AI, so an update takes milliseconds and costs nothing. Every ranking also shows the best and worst rank when each weight is halved or raised by half.
+- **Changed weights move the score and the rank, never the recommendation.** Otherwise anyone could make an airport a "Strong candidate" by choosing the right weights.
+- **Missing data** (fewer than 300 reported flights) shifts the weight to the other parts. Every ranking names the airports this affects.
 
 **Would a terminal help?** The score measures demand, so a separate label shows whether something else is the limit. An airport is *capped* if it is on a short, sourced list of legal limits (SNA, SFO, ORD, EWR, JFK, LGA, DCA). It is *likely runway-limited* if it is medium or large and its taxi-out time is in the top 10%. This matters: 10 of the 37 airports with strong demand have such a limit.
 

@@ -101,8 +101,40 @@ def test_size_filter_removes_small_airports():
 
 def test_what_if_does_not_hide_the_weights():
     r = call("rank_airports", weights={"growth": 60})
-    assert "growth 60" in r["facts"]["weights"] and any("weights" in c for c in r["caveats"])
+    assert "growth 43%" in r["facts"]["weights"] and r["facts"]["weight.growth"] == "43%"
+    assert any("weights" in c for c in r["caveats"])
     assert not any("changed weights" in c for c in call("rank_airports")["caveats"])
+
+
+def test_changed_weights_move_the_score_but_never_the_recommendation():
+    only_growth = dict(full_planes=0, prize=0, growth=100, congestion=0)
+    before, after = call("rank_airports", airports=["CAK", "BOS"]), call("rank_airports", airports=["CAK", "BOS"],
+                                                                         weights=only_growth)
+    for code in ("CAK", "BOS"):
+        for fact in ("recommendation", "band", "limit"):
+            assert after["facts"][f"{code}.{fact}"] == before["facts"][f"{code}.{fact}"]
+        points = [int(r["facts"][f"{code}.score"].split()[0]) for r in (before, after)]
+        assert f"{abs(points[1] - points[0])} point" in after["facts"][f"{code}.score_change"]
+        row = dict(zip(after["table"]["columns"], next(r for r in after["table"]["rows"] if code in r[0])))
+        assert int(row["Change"]) == points[1] - points[0]
+    assert "Change" not in before["table"]["columns"] and "CAK.score_change" not in before["facts"]
+    assert any("recommendation" in c and "standard weights" in c for c in after["caveats"])
+    # Akron is small and its score is high only because growth is a percentage.
+    assert any("Small airports" in c for c in after["caveats"])
+
+
+def test_ranking_names_every_airport_with_partial_data():    # also when it is not among the rows shown
+    a = load().airports
+    [code] = a.index[(a.passengers >= .0005 * load().manifest["us_passengers"]) & a.late_share.isna()]
+    r = call("rank_airports")
+    assert f"{code}.name" not in r["facts"] and code in r["facts"]["partial_data"]
+    assert any("[[partial_data]]" in t for t in r["assumptions"])
+    assert call("rank_airports", states=["CA"])["facts"]["partial_data"] == "none"
+
+
+def test_long_haul_destinations_show_their_flights():    # San Jose has a few with only 4 or 5 a year
+    top = call("long_haul_share", airport="SJC")["facts"]["SJC.top_destinations"].split("; ")
+    assert len(top) == 5 and all(re.fullmatch(r"\S+: [\d,]+ flights?", t) for t in top)
 
 
 def test_cargo_caveat_only_when_cargo_dominates():

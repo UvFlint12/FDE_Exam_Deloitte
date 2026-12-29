@@ -5,7 +5,7 @@ Texts for the model hold numbers only as fact slots, because the model may copy 
 from datetime import UTC, date, datetime
 from functools import cache
 from itertools import combinations
-from typing import Annotated, Literal, TypedDict
+from typing import Annotated, Literal, NotRequired, TypedDict
 
 import pandas as pd
 from langchain_core.tools import tool
@@ -44,6 +44,7 @@ class ToolResult(TypedDict):
     sources: list[dict]
     assumptions: list[str]
     caveats: list[str]
+    controls: NotRequired[dict]    # the inputs of a ranking, so the page can ask for it again with other weights
 
 
 # ---------- numbers to text ----------
@@ -160,7 +161,7 @@ def airport_facts(code: str, scored: pd.DataFrame, names: list[str]) -> dict[str
 
 def weights_text(weights: dict) -> str:
     names = {"full_planes": "full planes", "prize": "size of prize", "growth": "growth", "congestion": "congestion"}
-    return ", ".join(f"{names[k]} {v:g}" for k, v in weights.items())
+    return ", ".join(f"{names[k]} {v:g}%" for k, v in weights.items())
 
 
 def notes_on_airports(codes: list[str], scored: pd.DataFrame) -> tuple[list[str], dict[str, str]]:
@@ -232,14 +233,17 @@ def rank_airports(
     """Rank US airports as candidates for terminal investment, with score, recommendation and other limits.
 
     The score (0 to 100) combines full planes, added passengers by 2035, growth and congestion. Use it for "which
-    airports", "best", "strong candidates" and "what if" questions. The recommendation is decided here, not by you.
+    airports", "best", "strong candidates" and "what if" questions. The recommendation is decided here, not by you. It
+    always uses the standard weights, so in a what-if only the score and the rank change.
     """
     snap = load()
     us = snap.manifest["us_passengers"]
     chosen = weights.model_dump(exclude_none=True) if weights else {}
     used = merged_weights(chosen)
-    scored = standard_scores() if used == WEIGHTS else add_limits(
-        score_airports(snap.airports, us, used), snap.constraints, us)
+    changed, scored = used != WEIGHTS, standard_scores()
+    if changed:    # the recommendation stays, or anyone could make a strong candidate by choosing the weights
+        judged = scored[["band", "limit_kind", "limit_text", "limit_url", "recommendation"]]
+        scored = score_airports(snap.airports, us, used).drop(columns="band").join(judged)
 
     pool = scored
     if states:
@@ -275,41 +279,54 @@ def rank_airports(
         facts[f"{code}.rank"] = f"{r['rank']} of {len(pool)}{BY_SCORE}"
         facts[f"{code}.rank_range"] = (f"number {r.best} under every weighting tested" if r.best == r.worst
                                        else f"between {r.best} and {r.worst} as the weights change")
+        if changed:
+            facts[f"{code}.score_change"] = difference(scored.score[code], standard_scores().score[code], "points",
+                                                       "with the standard weights")
     for text, key in GROUPS.items():
         facts[f"group.{key}"] = "; ".join(place(c) for c in shown.index[shown.recommendation == text]) or "none"
     facts |= {"compared_count": str(len(pool)), "shown_count": str(len(shown)),
               "ranked_count": str(scored.score.count()), "weights": weights_text(used),
-              "standard_weights": weights_text(WEIGHTS), "ranked_minimum": f"{RANKED_SHARE:.2%}", "weight_change": "50%"}
+              "standard_weights": weights_text(WEIGHTS), "ranked_minimum": f"{RANKED_SHARE:.2%}",
+              "weight_change": "50%",
+              "partial_data": "; ".join(place(c) for c in [*pool.index[pool.partial], *no_data]) or "none"}
+    facts |= {f"weight.{k}": f"{v:g}%" for k, v in used.items()}
 
     notes, more = notes_on_airports([*shown.index, *left_out], scored)
     facts |= more | {f"{c}.name": place(c) for c in left_out + no_data}
     caveats = [TERMINAL_CAVEAT, *notes,
                *[f"[[{c}.name]] is left out, because it has no data for the chosen weights." for c in no_data]]
-    if used != WEIGHTS:
+    if changed:
         caveats.insert(0, "This ranking uses changed weights: [[weights]]. The standard weights are "
-                          "[[standard_weights]].")
+                          "[[standard_weights]]. The recommendations always use the standard weights.")
     if len(shown) < len(pool):
         caveats.append("Only the top [[shown_count]] of [[compared_count]] airports are shown.")
-    if ((shown.band == "strong") & (shown.passengers < MEDIUM_HUB_SHARE * us)).any():
+    if ((shown.score >= scored.score.quantile(.75)) & (shown.passengers < MEDIUM_HUB_SHARE * us)).any():
         caveats.append("Small airports can score high, because full planes and growth are compared as percentages. "
                        "Check the added passengers next to the score, or rank medium and large airports only.")
 
     f = lambda code, name: cell(facts[f"{code}.{name}"])    # noqa: E731
+    columns = ["Airport", "Score", "Rank", "Recommendation", "Rank range", "US rank", "Other limit", "Seats filled",
+               f"Added passengers by {snap.manifest['forecast']['target']}", "Growth, past year", "Late departures",
+               "Taxi-out", "Air-traffic-control delay"]
+    rows = [[f(c, "name"), f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f(c, "recommendation"),
+             f"{ranks.best[c]}-{ranks.worst[c]}", f(c, "us_rank"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"),
+             f(c, "growth"), f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index]
+    if changed:
+        columns.insert(2, "Change")
+        for c, row in zip(shown.index, rows):
+            gap = round(scored.score[c]) - round(standard_scores().score[c])
+            row.insert(2, f"{gap:+d}" if gap else "0")
     return finish(
-        f"Ranked {len(pool)} airports", facts,
-        ["Airport", "Score", "Rank", "Rank range", "US rank", "Recommendation", "Other limit", "Seats filled",
-         f"Added passengers by {snap.manifest['forecast']['target']}", "Growth, past year", "Late departures",
-         "Taxi-out", "Air-traffic-control delay"],
-        [[f(c, "name"), f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f"{ranks.best[c]}-{ranks.worst[c]}",
-          f(c, "us_rank"), f(c, "recommendation"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"), f(c, "growth"),
-          f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index],
-        [TRAFFIC, DELAYS, FORECAST],
+        f"Ranked {len(pool)} airports", facts, columns, rows, [TRAFFIC, DELAYS, FORECAST],
         SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
                              "Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
                              "boardings. Weights: [[weights]].",
                              "The rank range shows the best and worst rank when each weight in turn is lowered or "
-                             "raised by [[weight_change]]."],
-        caveats, limit_sources(list(shown.index), scored))
+                             "raised by [[weight_change]].",
+                             "Airports with partial data in this ranking: [[partial_data]]. A missing part of a score "
+                             "shifts its weight to the other parts."],
+        caveats, limit_sources(list(shown.index), scored)) | {"controls": {
+            "states": states, "airports": airports, "size": size, "limit": limit, "weights": used}}
 
 
 @tool
@@ -382,7 +399,9 @@ def long_haul_share(
              f"{code}.combined": share(x["combined"]), f"{code}.air_time": percent(x["air_time_share"]),
              f"{code}.cargo_part": percent(x["cargo_part_of_long"]),
              f"{code}.estimated_part": percent(x["estimated_part_of_long"]),
-             f"{code}.top_destinations": "; ".join(place(d) if d in known else d for d, _ in x["top_dests"]) or "none",
+             f"{code}.top_destinations": "; ".join(
+                 f"{place(d) if d in known else d}: {n:,.0f} flight{'' if n == 1 else 's'}"
+                 for d, n in x["top_dests"]) or "none",
              "hours": f"{hours:g} hours", "miles": f"{(hours * 60 - start) / per_mile:,.0f} miles"}
     caveats = []
     if (x["cargo_part_of_long"] or 0) >= CARGO_NOTE:
