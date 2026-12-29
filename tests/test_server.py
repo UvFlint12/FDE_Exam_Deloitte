@@ -1,12 +1,17 @@
 import json
 import re
+import socket
+import time
+from threading import Event, Thread
 from uuid import uuid4
 
+import httpx
 import pytest
+import uvicorn
 from fastapi.testclient import TestClient
 
 from app import agent
-from app.agent import build_graph
+from app.agent import DEFAULT_MODEL
 from app.server import PAGE, create_app
 from tests.test_agent import FakeModel
 
@@ -16,12 +21,14 @@ def log(tmp_path, monkeypatch):
     monkeypatch.setattr(agent, "LOG", tmp_path / "answers.jsonl")
 
 
-def client(script=("Hi.",)):
-    return TestClient(create_app(build_graph(FakeModel(script))), base_url="http://127.0.0.1:8000")
+def client(script=("Hi.",), **models):
+    """Every model plays the same script, unless it is named: opus=FakeModel(...)."""
+    fakes = {f"claude-{k}-5-6": m for k, m in models.items()}
+    return TestClient(create_app(lambda name: fakes.get(name) or FakeModel(script)), base_url="http://127.0.0.1:8000")
 
 
-def chat(c, message="Hello", session=None):
-    return c.post("/chat", json={"session": session or str(uuid4()), "message": message})
+def chat(c, message="Hello", session=None, **more):
+    return c.post("/chat", json={"session": session or str(uuid4()), "message": message} | more)
 
 
 def lines(response):
@@ -58,12 +65,104 @@ def test_form_post_from_another_site_is_refused():
 
 def test_missing_key_gives_a_clear_message(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.delenv("MODEL", raising=False)
     r = chat(TestClient(create_app(), base_url="http://127.0.0.1:8000"))
     assert r.status_code == 200
     [line] = lines(r)
     assert line["type"] == "error" and "ANTHROPIC_API_KEY" in line["text"] and ".env" in line["text"]
 
+
+# ---------- choice of model ----------
+
+def test_model_can_change_in_the_middle_of_a_chat():
+    c = client(sonnet=FakeModel(["call:unmet_demand SFO", "[[t1.SFO.middle]]"]),
+               opus=FakeModel(["Opus: [[t1.SFO.middle]]"]))
+    s = str(uuid4())
+    first = lines(chat(c, session=s))[-1]["text"]
+    assert lines(chat(c, session=s, model="claude-opus-5-6"))[-1]["text"] == f"Opus: {first}"
+
+
+def test_only_the_models_in_the_menu_are_accepted():
+    assert chat(client(), model="claude-fable-5-2").status_code == 422
+    page = PAGE.read_text()
+    assert re.findall(r'<option value="(.+?)"', page) == [DEFAULT_MODEL, "claude-opus-5-6"]    # the first is chosen
+    assert "daily budget" in page
+
+
+# ---------- usage limits ----------
+
+USAGE = {"input_tokens": 1000, "output_tokens": 100, "total_tokens": 1100}    # $0.006 for one reply
+
+
+class SlowModel(FakeModel):
+    """Waits for `go` before each reply."""
+
+    def __init__(self, script):
+        super().__init__(script, USAGE)
+        self.asked, self.go = Event(), Event()
+
+    def invoke(self, *args, **kwargs):
+        self.asked.set()
+        assert self.go.wait(5)
+        return super().invoke(*args, **kwargs)
+
+
+def test_second_question_waits_for_the_first_answer():
+    slow = SlowModel(["First.", "Second."])
+    c, replies = client(sonnet=slow), []
+    first = Thread(target=lambda: replies.append(lines(chat(c))[-1]))
+    first.start()
+    assert slow.asked.wait(5)
+    [refused] = lines(chat(c, model="claude-opus-5-6"))    # another chat and another model, but the same user
+    assert refused["type"] == "error" and "previous question" in refused["text"]
+    slow.go.set()
+    first.join()
+    assert replies[0]["text"] == "First." and lines(chat(c))[-1]["text"] == "Second."
+
+
+def test_daily_budget_covers_all_chats(monkeypatch):
+    monkeypatch.setenv("DAILY_BUDGET_USD", "0.01")
+    model = FakeModel(["One.", "Two.", "Three."], USAGE)
+    c = client(sonnet=model)
+    assert [round(lines(chat(c))[-1]["used_usd"], 3) for _ in range(2)] == [.006, .012]
+    [refused] = lines(chat(c))
+    assert refused["type"] == "error" and "budget" in refused["text"] and len(model.seen) == 2
+
+
+def test_failed_question_counts_what_it_cost():
+    c = client(sonnet=FakeModel(["call:unmet_demand SFO", TimeoutError()], USAGE))
+    failed = lines(chat(c))[-1]
+    assert failed["type"] == "error" and failed["used_usd"] == pytest.approx(.006)
+
+
+def test_unexpected_error_does_not_lock_the_user_out(monkeypatch):
+    monkeypatch.setattr("app.server.ask", lambda *a: 1 / 0)
+    c = client()
+    for _ in range(2):
+        assert "went wrong" in lines(chat(c))[-1]["text"]
+
+
+def test_closing_the_page_neither_stops_the_question_nor_its_cost():
+    slow = SlowModel(["call:unmet_demand SFO", "[[t1.SFO.middle]]", "Again [[t1.SFO.middle]]"])
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        server = uvicorn.Server(uvicorn.Config(create_app(lambda name: slow), log_level="error"))
+        thread = Thread(target=server.run, kwargs={"sockets": [s]})
+        thread.start()
+        url, body = f"http://127.0.0.1:{s.getsockname()[1]}/chat", {"session": str(uuid4()), "message": "Hello"}
+        with httpx.stream("POST", url, json=body):
+            assert slow.asked.wait(5)    # the page closes here, before the first reply
+        slow.go.set()
+        for _ in range(50):
+            answer = json.loads(httpx.post(url, json=body).text.splitlines()[-1])
+            if "previous question" not in answer["text"]:
+                break
+            time.sleep(.05)
+        server.should_exit = True
+        thread.join()
+    assert answer["text"].startswith("Again") and answer["used_usd"] == pytest.approx(3 * .006)
+
+
+# ---------- the page ----------
 
 def test_page_never_uses_innerhtml():
     page = PAGE.read_text()

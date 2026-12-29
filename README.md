@@ -21,7 +21,9 @@ Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing 
 
 **Voice.** "Speak" writes your spoken question in the box, so you can correct it before you send it. "Read aloud" speaks an answer. Both use the browser's own speech features and are hidden where a browser lacks them. Some browsers, such as Chrome, send the recording to their own vendor to turn it into text, so do not speak confidential information.
 
-An answer takes about 5 seconds and costs 1 to 2 cents. Set a spending limit in your Anthropic account before you share the app with anyone.
+**Model.** Claude Sonnet 5.6 answers by default. The menu above the question box changes to Opus 5.6, which costs more.
+
+**Cost and limits.** An answer takes about 5 seconds and costs 1 to 2 cents. Each user can spend $1 a day (`DAILY_BUDGET_USD` in `.env`) and ask one question at a time. Also set a spending limit in your Anthropic account: it is the only limit that a bug in this app cannot pass.
 
 ## Sample answers
 
@@ -103,7 +105,7 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 | Rebuild the data | `uv run python scripts/refresh_data.py` | About 400 MB of downloads |
 
 - **Monthly refresh:** a GitHub Actions job (`refresh.yml`) downloads the data on the 5th of each month, checks it, runs the tests and opens a pull request if something changed. In a new repository, first allow it under Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests". GitHub pauses scheduled jobs in a public repository after 60 days without activity.
-- **Another model:** start the server with `MODEL=claude-opus-5-6` in front of the command. Gemini models also need `GEMINI_API_KEY`.
+- **Gemini:** only the evaluation can run Gemini models. It needs `GEMINI_API_KEY`.
 - **LangSmith (optional):** set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` to trace every step, or add `--langsmith` to an evaluation. It is off by default because LangSmith stores the questions and answers.
 - **Log:** each answer adds one line to `logs/`: tools used, time, tokens and cost, but not the question.
 
@@ -114,6 +116,7 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 | `app/scoring.py`, `app/estimates.py` | The formulas. No AI |
 | `app/tools.py`, `app/live.py` | The calculations and the live FAA check that Claude may request |
 | `app/facts.py`, `app/agent.py` | The check on Claude's text, and the LangGraph flow |
+| `app/server.py`, `app/limits.py` | The web server, the daily budget and the one-question lock |
 | `data/` | Public data, already aggregated, with sources in `manifest.json` |
 | `evals/` | Test questions, checks and saved results |
 

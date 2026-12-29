@@ -126,7 +126,8 @@ def run_tool(call: dict, number: int) -> ToolMessage:
     return ToolMessage(json.dumps(sent, ensure_ascii=False), tool_call_id=call["id"], artifact=result)
 
 
-def build_graph(model: BaseChatModel) -> CompiledStateGraph:
+def build_graph(model: BaseChatModel, memory: InMemorySaver | None = None) -> CompiledStateGraph:
+    """Graphs that share a memory share their conversations, so the model can change in the middle of one."""
     model = model.bind_tools(TOOLS)
 
     def guard(state: State):
@@ -196,7 +197,7 @@ def build_graph(model: BaseChatModel) -> CompiledStateGraph:
     graph.add_conditional_edges("verify", after_verify, ["agent", "render", "fallback"])
     graph.add_edge("render", END)
     graph.add_edge("fallback", END)
-    return graph.compile(checkpointer=InMemorySaver())
+    return graph.compile(checkpointer=memory or InMemorySaver())
 
 
 def cost(replies: list[AIMessage]) -> float | None:
@@ -236,8 +237,9 @@ def ask(graph: CompiledStateGraph, session: str, question: str) -> Iterator[dict
         outcome = {"type": "error", "text": "The language model did not answer. Please try again in a moment."}
     seconds, spent = round(time.monotonic() - began, 1), cost(replies)
     calls = [{"name": c["name"], "args": c["args"]} for m in replies for c in m.tool_calls]
+    outcome = outcome | {"cost_usd": spent}
     if outcome["type"] == "answer":
-        outcome = outcome | {"tools": calls, "seconds": seconds, "cost_usd": spent, "rejected_drafts": rejected}
+        outcome |= {"tools": calls, "seconds": seconds, "rejected_drafts": rejected}
     write_log({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "model": next((m.response_metadata.get("model_name") for m in replies), None),
                "tools": calls,

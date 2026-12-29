@@ -1,18 +1,24 @@
 """Local web server: the chat page and a streaming /chat endpoint."""
 import json
+import logging
 import os
 from functools import cache
 from pathlib import Path
+from queue import SimpleQueue
+from threading import Thread
+from typing import Literal
 from uuid import UUID
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, StreamingResponse
+from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
+from app.limits import Limits
 
 PAGE = Path(__file__).parent / "static" / "index.html"
 # The page may only talk to this server, so nothing in an answer can send data elsewhere.
@@ -22,33 +28,57 @@ POLICY = "default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; st
 class Question(BaseModel):
     session: UUID
     message: str
+    model: Literal["claude-sonnet-5-6", "claude-opus-5-6"] = DEFAULT_MODEL
 
 
-def create_app(graph=None) -> FastAPI:
+def reply(events) -> StreamingResponse:
+    return StreamingResponse((json.dumps(e, ensure_ascii=False) + "\n" for e in events),
+                             media_type="application/x-ndjson")
+
+
+def create_app(models=make_model) -> FastAPI:
     app = FastAPI(title="Airport Investment Intelligence Agent")
     # Refusing other host names stops a web page elsewhere from reaching this server under its own name.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    limits, memory = Limits(float(os.environ.get("DAILY_BUDGET_USD") or 1)), InMemorySaver()
 
     @cache
-    def get_graph():
-        return graph or build_graph(make_model(os.environ.get("MODEL") or DEFAULT_MODEL))
+    def graph_for(model: str):
+        return build_graph(models(model), memory)
 
     @app.get("/")
     def page():
         return FileResponse(PAGE, headers={"Content-Security-Policy": POLICY})
 
     @app.post("/chat")
-    def chat(q: Question):
-        def events():
-            try:
-                ready = get_graph()
-            except ValueError as e:    # no key, or an unknown model name
-                yield {"type": "error", "text": f"{e}. Then restart the server."}
-                return
-            yield from ask(ready, str(q.session), q.message)
+    def chat(q: Question, request: Request):
+        user = request.client.host    # shortcut: one network address is one user, use the login once there is one
+        try:
+            graph = graph_for(q.model)
+        except ValueError as e:    # no key
+            return reply([{"type": "error", "text": f"{e}. Then restart the server."}])
+        if refusal := limits.start(user):
+            return reply([{"type": "error", "text": refusal}])
+        events = SimpleQueue()
 
-        return StreamingResponse((json.dumps(e, ensure_ascii=False) + "\n" for e in events()),
-                                 media_type="application/x-ndjson")
+        def work():
+            """Runs apart from the response, so a closed page neither stops the question nor hides its cost."""
+            last = {"type": "error", "text": "Something went wrong. Please send your question again.", "cost_usd": None}
+            try:
+                for event in ask(graph, str(q.session), q.message):
+                    if event["type"] == "step":
+                        events.put(event)
+                    else:
+                        last = event
+            except Exception:
+                logging.exception("The question failed")
+            finally:
+                used = limits.finish(user, last["cost_usd"])
+                events.put(last | {"used_usd": used, "budget_usd": limits.budget})
+                events.put(None)
+
+        Thread(target=work, daemon=True).start()
+        return reply(iter(events.get, None))
 
     return app
 

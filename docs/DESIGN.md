@@ -97,7 +97,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Missing limits (5), dropped Portland from New England (2) |
 | Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
 
-- **Sonnet is the default.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor.
+- **Sonnet is the default, and users can choose Opus in the chat.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor. The first question after a change costs more ($0.06 in one trial), because the new model reads the whole chat again.
 - **Not tested: Gemini 4 Carbon and Neon.** They need a paid Google account. Their list prices ($4 / $20 and $3 / $15) are above Sonnet's, so they were unlikely to win under this rule. They may still answer better.
 - **Barely tested: Gemini Helium**, because the free tier allows 20 requests a day. **Too slow on the free tier: Gemini 4 Hydrogen and Gemini 3.8 Flash**, at 121 and 36 seconds for one simple question.
 - **Limits of this test:** the checks are automatic, and the questions are few. The AI coding assistant that helped build this also read all 42 Sonnet answers in full, and a sample of Opus's. That is not an independent review. Only Sonnet ran on the final version of the code.
@@ -113,9 +113,21 @@ No filter catches every prompt injection, so the design limits the damage first.
 | Tool misuse | Checked inputs. No database queries or code execution. One fixed web address, the FAA's |
 | Harmful output in the page | Shown as plain text, never as HTML |
 | Stolen key | Kept in `.env`, which git ignores. Never sent to the browser or logged |
-| Running up the bill | Limits on question length, tool rounds, answer length and conversation length |
+| Running up the bill | Four layers of limits, below |
 
-Public hosting would first need a login, per-user limits and monitoring.
+**Usage limits.** Without them, one person could spend the whole API budget, fastest on Opus.
+
+| Layer | Limit |
+|---|---|
+| Question | 1,000 characters, 6 tool rounds, 4,000 tokens per reply |
+| Chat | 50 questions |
+| User | One question at a time, $1 a day |
+| Whole account | The spending limit set at the vendor, in case our own code fails |
+
+- **Dollars, not a number of questions,** because questions do not cost the same: between less than 1 cent and 7 cents in our own use.
+- **One question at a time per user, not per chat.** Otherwise many open tabs could all pass the budget check together. A question also runs to its end when the page is closed, so its cost always counts.
+- **Known gap:** the cost is known only after the answer, so a user can go over the budget by one question.
+- **Enough for one computer only:** a user is a network address, and the counts are in memory, so a restart clears them. Public hosting would first need a login, a shared store for the counts, and monitoring.
 
 ## 7. Key tradeoffs
 

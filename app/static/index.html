@@ -73,6 +73,12 @@ a { color: var(--primary); }
 form { position: sticky; bottom: 0; background: var(--bg); padding-block: .75rem 1rem; border-top: 1px solid var(--line); }
 form label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .3rem; }
 .row { display: flex; gap: .6rem; align-items: flex-end; }
+.above { justify-content: space-between; }
+select {
+  font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--control);
+  border-radius: .5rem; padding: .3rem .5rem; min-height: 44px;
+}
+#warning { margin: 0 0 .5rem; }
 textarea {
   flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--card); resize: none;
   border: 1px solid var(--control); border-radius: .5rem; padding: .6rem .8rem;
@@ -104,7 +110,16 @@ textarea {
 </main>
 
 <form id="form">
-  <label for="input">Your question</label>
+  <div class="row above">
+    <label for="input">Your question</label>
+    <label>Model
+      <select id="model" autocomplete="off">
+        <option value="claude-sonnet-5-6">Sonnet 5.6 (default)</option>
+        <option value="claude-opus-5-6">Opus 5.6</option>
+      </select>
+    </label>
+  </div>
+  <p id="warning" class="meta" role="status"></p>
   <div class="row">
     <textarea id="input" rows="1" maxlength="1000" autofocus></textarea>
     <button type="button" id="mic" hidden>Speak</button>
@@ -259,6 +274,7 @@ async function send(question) {
   $("send").disabled = true;
   $("welcome").hidden = true;
   $("input").value = "";
+  const model = $("model").selectedOptions[0];
   const turn = add($("chat"), "article", "", "turn");
   add(turn, "p", question, "question");
   const steps = add(turn, "ul", "", "steps");
@@ -270,7 +286,7 @@ async function send(question) {
     const response = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session, message: question }),
+      body: JSON.stringify({ session, message: question, model: model.value }),
     });
     if (!response.ok) throw new Error(response.status);
     for await (const event of readLines(response)) {
@@ -294,7 +310,9 @@ async function send(question) {
     addReadAloud(turn, last.text);
     for (const e of last.evidence) addEvidence(turn, e);
     const cost = last.cost_usd == null ? "" : `, $${last.cost_usd.toFixed(3)}`;
-    add(turn, "p", `Answered in ${last.seconds} s${cost}`, "meta");
+    const name = model.textContent.replace(" (default)", "");
+    const used = `Used today: $${last.used_usd.toFixed(2)} of $${last.budget_usd.toFixed(2)}`;
+    add(turn, "p", `Answered by ${name} in ${last.seconds} s${cost}. ${used}`, "meta");
   }
   turn.scrollIntoView({ block: "start" });
   $("send").disabled = false;
@@ -313,6 +331,10 @@ $("input").addEventListener("keydown", e => {
   }
 });
 for (const button of $("samples").children) button.addEventListener("click", () => send(button.textContent));
+$("model").addEventListener("change", () => {
+  $("warning").textContent = $("model").selectedIndex === 0 ? ""
+    : "Opus 5.6 costs about 1.4 times as much per question, and more right after a change, because it reads the whole chat again. Your daily budget runs out sooner.";
+});
 $("restart").addEventListener("click", () => location.reload());
 </script>
 </body>
