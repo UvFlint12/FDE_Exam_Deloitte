@@ -513,10 +513,10 @@ Expected labels below follow the prototype. Set them from the final snapshot bef
 
 **Interfaces — Produces:** `parse(xml: str) -> dict[str, list[dict]]` (code → events with `kind, reason, detail`); `fetch(timeout=8) -> str`; tool `live_status(airport)`
 
-- [ ] **Step 1: Write failing tests** on this sample from the real feed: `<Ground_Delay><ARPT>SFO</ARPT><Reason>wind</Reason><Avg>3 hours and 19 minutes</Avg><Max>5 hours and 31 minutes</Max></Ground_Delay>`. Check that SFO gives a ground delay with reason "wind"; that an airport not listed gives "no active FAA delay event" with the time checked; that `DJT` in the feed is found as `PBI`; that a 500-character reason is cut to 80; that a timeout or broken XML raises `ValueError("FAA status is unavailable right now")`; and that a document with a `DOCTYPE` is refused.
-- [ ] **Step 2: Run** (expected FAIL), **implement** with the standard library's `xml.etree` against `https://nasstatus.faa.gov/api/airport-status-information`, and run again (expected PASS). The caveat says that a delay now is not evidence of long-term congestion.
-- [ ] **Step 3: Add an evaluation case** ("Any delays at SFO right now?") and rerun the set once on the chosen model, because a new tool changes what the model sees. Update the committed results.
-- [ ] **Step 4: Commit** `feat: live FAA status tool`
+- [x] **Step 1: Write failing tests** on this sample from the real feed: `<Ground_Delay><ARPT>SFO</ARPT><Reason>wind</Reason><Avg>3 hours and 19 minutes</Avg><Max>5 hours and 31 minutes</Max></Ground_Delay>`. Check that SFO gives a ground delay with reason "wind"; that an airport not listed gives "no active FAA delay event" with the time checked; that `DJT` in the feed is found as `PBI`; that a 500-character reason is cut to 80; that a timeout or broken XML raises `ValueError("FAA status is unavailable right now")`; and that a document with a `DOCTYPE` is refused.
+- [x] **Step 2: Run** (expected FAIL), **implement** with the standard library's `xml.etree` against `https://nasstatus.faa.gov/api/airport-status-information`, and run again (expected PASS). The caveat says that a delay now is not evidence of long-term congestion.
+- [x] **Step 3: Add an evaluation case** ("Any delays at SFO right now?") and rerun the set once on the chosen model, because a new tool changes what the model sees. Update the committed results.
+- [x] **Step 4: Commit** `feat: live FAA status tool`
 
 ---
 

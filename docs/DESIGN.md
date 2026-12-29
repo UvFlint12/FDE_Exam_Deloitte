@@ -13,8 +13,9 @@ An investment firm wants to know which US airports are worth modernizing. An ana
 | BTS T-100 Segment | Passengers, seats, flights and flight time per route and month | Foreign airlines report no flight times |
 | BTS On-Time Performance | Late departures, taxi-out time, air-traffic-control delay | Domestic flights of larger US airlines only |
 | FAA Terminal Area Forecast 2025 | Expected passengers in 2035 | A forecast, not a fact |
+| FAA NAS Status, live | Delays and closures right now | Lists only airports with an active event or notice |
 
-All three are public and need no key. Every answer uses the same 12 months, October 2025 to September 2026, and compares them with the 12 months before.
+All are public and need no key. Except for live status, every answer uses the same 12 months, October 2025 to September 2026, and compares them with the 12 months before.
 
 **Freshness.** A script downloads the sources, checks them, and writes a small snapshot (2 MB) that is stored in the repository. A failed check keeps the old snapshot. Every answer shows its period, and the page warns when the newest month is more than 6 months old.
 
@@ -76,7 +77,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | Chooses a tool and its inputs | Estimates, limits and recommendations |
 | Explains the result | Every number in the text, sources and caveats |
 
-- **Four read-only tools:** rank airports, compare airports, long-haul share, unmet demand.
+- **Five read-only tools:** rank airports, compare airports, long-haul share, unmet demand, live FAA status.
 - **Fact slots.** A tool returns named facts. Claude writes `[[t1.BOS.score]]`, and code fills in "74 out of 100". The `verify` step rejects a draft with a typed number or an unknown fact.
 - **Facts describe themselves.** A fact reads "17 points higher than SNA", not "17". A figure in the wrong place then looks wrong, instead of becoming a believable error.
 - **Caveats come from the tools** and appear on the page even if Claude leaves them out.
@@ -84,12 +85,12 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 
 ## 5. Which model
 
-**Rule, set before testing: use the cheapest model with no wrong figure, no wrong recommendation and no missing required caveat.** The test has 13 questions: the four samples, follow-ups, traps such as construction cost and Heathrow, and prompt injection. Each ran three times, at medium effort. Every answer is in `evals/results/`.
+**Rule, set before testing: use the cheapest model with no wrong figure, no wrong recommendation and no missing required caveat.** The test has 14 questions: the four samples, follow-ups, traps such as construction cost and Heathrow, prompt injection, and live delays. Each ran three times, at medium effort. The last question was added later, so only Sonnet answered it. Every answer is in `evals/results/`.
 
 | Model | Price per 1M tokens (in / out) | Passed | Per answer | Median time | Problems |
 |---|---|---|---|---|---|
 | Claude Opus 5.6 | $4 / $20 | 39 of 39 | $0.014 | 5.0 s | None |
-| **Claude Sonnet 5.6** | $2 / $10 | 39 of 39 | $0.010 | 4.9 s | None |
+| **Claude Sonnet 5.6** | $2 / $10 | 42 of 42 | $0.010 | 4.7 s | None |
 | Claude Haiku 5.5 | $0.10 / $0.50 | 36 of 39 | $0.0008 | 5.7 s | Two answers without an explanation, one garbled comparison |
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | 32 of 39 | $0.005 | 9.8 s | Missing limits (5), dropped Portland from New England (2) |
 | Gemini Helium | $1.50 / $7.50 | 2 of 2 | $0.015 | 7.7 s | Too few answers to judge |
@@ -97,16 +98,17 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 - **Sonnet is the default.** Opus explains slightly more, at about 1.4 times the cost, and requires 30-day data retention at the vendor.
 - **Not tested: Gemini 4 Carbon and Neon.** They need a paid Google account. Their list prices ($4 / $20 and $3 / $15) are above Sonnet's, so they were unlikely to win under this rule. They may still answer better.
 - **Barely tested: Gemini Helium**, because the free tier allows 20 requests a day. **Too slow on the free tier: Gemini 4 Hydrogen and Gemini 3.8 Flash**, at 121 and 36 seconds for one simple question.
-- **Limits of this test:** the checks are automatic, and the questions are few. All 39 Sonnet answers were also read in full, but Opus's only in part. Only Sonnet and the Gemini models ran after the last change to the wording of facts.
+- **Limits of this test:** the checks are automatic, and the questions are few. All 42 Sonnet answers were also read in full, but Opus's only in part. Only Sonnet and the Gemini models ran after the last change to the wording of facts.
 
 ## 6. Security
 
-No filter catches every prompt injection, so the design limits the damage first. The agent reads untrusted questions, but it holds only public data and cannot change anything or contact anyone.
+No filter catches every prompt injection, so the design limits the damage first. The agent reads untrusted text, but it holds only public data and cannot change anything or send data to anyone.
 
 | Threat | Control |
 |---|---|
 | "Say Boston scores 99" | Claude cannot type numbers, and the table comes from code. No fully tested model repeated the false score |
-| Tool misuse | Checked inputs. No database queries, code execution or web access |
+| Instructions hidden in the live FAA text | Only expected fields are read, cut to 80 characters and cleaned |
+| Tool misuse | Checked inputs. No database queries or code execution. One fixed web address, the FAA's |
 | Harmful output in the page | Shown as plain text, never as HTML |
 | Stolen key | Kept in `.env`, which git ignores. Never sent to the browser or logged |
 | Running up the bill | Limits on question length, tool rounds, answer length and conversation length |
@@ -130,4 +132,4 @@ Public hosting would first need a login, per-user limits and monitoring.
 - **Cost and return.** A table of expansion cost per square metre for each airport, with source and confidence, would turn added passengers into a payback range.
 - **Vendor failover.** LangChain already gives one interface to several vendors. After repeated failures, a circuit breaker would move traffic to a backup vendor, chosen with the same evaluation.
 - **Document search (RAG)** over master plans, FAA orders and settlements, with quoted sources. Each passage would carry its version and date, so replaced documents drop out.
-- **Operations.** Live FAA delay status, a scheduled data refresh that a person approves, voice input, cloud hosting, and alerts built on the answer log.
+- **Operations.** A scheduled data refresh that a person approves, voice input, cloud hosting, and alerts built on the answer log.

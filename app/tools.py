@@ -2,7 +2,7 @@
 
 Texts for the model hold numbers only as fact slots, because the model may copy them into its answer.
 """
-from datetime import date
+from datetime import UTC, date, datetime
 from functools import cache
 from itertools import combinations
 from typing import Annotated, Literal, TypedDict
@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.data import is_stale, load, resolve
 from app.estimates import VARIATION, long_haul, unmet_demand as estimate_unmet
+from app.live import DAILY, PARTIAL, fetch, parse
 from app.scoring import MEDIUM_HUB_SHARE, RANKED_SHARE, WEIGHTS, add_limits, merged_weights, rank_range, score_airports
 
 TRAFFIC, DELAYS, FORECAST = 0, 1, 2    # positions in the manifest's source list
@@ -446,4 +447,35 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
         limit_sources([code], scored))
 
 
-TOOLS = [rank_airports, airport_metrics, long_haul_share, unmet_demand]
+@tool
+def live_status(airport: Annotated[str, Field(description="One three-letter code")]) -> ToolResult:
+    """Show FAA delays, ground stops and closures at one US airport at this moment.
+
+    Use it only for questions about right now or today. It says nothing about long-term congestion or investment: use
+    airport_metrics for those.
+    """
+    code = resolve(airport, load())
+    events = parse(fetch()).get(code, [])
+    now = datetime.now(UTC)
+    checked = f"{now:%H:%M} UTC on {now:%B} {now.day}, {now.year}"
+    active = [e for e in events if e["kind"] not in (PARTIAL, DAILY)]
+    facts = {f"{code}.name": place(code), "checked": checked, "period": f"now, checked at {checked}",
+             f"{code}.status": f"{len(active)} active FAA event{'' if len(active) == 1 else 's'}" if active
+             else "no active FAA delay event"}
+    for i, e in enumerate(events, 1):
+        # A closure notice is written in codes, so its text is only shown in the table.
+        reason = "" if e["kind"].startswith("Closed") else f". FAA reason: {e['reason'] or 'none given'}"
+        facts[f"{code}.event{i}"] = f"{e['kind']}: {e['detail']}{reason}"
+    return ToolResult(
+        step=f"Checked the FAA status of {code}", facts=facts,
+        table={"columns": ["Airport", "Event", "Details", "FAA reason or notice"],
+               "rows": [[place(code), e["kind"], e["detail"], e["reason"] or "none given"] for e in events]
+               or [[place(code), "No active FAA delay event", "-", "-"]]},
+        sources=[{"name": "FAA National Airspace System Status", "url": "https://nasstatus.faa.gov/"}],
+        assumptions=["The FAA lists only airports with an active event or notice, so an airport that is not listed "
+                     "counts as having none."],
+        caveats=["This is the status at [[checked]] and it changes quickly. A delay now is not evidence of long-term "
+                 "congestion.", "Delays of single airlines or flights are not included."])
+
+
+TOOLS = [rank_airports, airport_metrics, long_haul_share, unmet_demand, live_status]
