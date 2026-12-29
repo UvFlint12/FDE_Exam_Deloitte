@@ -127,3 +127,26 @@ def test_failed_refresh_leaves_the_old_snapshot_untouched(tmp_path, monkeypatch)
     assert stop.value.code == 1
     assert [p.name for p in tmp_path.iterdir()] == ["manifest.json"]
     assert (tmp_path / "manifest.json").read_text() == '{"us_passengers": 1}'
+
+
+def test_the_same_data_leaves_the_snapshot_untouched(tmp_path, monkeypatch):
+    """Otherwise the monthly job would propose a change of nothing but the download date."""
+    import gzip
+
+    import scripts.refresh_data as r
+
+    def refresh(day, passengers):
+        frame = pd.DataFrame({"code": ["BOS"], "passengers": [passengers]})
+        monkeypatch.setattr(r, "build", lambda: {
+            "airports": frame.set_index("code"), "routes": frame, "long_haul": frame,
+            "manifest": {"us_passengers": 1, "period": {"label": "x"}, "sources": [{"downloaded": day}]}})
+        main([], folder=tmp_path)
+        return (tmp_path / "manifest.json").read_text()
+
+    monkeypatch.setattr(r, "download_all", lambda force: None)
+    monkeypatch.setattr(r, "validate", lambda *a: [])
+    first = refresh("2026-12-29", 5)
+    routes = tmp_path / "routes.csv.gz"
+    routes.write_bytes(gzip.compress(gzip.decompress(routes.read_bytes()), 1))    # same data, packed by another computer
+    assert refresh("2027-01-05", 5) == first
+    assert "2027-01-05" in refresh("2027-01-05", 6)

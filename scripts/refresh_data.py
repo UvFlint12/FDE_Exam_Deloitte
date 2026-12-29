@@ -4,6 +4,7 @@ Run: uv run python scripts/refresh_data.py [--force]
 The old snapshot is replaced only when the new one passes validate().
 """
 import argparse
+import gzip
 import json
 import re
 import sys
@@ -254,6 +255,14 @@ def build() -> dict:
 
 # ---------- validate and write ----------
 
+def same_data(a: Path, b: Path) -> bool:
+    """Compares what the files hold, because another computer may pack the same data differently."""
+    def text(p):
+        return gzip.decompress(p.read_bytes()) if p.suffix == ".gz" else p.read_bytes()
+
+    return b.exists() and text(a) == text(b)
+
+
 def validate(airports, routes, us_passengers, previous) -> list[str]:
     problems = []
     hubs = airports[airports.passengers >= HUB_SHARE * us_passengers]
@@ -289,6 +298,9 @@ def main(argv=None, folder: Path = DATA) -> None:
         new["airports"].to_csv(tmp / "airports.csv", float_format="%.10g")
         new["routes"].to_csv(tmp / "routes.csv.gz", index=False, float_format="%.10g", compression=gz)
         new["long_haul"].to_csv(tmp / "long_haul.csv.gz", index=False, float_format="%.10g", compression=gz)
+        if all(same_data(f, folder / f.name) for f in tmp.iterdir()):
+            print(f"No new data since {manifest['period']['label']}")
+            return
         (tmp / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         for f in tmp.iterdir():
             f.replace(folder / f.name)

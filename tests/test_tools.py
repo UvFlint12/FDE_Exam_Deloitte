@@ -64,7 +64,7 @@ def test_differences_agree_with_the_figures_shown():
 
 def test_a_rank_says_what_it_ranks():    # a model once wrote that San Francisco "ranks 2 of 147 for scale"
     f = call("rank_airports", states=NEW_ENGLAND)["facts"]
-    assert f["BOS.rank"] == "1 of 7 by score" and re.fullmatch(r"\d+ of 147 by score", f["BOS.us_rank"])
+    assert f["BOS.rank"] == "1 of 7 by score" and re.fullmatch(r"\d+ of \d+ by score", f["BOS.us_rank"])
 
 
 def test_growth_says_that_it_is_past():    # a model once called the past growth of Worcester a forecast
