@@ -67,11 +67,10 @@ def show(x, kind: str) -> str:
     return text.format(round(x * scale, decimals) + 0)
 
 
-def difference(a, b, kind: str, other: str, noun: str = "") -> str:
+def difference(a, b, kind: str, one: str, other: str, noun: str = "") -> str:
     """Finished wording for a - b, taken from the rounded values so it agrees with the figures shown.
 
-    It names the other airport, so a model that puts it next to the wrong airport writes visible nonsense and not a
-    believable error."""
+    It names both sides ("at LAX", "at SNA"), so it stays true wherever the model puts it in a sentence."""
     if pd.isna(a) or pd.isna(b):
         return MISSING
     more, less = ("more", "fewer") if kind in ("count", "people") else ("higher", "lower")
@@ -82,7 +81,7 @@ def difference(a, b, kind: str, other: str, noun: str = "") -> str:
         gap = round(round(a * scale, decimals) - round(b * scale, decimals), decimals)
         amount = "1 point" if kind == "points" and abs(gap) == 1 else text.format(abs(gap))
     word = more if gap > 0 else less
-    return f"{amount} {word}{noun and ' ' + noun} than {other}" if gap else f"about the same as {other}"
+    return f"{amount} {word}{noun and ' ' + noun} {one} than {other}" if gap else f"about the same {one} as {other}"
 
 
 def cell(text: str) -> str:
@@ -285,7 +284,7 @@ def rank_airports(
                                        f"between {r.best} and {r.worst} of {len(pool)} as the weights change")
         if changed:
             facts[f"{code}.score_change"] = difference(scored.score[code], standard_scores().score[code], "points",
-                                                       "with the standard weights")
+                                                       "with the chosen weights", "with the standard weights")
     for text, key in GROUPS.items():
         facts[f"group.{key}"] = "; ".join(place(c) for c in shown.index[shown.recommendation == text]) or "none"
     facts |= {"compared_count": str(len(pool)), "shown_count": str(len(shown)),
@@ -358,8 +357,8 @@ def airport_metrics(
         facts |= airport_facts(code, scored, list(METRICS))
     for a, b in combinations(codes, 2):
         for name, (column, kind) in METRICS.items():
-            facts[f"{a}_vs_{b}.{name}"] = difference(figures(a, scored)[column], figures(b, scored)[column], kind, b,
-                                                     name if kind == "count" else "")
+            facts[f"{a}_vs_{b}.{name}"] = difference(figures(a, scored)[column], figures(b, scored)[column], kind,
+                                                     f"at {a}", f"at {b}", name if kind == "count" else "")
     notes, more = notes_on_airports(codes, scored)
     rows = {"Score": "score", "US rank": "us_rank", "Recommendation": "recommendation", "Other limit": "limit",
             "Late departures": "late", "Taxi-out": "taxi_out", "Air-traffic-control delay": "atc_delay",

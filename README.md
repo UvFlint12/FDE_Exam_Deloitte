@@ -29,7 +29,7 @@ Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing 
 
 ## Sample answers
 
-Copied from the saved evaluation run (`evals/results/`, Claude Sonnet 5.6). The page also shows a table, sources, assumptions and caveats below each answer.
+Copied from real answers of Claude Sonnet 5.6. The page also shows a table, sources, assumptions and caveats below each answer.
 
 <details open>
 <summary><b>Which airports in New England are strong candidates for terminal expansion?</b></summary>
@@ -49,15 +49,15 @@ Copied from the saved evaluation run (`evals/results/`, Claude Sonnet 5.6). The 
 <details>
 <summary><b>Compare LA and Santa Ana airport congestion levels.</b></summary>
 
-> LAX is more congested than Santa Ana. Its congestion index is 56 out of 100, against 39 out of 100 for SNA, or 17 points higher than SNA. Higher is worse.
+> LAX is more congested than Santa Ana (SNA). I read "LA" as LAX. Its congestion index is 56 out of 100, against 39 out of 100 at SNA, which is 17 points higher at LAX than at SNA.
 >
-> Taxi-out time: 18.3 minutes at LAX and 16.1 minutes at SNA (2.2 minutes higher than SNA).
-> Air-traffic-control delay per arriving flight: 2.3 minutes and 1.9 minutes (0.4 minutes higher than SNA).
-> Late departures: 21.0% and 21.0%, about the same as SNA.
+> Taxi-out time: 18.3 minutes at LAX and 16.1 minutes at SNA (2.2 minutes higher at LAX than at SNA).
+> Air-traffic-control delay per arriving flight: 2.3 minutes and 1.9 minutes (0.4 minutes higher at LAX than at SNA).
+> Late departures: 21.0% and 21.0%, about the same at LAX as at SNA.
 >
-> For investment, LAX is rated "Strong candidate" and SNA "Not on its own". SNA's limit: Settlement cap of 11.8 million passengers a year (arrivals and departures together), plus a night curfew. LAX's limit: None known, which does not prove there is none.
+> Caveats: The index ranks airports against each other and is not an absolute measure. The data covers Oct 2025 to Sep 2026, and delay figures include only domestic flights of the larger US airlines. These are airfield and flight delays, not a measure of terminal crowding.
 >
-> Caveats: I read "LA" as LAX. The data covers Oct 2025 to Sep 2026, and delay figures include only domestic flights of the larger US airlines. These measures describe airfield and airspace delay; crowding inside terminals is not measured.
+> SNA's lower index doesn't mean it has room to grow. Its limit is: Settlement cap of 11.8 million passengers a year (arrivals and departures together), plus a night curfew.
 
 </details>
 
@@ -103,11 +103,12 @@ Good follow-ups: "What if growth mattered most?", "Leave out small airports", "W
 |---|---|---|
 | Unit tests | `uv run pytest` | No key |
 | Evaluation, 20 questions | `uv run python -m evals.run` | API key, about $0.45 |
-| Evaluation against `main` | `uv run python -m evals.gate` | API key and LangSmith key, about $0.45 |
+| Evaluation against `main` | `uv run python -m evals.gate` | API key and LangSmith key, about $0.50 |
+| Test the AI judge of the wording | `uv run python -m evals.wording` | API key, about $0.60 |
 | Compare models | `uv run python -m evals.run --models claude-sonnet-5-6,claude-opus-5-6 --repeats 3` | API key, about $3 |
 | Rebuild the data | `uv run python scripts/refresh_data.py` | About 400 MB of downloads |
 
-- **Regression check:** a GitHub Actions job (`evaluation.yml`) runs the evaluation on pull requests that can change an answer, on `main`, and every Monday. It fails when a question gets a worse answer than on `main`. It needs the repository secrets `ANTHROPIC_API_KEY` and `LANGSMITH_API_KEY`, and the address of your LangSmith region in the job file. A LangSmith key for a whole organization also needs `LANGSMITH_WORKSPACE_ID`; without it LangSmith answers 403. Pull requests from forks get no keys, so they skip it.
+- **Regression check:** a GitHub Actions job (`evaluation.yml`) runs the evaluation on pull requests that can change an answer, on `main`, and every Monday. It fails when a question gets a worse answer than on `main`. It needs the repository secrets `ANTHROPIC_API_KEY` and `LANGSMITH_API_KEY`, and the address of your LangSmith region in the job file. A LangSmith key for a whole organization also needs `LANGSMITH_WORKSPACE_ID`; without it LangSmith answers 403. Pull requests from forks get no keys, so they skip it. An AI judge also lists sentences with doubtful wording in the report, but never makes the job fail.
 - **Monthly refresh:** a GitHub Actions job (`refresh.yml`) downloads the data on the 5th of each month, checks it, runs the tests and opens a pull request if something changed. In a new repository, first allow it under Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests". GitHub pauses scheduled jobs in a public repository after 60 days without activity.
 - **Gemini:** only the evaluation can run Gemini models. It needs `GEMINI_API_KEY`.
 - **LangSmith (optional):** set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` to trace every step, or add `--langsmith` to an evaluation. An account outside the default US region also needs `LANGSMITH_ENDPOINT` (see `.env.example`); without it LangSmith answers 403. It is off by default because LangSmith stores the questions and answers.

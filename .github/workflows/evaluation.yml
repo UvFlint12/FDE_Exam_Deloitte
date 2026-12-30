@@ -1,5 +1,5 @@
 # Asks the test questions to the real model and compares the answers with the newest run from main.
-# Costs about $0.45 each time, so it runs only when something that shapes an answer has changed.
+# Costs about $0.50 each time, so it runs only when something that shapes an answer has changed.
 name: evaluation
 on:
   pull_request:

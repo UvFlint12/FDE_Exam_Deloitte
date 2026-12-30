@@ -19,6 +19,7 @@ from langsmith.utils import LangSmithError
 
 from app.agent import DEFAULT_MODEL, build_graph, make_model
 from evals.run import CASES, PARALLEL, as_target, dataset, kind, scores
+from evals.wording import JUDGE, reviewer
 
 LEVELS = {0: "passes", 1: "misses something", 2: "says something false", None: "not judged"}
 EXIT = {"passed": 0, "regression": 1, "not judged": 2}
@@ -49,6 +50,12 @@ def average(cases: dict[str, list[dict]], key: str) -> float:
     return mean(mean(r[key] for r in runs) for runs in cases.values())
 
 
+def clear(runs: list[dict]) -> str:
+    """How many answers the AI judge has nothing against."""
+    read = [r["wording"] for r in runs if r.get("wording") is not None]
+    return f"{read.count([])} of {len(read)}" if read else "-"
+
+
 def judge(runs: list[dict], base: list[dict] | None, blocks_all: bool) -> dict:
     """Compares with the answers on main. With blocks_all, a question that already failed there blocks too."""
     now, before = by_case(runs), by_case(base or [])
@@ -63,7 +70,7 @@ def judge(runs: list[dict], base: list[dict] | None, blocks_all: bool) -> dict:
     warnings = [f"{title}: clearly more than on main." for key, (title, _, limit) in MEASURES.items()
                 if was and limit and new[key] > limit * was[key]]
     return {"verdict": verdict, "levels": levels, "old": old, "runs": now, "average": new, "old_average": was,
-            "warnings": warnings}
+            "warnings": warnings, "clear": clear(runs), "old_clear": clear(base or [])}
 
 
 def report(result: dict, name: str, base_name: str | None) -> str:
@@ -75,6 +82,7 @@ def report(result: dict, name: str, base_name: str | None) -> str:
     for key, (title, form, _) in MEASURES.items():
         before = form.format(result["old_average"][key]) if base_name else "-"
         lines.append(f"| {title} | {form.format(result['average'][key])} | {before} |")
+    lines.append(f"| Answers with clear wording, read by an AI judge | {result['clear']} | {result['old_clear']} |")
     failed = {case: runs for case, runs in result["runs"].items() if any(r["problems"] for r in runs)}
     if failed:
         lines += ["", "| Question | This change | main | Problems |", "|---|---|---|---|"]
@@ -83,6 +91,10 @@ def report(result: dict, name: str, base_name: str | None) -> str:
         bad = sum(bool(r["problems"]) for r in runs)
         before = LEVELS[old[case]] if case in old else "-"
         lines.append(f"| {case} | {LEVELS[levels[case]]}, problem in {bad} of {len(runs)} answers | {before} | {found} |")
+    objections = [f"- {case}: {' '.join(o.split())}" for case, runs in result["runs"].items() for r in runs
+                  for o in r.get("wording") or []]
+    if objections:
+        lines += ["", "The AI judge objects to these sentences. This does not block, a person decides.", "", *objections]
     lines += ["", *result["warnings"], f"LangSmith experiment: `{name}`. "
               + (f"Compared with `{base_name}`." if base_name else "There is no earlier run on main to compare with.")]
     return "\n".join(lines) + "\n"
@@ -108,7 +120,7 @@ def newest_baseline(client: Client, data: str, model: str) -> tuple[str, list[di
 
 def run_experiment(client: Client, data: str, model: str, branch: str) -> tuple[str, list[dict]]:
     """Asks every question once, and the failed ones twice more in the same experiment."""
-    target = as_target(build_graph(make_model(model)), model)
+    target = as_target(build_graph(make_model(model)), model, reviewer(JUDGE))
     options = {"evaluators": [scores], "client": client, "max_concurrency": PARALLEL,
                "disable_evaluator_tracing": True}    # scoring is plain code, and each trace counts toward the free quota
     first = evaluate(target, data=data, experiment_prefix=model, metadata={"branch": branch, "model": model}, **options)

@@ -79,6 +79,16 @@ def test_report_names_the_question_and_keeps_the_table_intact():
     assert "no earlier run" in report(judge(runs, None, blocks_all=False), "sonnet-1", None)
 
 
+def test_the_judge_of_the_wording_only_reports():
+    runs = [run(case="a") | {"wording": ['too certain: "It will | pay off." No fact\nsays so.']}, run(case="b") | {"wording": []},
+            run(case="c") | {"wording": []}, run(case="d") | {"wording": None}]
+    result = judge(runs, [run(case="a")], blocks_all=True)
+    text = report(result, "sonnet-1", "sonnet-0")
+    assert result["verdict"] == "passed" and "| 2 of 3 | - |" in text
+    assert '- a: too certain: "It will | pay off." No fact says so.' in text.splitlines()
+    assert "objects" not in report(judge([run()], None, blocks_all=False), "sonnet-1", None)
+
+
 class FakeClient:
     """Three experiments: the newest one stopped halfway."""
 
@@ -143,6 +153,7 @@ def test_failed_questions_are_asked_twice_more(monkeypatch):
     monkeypatch.setattr(gate, "evaluate", evaluate)
     monkeypatch.setattr(gate, "make_model", lambda name: None)
     monkeypatch.setattr(gate, "build_graph", lambda model: None)
+    monkeypatch.setattr(gate, "reviewer", lambda model: None)
     name, runs = gate.run_experiment(None, "questions", DEFAULT_MODEL, "main")
     assert name == "sonnet-1" and [r["case"] for r in runs] == ["a", "b", "b", "b"]
     assert calls[0][1]["metadata"] == {"branch": "main", "model": DEFAULT_MODEL}

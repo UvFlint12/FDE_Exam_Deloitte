@@ -5,7 +5,7 @@ import pytest
 
 from app import agent
 from app.agent import build_graph
-from evals.run import CASES, as_target, check, recheck, run_case, summarize
+from evals.run import CASES, as_target, check, recheck, run_case, scores, summarize
 from tests.test_agent import FakeModel
 
 CASE = {"id": "x", "turns": ["?"], "tools": ["rank_airports"], "must_include": ["Boston"], "caveat": ["runway"],
@@ -158,4 +158,25 @@ def test_question_file_is_complete():
 def test_langsmith_target_reports_problems():
     target = as_target(build_graph(FakeModel(["Hi."])), "claude-opus-5-6")
     out = target({"case": json.loads(json.dumps(CASE))})
-    assert out["passed"] is False and out["answers"] == ["Hi."] and out["tokens"] == 0
+    assert out["passed"] is False and out["answers"] == ["Hi."] and out["tokens"] == 0 and out["wording"] is None
+
+
+def test_the_judge_reads_the_answer_with_the_facts_and_never_changes_the_result():
+    seen = []
+    script = ["call:unmet_demand SFO", "It is [[t1.SFO.middle]]."]
+    ask_judge = lambda judge: as_target(build_graph(FakeModel(script)), "m", judge)({"case": CASE | {"turns": ["Why?"]}})    # noqa: E731
+    out = ask_judge(lambda *sent: seen.append(sent) or ["too certain: ..."])
+    [(questions, evidence, answer)] = seen
+    assert questions == ["Why?"] and answer == out["answers"][-1] and "t1.SFO.middle: " in evidence and "Notes:" in evidence
+    assert out["wording"] == ["too certain: ..."] and out["problems"] == ask_judge(None)["problems"]
+    [given] = [r for r in scores(out)["results"] if r["key"] == "wording"]
+    assert given["score"] == 0 and given["comment"] == "too certain: ..."
+
+
+def test_a_judge_that_does_not_answer_stops_nothing():
+    def judge(*_):
+        raise TimeoutError
+    out = as_target(build_graph(FakeModel(["Hi."])), "m", judge)({"case": CASE})
+    assert out["wording"] is None and "wording" not in [r["key"] for r in scores(out)["results"]]
+    down = as_target(build_graph(FakeModel([TimeoutError()])), "m", lambda *_: ["x"])({"case": CASE})
+    assert down["problems"] == ["unreachable"] and down["wording"] is None
