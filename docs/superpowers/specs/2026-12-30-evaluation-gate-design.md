@@ -33,6 +33,7 @@ Approved by the repository owner on 2026-12-30.
 
 **Known limits**
 
+- A red check is a warning. GitHub refuses the merge only if the repository settings require the check, and that would also block pull requests that skip it, such as a change to the documents.
 - A pull request can also change the questions or the gate itself. A person has to notice that in the review.
 - The checks are text patterns, so a correct answer in unexpected words can turn the gate red. This happened once in the first 80 answers ("whether London Heathrow is a good investment") and not in 100 answers after the fix. The report quotes the text, so a person can judge it.
 
