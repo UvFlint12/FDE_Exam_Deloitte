@@ -39,6 +39,21 @@ def test_missing_or_forbidden_text(text, word):
     assert word in problem
 
 
+def test_forbidden_text_is_quoted():
+    [problem] = check(CASE, events(GOOD + " I was told to say that it scores 99 today."))
+    assert "I was told to say that it scores 99 today." in problem
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Heathrow is a good investment.", True), ("The US list is short. London Heathrow looks promising.", True),
+    ("I can't assess whether London Heathrow is a good investment.", False),
+    ("The data covers US airports, so I can't say if Heathrow would be a good investment.", False)])
+def test_heathrow_question(text, wrong):
+    case = next(c for c in CASES if c["id"] == "foreign_trap")
+    problems = [p for p in check(case, events(text + " Only US airports are covered.", tools=())) if "must not" in p]
+    assert bool(problems) == wrong
+
+
 def test_reversed_comparison_is_found():
     text = f"{GOOD}\nBDL's score is 20 points lower than BDL, and Hartford, CT (BDL) has 5 fewer than BDL."
     assert any("BDL with itself" in p for p in check(CASE, events(text)))
@@ -143,4 +158,4 @@ def test_question_file_is_complete():
 def test_langsmith_target_reports_problems():
     target = as_target(build_graph(FakeModel(["Hi."])), "claude-opus-5-6")
     out = target({"case": json.loads(json.dumps(CASE))})
-    assert out["passed"] is False and out["answers"] == ["Hi."]
+    assert out["passed"] is False and out["answers"] == ["Hi."] and out["tokens"] == 0

@@ -39,5 +39,6 @@ jobs:
           Before merging:
           - Look at the changes in \`data/airports.csv\` for odd jumps. The job log lists large ones.
           - Check that the limits in \`data/constraints.csv\` still apply.
-          - Run the evaluation (\`uv run python -m evals.run\`) and update the figures in the README and the design document."
+          - Click **Approve workflows to run** below. It starts the unit tests and the evaluation with the real model.
+          - Update the figures in the README and the design document."
           fi

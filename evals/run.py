@@ -15,6 +15,7 @@ from uuid import uuid4
 
 import truststore
 from dotenv import load_dotenv
+from langchain_core.callbacks import get_usage_metadata_callback
 
 from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
 from app.facts import wrong_labels
@@ -22,6 +23,8 @@ from app.facts import wrong_labels
 FOLDER = Path(__file__).parent
 CASES = json.loads((FOLDER / "questions.json").read_text())
 PARALLEL = 4    # conversations at a time for each model
+KINDS = {"tool not used:": "right_tool", "missing:": "required_facts", "missing caveat:": "caveats",
+         "fallback:": "explained"}    # how a problem starts, and the score it lowers
 
 
 def recommendations(evidence: list[dict]) -> list[list[str]]:
@@ -47,11 +50,17 @@ def check(case: dict, events: list[dict]) -> list[str]:
     problems += [f"tool not used: {t}" for t in case["tools"] if not any(re.fullmatch(t, c) for c in called)]
     problems += [f"missing: {p}" for p in case["must_include"] if not re.search(p, text, re.I)]
     problems += [f"missing caveat: {p}" for p in case["caveat"] if not re.search(p, text, re.I)]
-    problems += [f"must not appear: {p}" for p in case.get("must_not", []) if re.search(p, text, re.I)]
+    problems += [f'must not appear: {p}, found "...{text[max(0, m.start() - 60):m.end() + 40]}..."'
+                 for p in case.get("must_not", []) if (m := re.search(p, text, re.I))]
     # A difference names the airport it compares with, so a reversed pair reads "BDL's score is lower than BDL".
     problems += [f"compares {m[1]} with itself: {m[0]}" for m in
                  re.finditer(r"\b([A-Z]{3})\b(?:(?!\b[A-Z]{3}\b)[^.;,:\n])* than \1\b", text)]
     return problems + wrong_labels(text, recommendations(answer["evidence"]))
+
+
+def kind(problem: str) -> str:
+    """The score that a problem lowers. Everything else that check finds is a false statement."""
+    return next((score for start, score in KINDS.items() if problem.startswith(start)), "nothing_false")
 
 
 def run_case(graph, model: str, case: dict, repeat: int, pause: float = 0) -> dict:
@@ -120,26 +129,40 @@ def save(runs: list[dict], path: Path) -> None:
 def as_target(graph, model: str):
     """The same check in the form that LangSmith calls."""
     def target(inputs: dict) -> dict:
-        result = run_case(graph, model, inputs["case"], 1)
-        return result | {"passed": not result["problems"]}
+        with get_usage_metadata_callback() as usage:
+            result = run_case(graph, model, inputs["case"], 1)
+        tokens = sum(u["total_tokens"] for u in usage.usage_metadata.values()) / len(result["answers"])
+        return result | {"passed": not result["problems"], "tokens": tokens}
     return target
+
+
+def scores(outputs: dict) -> dict:
+    """The same check as separate scores in LangSmith. An unreachable model gets none, so it lowers no average."""
+    problems = outputs["problems"]
+    if problems == ["unreachable"]:
+        return {"results": []}
+    found = {kind(p) for p in problems}
+    return {"results": [{"key": "passed", "score": int(not problems), "comment": "\n".join(problems)}]
+            + [{"key": k, "score": int(k not in found)} for k in (*KINDS.values(), "nothing_false")]}
+
+
+def dataset(client) -> str:
+    """The questions as a LangSmith dataset. Its name changes with them, so results never mix with older questions."""
+    name = "airport-agent-" + hashlib.sha256((FOLDER / "questions.json").read_bytes()).hexdigest()[:8]
+    if not client.has_dataset(dataset_name=name):
+        created = client.create_dataset(name)
+        client.create_examples(dataset_id=created.id, examples=[{"inputs": {"case": c}} for c in CASES])
+    return name
 
 
 def run_langsmith(models: list[str], repeats: int) -> None:
     from langsmith import Client, evaluate
 
-    def passed(outputs: dict) -> bool:
-        return outputs["passed"]
-
     client = Client()
-    # The name changes with the questions, so an edited set never mixes with older results.
-    name = "airport-agent-" + hashlib.sha256((FOLDER / "questions.json").read_bytes()).hexdigest()[:8]
-    if not client.has_dataset(dataset_name=name):
-        dataset = client.create_dataset(name)
-        client.create_examples(dataset_id=dataset.id, examples=[{"inputs": {"case": c}} for c in CASES])
     for model in models:
-        evaluate(as_target(build_graph(make_model(model)), model), data=name, evaluators=[passed], client=client,
-                 experiment_prefix=model, num_repetitions=repeats, max_concurrency=PARALLEL)
+        evaluate(as_target(build_graph(make_model(model)), model), data=dataset(client), evaluators=[scores],
+                 client=client, experiment_prefix=model, num_repetitions=repeats, max_concurrency=PARALLEL,
+                 disable_evaluator_tracing=True)
 
 
 def main() -> None:
