@@ -5,6 +5,7 @@ uv run python -m evals.run --models claude-opus-5-6,claude-haiku-5-5 --repeats 3
 import argparse
 import hashlib
 import json
+import logging
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,8 +18,9 @@ import truststore
 from dotenv import load_dotenv
 from langchain_core.callbacks import get_usage_metadata_callback
 
-from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
+from app.agent import DEFAULT_MODEL, all_facts, ask, build_graph, for_page, make_model, results
 from app.facts import wrong_labels
+from evals.wording import evidence_text
 
 FOLDER = Path(__file__).parent
 CASES = json.loads((FOLDER / "questions.json").read_text())
@@ -72,8 +74,10 @@ def run_case(graph, model: str, case: dict, repeat: int, pause: float = 0) -> di
             break
     time.sleep(pause)
     n = len(answers)
+    messages = graph.get_state({"configurable": {"thread_id": session}}).values.get("messages", [])
+    notes = [note for r in map(for_page, results(messages)) for note in r["assumptions"] + r["caveats"]]
     return {"model": model, "case": case["id"], "repeat": repeat, "problems": check(case, events),
-            "answers": [a["text"] for a in answers],
+            "answers": [a["text"] for a in answers], "evidence": evidence_text(all_facts(messages), notes),
             "labels": recommendations(answers[-1].get("evidence", [])),
             "tools": [a.get("tools", []) for a in answers],
             "seconds": round(sum(a.get("seconds", 0) for a in answers) / n, 1),
@@ -118,6 +122,7 @@ def show(table: list[dict]) -> None:
 
 def save(runs: list[dict], path: Path) -> None:
     table = summarize(runs)
+    runs = [{k: v for k, v in r.items() if k != "evidence"} for r in runs]    # long, and the tools can give it again
     path.write_text(json.dumps({"summary": table, "runs": runs}, indent=1, ensure_ascii=False) + "\n")
     for r in runs:
         if r["problems"]:
@@ -126,13 +131,26 @@ def save(runs: list[dict], path: Path) -> None:
     show(table)
 
 
-def as_target(graph, model: str):
+def objections(judge, case: dict, run: dict) -> list[str] | None:
+    """What the AI judge has against the wording. None if it did not read the answer: it only reports, so its failure
+    stops nothing."""
+    if judge is None or run["problems"] == ["unreachable"]:
+        return None
+    try:
+        return judge(case["turns"], run["evidence"], run["answers"][-1])
+    except Exception as e:
+        logging.warning("The judge did not answer: %s", type(e).__name__)
+        return None
+
+
+def as_target(graph, model: str, judge=None):
     """The same check in the form that LangSmith calls."""
     def target(inputs: dict) -> dict:
         with get_usage_metadata_callback() as usage:
             result = run_case(graph, model, inputs["case"], 1)
         tokens = sum(u["total_tokens"] for u in usage.usage_metadata.values()) / len(result["answers"])
-        return result | {"passed": not result["problems"], "tokens": tokens}
+        return result | {"passed": not result["problems"], "tokens": tokens,
+                         "wording": objections(judge, inputs["case"], result)}
     return target
 
 
@@ -141,9 +159,11 @@ def scores(outputs: dict) -> dict:
     problems = outputs["problems"]
     if problems == ["unreachable"]:
         return {"results": []}
-    found = {kind(p) for p in problems}
+    found, wording = {kind(p) for p in problems}, outputs.get("wording")
     return {"results": [{"key": "passed", "score": int(not problems), "comment": "\n".join(problems)}]
-            + [{"key": k, "score": int(k not in found)} for k in (*KINDS.values(), "nothing_false")]}
+            + [{"key": k, "score": int(k not in found)} for k in (*KINDS.values(), "nothing_false")]
+            + ([] if wording is None else
+               [{"key": "wording", "score": int(not wording), "comment": "\n".join(wording)}])}
 
 
 def dataset(client) -> str:

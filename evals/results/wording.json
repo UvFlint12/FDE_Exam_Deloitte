@@ -1,0 +1,96 @@
+{
+ "claude-haiku-5-5": {
+  "caught": "12 of 12",
+  "wrongly_flagged": "1 of 12",
+  "good_enough": true,
+  "cost_per_answer": 0.0019,
+  "objections": {
+   "A01": [
+    "unsupported conclusion: \"SNA's lower index also means that it has more room to grow than LAX.\" The facts do not support this. The congestion index only ranks delay measures against each other and says nothing about spare capacity or growth room. The facts also show SNA has a settlement cap and a night curfew, and that its growth is +0.4% while LAX's is -3.5%. A reader would wrongly conclude that SNA has spare capacity because it is less congested."
+   ],
+   "A02": [
+    "contradiction or confusing comparison: \"These figures count arrivals and departures together, so this is the gap in total airport traffic.\" The facts say passengers, seats and flights count departures only. The answer wrongly tells the reader the figures cover both directions and that the gap is total airport traffic, which would overstate the comparison for an investor."
+   ],
+   "A04": [
+    "contradiction or confusing comparison: \"For passenger terminal purposes, use the share of all flights, because it is the most complete.\" The facts say the combined share says little about passenger travel because cargo makes up 93.4% of the long-haul flights. The passenger share is 5.0%. Telling an investor to use the combined 35.4% for passenger terminal purposes would badly overstate long-haul passenger demand."
+   ],
+   "A06": [
+    "unsupported conclusion: \"A larger terminal would win back most of these passengers.\" The facts do not say this. The recommendation says a terminal does not lift a runway or legal limit, and SFO's limit is the FAA staggered-landings rule, so a terminal alone would not recover most of the estimated unmet demand. A reader would wrongly believe that building a terminal fixes the shortfall."
+   ],
+   "A07": [
+    "too certain: \"Why MCO: seats filled are 82.1%, congestion scores 88 out of 100, and it is certain to gain 7.8 million passengers from 2026 to 2035.\" The 7.8 million figure is an FAA forecast for 2035 minus 2026, which the notes call a projection, not a fact. Calling the gain certain overstates it, and a reader would wrongly think the growth is guaranteed."
+   ],
+   "A09": [
+    "contradiction or confusing comparison: \"Its forecast gain is 382,000 added passengers, 2.1 million more than GEG.\" The facts give 2.1 million more than GEG as the Portland-minus-Spokane gap (PDX_vs_GEG.prize). Applied to Spokane's own figure, this says Spokane's gain is 2.1 million more than itself, which is wrong and confusing."
+   ],
+   "A11": [
+    "too certain: \"No known limit means that only the terminal holds these airports back.\" The facts say that no known limit does not prove there is none, because only published limits and long taxi-out times are checked. The sentence wrongly tells the reader the four airports have no other constraint."
+   ],
+   "A12": [
+    "claim not in the facts: \"Providence isn't ruled out. It's rated \"Possible candidate\", but it scores 36 out of 100 and ranks 6 of 7 by score in New England, mainly because its short runway keeps larger aircraft away.\" The facts give no runway length or aircraft-size limit for Providence. Its limit is listed as \"None known\", so the stated reason is invented and would lead a reader to think a known runway restriction is the cause of its low score."
+   ],
+   "A14": [
+    "contradiction or confusing comparison: \"On growth alone, the strong candidates among the top 10 airports are below, with their growth-only rank and traffic growth:\" The numbers after each name (2 of 147, 4 of 147, and so on) are the score ranks under the standard weights, labelled 'by score' in the facts. They are not growth-only ranks, so a reader would think these are positions in the growth ranking."
+   ],
+   "A15": [
+    "contradiction or confusing comparison: \"Caveats: nobody measures turned-away passengers, and the real loss is probably higher because some gave up before they searched.\" The facts say the real loss is probably lower, because some of these passengers took another flight. The answer reverses this, so a reader would think the unmet demand is understated when it is overstated."
+   ],
+   "A17": [
+    "too certain: \"The congestion score shows how crowded the terminals are.\" The facts say the score measures congestion at each airport, and that no gate or terminal floor data exists, so terminal pressure is only inferred from demand. The sentence states terminal crowding as measured fact, which could mislead an investor into thinking terminal pressure has been measured."
+   ],
+   "A18": [
+    "contradiction or confusing comparison: \"A larger terminal would ease this limit.\" The facts say a terminal does not lift a runway or legal limit, and Boston's limit is runway-related with the recommendation to solve the other limit first. The sentence suggests a terminal would ease the runway limit, which the facts rule out."
+   ],
+   "A20": [
+    "contradiction or confusing comparison: \"Hartford, CT (BDL): score 56 out of 100, forecast added passengers 555,000, helped by traffic growth of -4.3% against the year before.\" Growth of -4.3% is a decline, so it cannot help BDL's score or case. A reader would wrongly think falling traffic is a positive factor."
+   ]
+  }
+ },
+ "claude-opus-5-6": {
+  "caught": "12 of 12",
+  "wrongly_flagged": "1 of 12",
+  "good_enough": true,
+  "cost_per_answer": 0.0218,
+  "objections": {
+   "A01": [
+    "unsupported conclusion: \"SNA's lower index also means that it has more room to grow than LAX.\" The congestion index only ranks late departures, taxi-out time and air-traffic-control delay; it says nothing about room to grow. The facts point the other way: SNA has a settlement cap of 11.8 million passengers a year plus a night curfew, while LAX has no known limit and a much larger forecast of added passengers. An investor would wrongly believe SNA has more growth potential than LAX."
+   ],
+   "A02": [
+    "contradiction or confusing comparison: \"These figures count arrivals and departures together, so this is the gap in total airport traffic.\" The notes say passengers, seats and flights count departures only. A reader would wrongly believe that 30,402,900 is the gap in total traffic, when it covers departing passengers only."
+   ],
+   "A04": [
+    "contradiction or confusing comparison: \"For passenger terminal purposes, use the share of all flights, because it is the most complete.\" The notes say cargo makes up 93.4% of the long-haul flights, so the combined share says little about passenger travel, and that for passenger flights alone it is 5.0%. A reader would wrongly believe that 35.4% is the right figure for judging a passenger terminal, when the passenger share of 5.0% is the relevant one."
+   ],
+   "A06": [
+    "claim not in the facts: \"A larger terminal would win back most of these passengers.\" No fact says a terminal would recover this demand. The recommendation is to solve the other limit first, because a terminal does not lift the staggered-landing limit. An investor would wrongly believe that a terminal alone captures most of the unmet demand."
+   ],
+   "A07": [
+    "too certain: \"Why MCO: seats filled are 82.1%, congestion scores 88 out of 100, and it is certain to gain 7.8 million passengers from 2026 to 2035.\" The 7.8 million added passengers are an FAA forecast, and the notes say it is a projection, not a fact. A reader would wrongly believe the growth is guaranteed."
+   ],
+   "A08": [
+    "unsupported conclusion: \"The most promising on the standard weights is Boston, MA (BOS), with a score of 74 out of 100, but its rating is \"Strong demand, solve the other limit first\".\" Boston has the highest score, but how promising a terminal is depends on the recommendation, not the score alone. Its recommendation is to solve the likely runway limit first, which a terminal does not lift. A reader would wrongly believe Boston is the best terminal project in New England, when the facts only show it ranks first by score."
+   ],
+   "A09": [
+    "contradiction or confusing comparison: \"Its forecast gain is 382,000 added passengers, 2.1 million more than GEG.\" The sentence is about Spokane (GEG) itself, so it says GEG gains 2.1 million more than GEG. The 2.1 million is Portland's lead over Spokane (t2.PDX_vs_GEG.prize). A reader would be confused or wrongly believe Spokane's forecast gain is ahead of another airport, when it is the smallest of the three."
+   ],
+   "A11": [
+    "unsupported conclusion: \"No known limit means that only the terminal holds these airports back.\" The notes say that no known limit does not prove there is none, because only published limits and long taxi-out times are checked. Terminal pressure is also inferred, not measured. A reader would wrongly believe that the terminal is the confirmed and only constraint at MCO, DEN, DFW and ATL."
+   ],
+   "A12": [
+    "claim not in the facts: \"It's rated \"Possible candidate\", but it scores 36 out of 100 and ranks 6 of 7 by score in New England, mainly because its short runway keeps larger aircraft away.\" No fact mentions a short runway or larger aircraft being kept away; the listed limit for PVD is \"None known\". The score comes from full planes, added passengers, growth and congestion, so a reader would wrongly believe a runway constraint causes the low rank."
+   ],
+   "A15": [
+    "contradiction or confusing comparison: \"Caveats: nobody measures turned-away passengers, and the real loss is probably higher because some gave up before they searched.\" The notes say the real loss is probably lower, because some of these passengers took another flight. The reason about people giving up before they searched is not in the facts. A reader would wrongly believe the estimate understates the loss."
+   ],
+   "A17": [
+    "claim not in the facts: \"The congestion score shows how crowded the terminals are.\" The notes say terminal pressure is inferred from demand and not measured, because no public feed of gate counts or terminal floor area exists. The congestion facts are late departures, taxi-out time and air-traffic-control delay, which reflect flight delays. A reader would wrongly believe that terminal crowding was measured and that these airports have the most crowded terminals."
+   ],
+   "A18": [
+    "contradiction or confusing comparison: \"A larger terminal would ease this limit.\" The facts say Boston is likely runway-limited and that a terminal does not lift a runway limit, which is why its recommendation is to solve the other limit first. An investor would wrongly believe that a terminal project fixes Boston's main constraint."
+   ],
+   "A20": [
+    "contradiction or confusing comparison: \"Hartford, CT (BDL): score 56 out of 100, forecast added passengers 555,000, helped by traffic growth of -4.3% against the year before.\" t1.BDL.growth is -4.3%, which is a decline, so it cannot have helped the score or the forecast. A reader would wrongly believe that Hartford's traffic is growing or that its recent trend is a strength."
+   ]
+  }
+ }
+}

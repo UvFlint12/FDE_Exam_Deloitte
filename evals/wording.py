@@ -1,6 +1,6 @@
 """A second model reads the wording of an answer. Code proves the figures, but not what a sentence suggests.
 
-uv run python -m evals.wording    compares each judge with a person who graded the same answers, in graded.json
+uv run python -m evals.wording    tests the judges on answers with known mistakes
 """
 import json
 from functools import partial
@@ -21,7 +21,8 @@ FOLDER = Path(__file__).parent
 # How many readings must all object. In practice runs, Haiku objected to good answers at random, but to a planted
 # mistake every time. Sonnet is left out, because it would judge its own answers.
 READINGS = {"claude-haiku-5-5": 3, "claude-opus-5-6": 1}
-MISSED, WRONGLY_FLAGGED = 2, 1    # a judge may do this at most, or it is not used. Set before any answer was graded.
+JUDGE = "claude-haiku-5-5"    # the cheapest that passed the test, see results/wording.json
+MISSED, WRONGLY_FLAGGED = 2, 1    # a judge may do this at most, or it is not used. Set before the test.
 
 GUIDE = """You check the wording of answers by an analyst agent. It screens US airports for terminal projects, on \
 expected passengers and flights only. An investor will rely on the answer. You get the questions, all facts the agent \
@@ -96,9 +97,9 @@ def review(judge, readings: int, questions: list[str], evidence: str, answer: st
     return found
 
 
-def compare(graded: list[dict], objections: list[list[str]]) -> dict:
-    """How often a judge agrees with the person."""
-    flagged = {grade: [bool(o) for g, o in zip(graded, objections) if g["grade"] == grade] for grade in ("bad", "good")}
+def compare(answers: list[dict], objections: list[list[str]]) -> dict:
+    """How often a judge agrees with the known labels."""
+    flagged = {grade: [bool(o) for g, o in zip(answers, objections) if g["grade"] == grade] for grade in ("bad", "good")}
     bad, good = flagged["bad"], flagged["good"]
     return {"caught": f"{sum(bad)} of {len(bad)}", "wrongly_flagged": f"{sum(good)} of {len(good)}",
             "good_enough": len(bad) - sum(bad) <= MISSED and sum(good) <= WRONGLY_FLAGGED}
@@ -107,18 +108,18 @@ def compare(graded: list[dict], objections: list[list[str]]) -> dict:
 def main() -> None:
     load_dotenv()
     truststore.inject_into_ssl()    # as in app/server.py
-    graded = json.loads((FOLDER / "graded.json").read_text())
+    answers = json.loads((FOLDER / "known_mistakes.json").read_text())
     results = {}
     for model in READINGS:
         judge = reviewer(model)
         with get_usage_metadata_callback() as usage, ContextThreadPoolExecutor(8) as pool:
-            objections = list(pool.map(lambda g: judge(g["questions"], g["evidence"], g["answer"]), graded))
+            objections = list(pool.map(lambda g: judge(g["questions"], g["evidence"], g["answer"]), answers))
         price_in, price_out, _ = PRICES[model]
         dollars = sum(u["input_tokens"] * price_in + u["output_tokens"] * price_out
                       for u in usage.usage_metadata.values()) / 1e6
-        results[model] = compare(graded, objections) | {
-            "cost_per_answer": round(dollars / len(graded), 4),
-            "objections": {g["id"]: o for g, o in zip(graded, objections) if o}}
+        results[model] = compare(answers, objections) | {
+            "cost_per_answer": round(dollars / len(answers), 4),
+            "objections": {g["id"]: o for g, o in zip(answers, objections) if o}}
         print(model, {k: v for k, v in results[model].items() if k != "objections"})
     (FOLDER / "results" / "wording.json").write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n")
 
