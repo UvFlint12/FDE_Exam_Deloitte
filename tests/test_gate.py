@@ -74,7 +74,7 @@ def test_report_names_the_question_and_keeps_the_table_intact():
     text = report(judge(runs, base, blocks_all=False), "sonnet-1", "sonnet-0")
     assert "regression" in text.splitlines()[0] and "1 of 2" in text and "2 of 2" in text
     [row] = [line for line in text.splitlines() if line.startswith("| x ")]
-    assert "3 of 3" in row and r"a\|b" in row and row.replace(r"\|", "").count("|") == 5
+    assert "misses something, problem in 3 of 3 answers" in row and r"a\|b" in row and row.replace(r"\|", "").count("|") == 5
     assert "no earlier run" in report(judge(runs, None, blocks_all=False), "sonnet-1", None)
 
 

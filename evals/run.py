@@ -157,7 +157,8 @@ def run_langsmith(models: list[str], repeats: int) -> None:
     client = Client()
     for model in models:
         evaluate(as_target(build_graph(make_model(model)), model), data=dataset(client), evaluators=[scores],
-                 client=client, experiment_prefix=model, num_repetitions=repeats, max_concurrency=PARALLEL)
+                 client=client, experiment_prefix=model, num_repetitions=repeats, max_concurrency=PARALLEL,
+                 disable_evaluator_tracing=True)
 
 
 def main() -> None:

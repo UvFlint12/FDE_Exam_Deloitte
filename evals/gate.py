@@ -85,7 +85,7 @@ def report(result: dict, name: str, base_name: str | None) -> str:
         found = "; ".join(dict.fromkeys(p for r in runs for p in r["problems"])).replace("|", r"\|").replace("\n", " ")
         bad = sum(bool(r["problems"]) for r in runs)
         before = LEVELS[old[case]] if case in old else "-"
-        lines.append(f"| {case} | {LEVELS[levels[case]]} ({bad} of {len(runs)} answers) | {before} | {found} |")
+        lines.append(f"| {case} | {LEVELS[levels[case]]}, problem in {bad} of {len(runs)} answers | {before} | {found} |")
     lines += ["", *result["warnings"], f"LangSmith experiment: `{name}`. "
               + (f"Compared with `{base_name}`." if base_name else "There is no earlier run on main to compare with.")]
     return "\n".join(lines) + "\n"
@@ -112,7 +112,8 @@ def newest_baseline(client: Client, data: str, model: str) -> tuple[str, list[di
 def run_experiment(client: Client, data: str, model: str, branch: str) -> tuple[str, list[dict]]:
     """Asks every question once, and the failed ones twice more in the same experiment."""
     target = as_target(build_graph(make_model(model)), model)
-    options = {"evaluators": [scores], "client": client, "max_concurrency": PARALLEL}
+    options = {"evaluators": [scores], "client": client, "max_concurrency": PARALLEL,
+               "disable_evaluator_tracing": True}    # scoring is plain code, and each trace counts toward the free quota
     first = evaluate(target, data=data, experiment_prefix=model, metadata={"branch": branch, "model": model}, **options)
     rows = list(first)
     failed = [row["example"] for row in rows if row["run"].outputs["problems"]]
