@@ -50,9 +50,9 @@ def test_new_england_groups_match_the_table():
 def test_metrics_return_finished_differences():
     f = call("airport_metrics", airports=["LAX", "SNA"])["facts"]
     a = load().airports.passengers
-    assert f["LAX_vs_SNA.passengers"] == f"{a['LAX'] - a['SNA']:,.0f} more passengers than SNA"
-    assert f["LAX_vs_SNA.flights"].endswith(" more flights than SNA")
-    assert f["LAX_vs_SNA.taxi_out"].endswith("minutes higher than SNA")
+    assert f["LAX_vs_SNA.passengers"] == f"{a['LAX'] - a['SNA']:,.0f} more passengers at LAX than at SNA"
+    assert f["LAX_vs_SNA.flights"].endswith(" more flights at LAX than at SNA")
+    assert f["LAX_vs_SNA.taxi_out"].endswith("minutes higher at LAX than at SNA")
     assert "11.8 million" in f["SNA.limit"]
 
 
@@ -77,12 +77,22 @@ def test_growth_says_that_it_is_past():    # a model once called the past growth
                                                                 if "before" in c or "by score" in c]
 
 
+# "39 at SNA, which is 17 points higher than SNA": the fact named one airport, so the sentence depended on its place.
+def test_a_difference_names_both_airports():
+    f = call("airport_metrics", airports=["LAX", "SNA", "BOS"])["facts"]
+    pairs = {k: v for k, v in f.items() if "_vs_" in k}
+    assert len(pairs) > 30
+    for name, value in pairs.items():
+        assert re.search("at {} (than|as) at {}$".format(*re.findall("[A-Z]{3}", name)), value), (name, value)
+
+
 def test_difference_wording():
-    assert difference(0.0391, 0.0382, "percent", "PWM") == "0.1 percentage points higher than PWM"
-    assert difference(39, 38, "points", "PWM") == "1 point higher than PWM"
-    assert difference(38, 39.4, "points", "PWM") == "1 point lower than PWM"
-    assert difference(39, 39.2, "points", "PWM") == "about the same as PWM"
-    assert difference(242_000, 555_000, "people", "BDL") == "313,000 fewer than BDL"
+    at = "at PVD", "at PWM"
+    assert difference(0.0391, 0.0382, "percent", *at) == "0.1 percentage points higher at PVD than at PWM"
+    assert difference(39, 38, "points", *at) == "1 point higher at PVD than at PWM"
+    assert difference(38, 39.4, "points", *at) == "1 point lower at PVD than at PWM"
+    assert difference(39, 39.2, "points", *at) == "about the same at PVD as at PWM"
+    assert difference(242_000, 555_000, "people", *at) == "313,000 fewer at PVD than at PWM"
 
 
 def test_equal_values_are_about_the_same():

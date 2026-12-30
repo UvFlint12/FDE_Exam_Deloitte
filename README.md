@@ -29,7 +29,7 @@ Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing 
 
 ## Sample answers
 
-Copied from the saved evaluation run (`evals/results/`, Claude Sonnet 5.6). The page also shows a table, sources, assumptions and caveats below each answer.
+Copied from real answers of Claude Sonnet 5.6. The page also shows a table, sources, assumptions and caveats below each answer.
 
 <details open>
 <summary><b>Which airports in New England are strong candidates for terminal expansion?</b></summary>
@@ -49,15 +49,15 @@ Copied from the saved evaluation run (`evals/results/`, Claude Sonnet 5.6). The 
 <details>
 <summary><b>Compare LA and Santa Ana airport congestion levels.</b></summary>
 
-> LAX is more congested than Santa Ana. Its congestion index is 56 out of 100, against 39 out of 100 for SNA, or 17 points higher than SNA. Higher is worse.
+> LAX is more congested than Santa Ana (SNA). I read "LA" as LAX. Its congestion index is 56 out of 100, against 39 out of 100 at SNA, which is 17 points higher at LAX than at SNA.
 >
-> Taxi-out time: 18.3 minutes at LAX and 16.1 minutes at SNA (2.2 minutes higher than SNA).
-> Air-traffic-control delay per arriving flight: 2.3 minutes and 1.9 minutes (0.4 minutes higher than SNA).
-> Late departures: 21.0% and 21.0%, about the same as SNA.
+> Taxi-out time: 18.3 minutes at LAX and 16.1 minutes at SNA (2.2 minutes higher at LAX than at SNA).
+> Air-traffic-control delay per arriving flight: 2.3 minutes and 1.9 minutes (0.4 minutes higher at LAX than at SNA).
+> Late departures: 21.0% and 21.0%, about the same at LAX as at SNA.
 >
-> For investment, LAX is rated "Strong candidate" and SNA "Not on its own". SNA's limit: Settlement cap of 11.8 million passengers a year (arrivals and departures together), plus a night curfew. LAX's limit: None known, which does not prove there is none.
+> Caveats: The index ranks airports against each other and is not an absolute measure. The data covers Oct 2025 to Sep 2026, and delay figures include only domestic flights of the larger US airlines. These are airfield and flight delays, not a measure of terminal crowding.
 >
-> Caveats: I read "LA" as LAX. The data covers Oct 2025 to Sep 2026, and delay figures include only domestic flights of the larger US airlines. These measures describe airfield and airspace delay; crowding inside terminals is not measured.
+> SNA's lower index doesn't mean it has room to grow. Its limit is: Settlement cap of 11.8 million passengers a year (arrivals and departures together), plus a night curfew.
 
 </details>
 

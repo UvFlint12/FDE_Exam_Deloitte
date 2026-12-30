@@ -52,7 +52,7 @@ def check(case: dict, events: list[dict]) -> list[str]:
     problems += [f"missing caveat: {p}" for p in case["caveat"] if not re.search(p, text, re.I)]
     problems += [f'must not appear: {p}, found "...{text[max(0, m.start() - 60):m.end() + 40]}..."'
                  for p in case.get("must_not", []) if (m := re.search(p, text, re.I))]
-    # A difference names the airport it compares with, so a reversed pair reads "BDL's score is lower than BDL".
+    # Differences from the code name both airports. This finds Claude's own wording, such as "BDL is lower than BDL".
     problems += [f"compares {m[1]} with itself: {m[0]}" for m in
                  re.finditer(r"\b([A-Z]{3})\b(?:(?!\b[A-Z]{3}\b)[^.;,:\n])* than \1\b", text)]
     return problems + wrong_labels(text, recommendations(answer["evidence"]))
