@@ -15,6 +15,7 @@ from uuid import uuid4
 
 import truststore
 from dotenv import load_dotenv
+from langchain_core.callbacks import get_usage_metadata_callback
 
 from app.agent import DEFAULT_MODEL, ask, build_graph, make_model
 from app.facts import wrong_labels
@@ -49,7 +50,8 @@ def check(case: dict, events: list[dict]) -> list[str]:
     problems += [f"tool not used: {t}" for t in case["tools"] if not any(re.fullmatch(t, c) for c in called)]
     problems += [f"missing: {p}" for p in case["must_include"] if not re.search(p, text, re.I)]
     problems += [f"missing caveat: {p}" for p in case["caveat"] if not re.search(p, text, re.I)]
-    problems += [f"must not appear: {p}" for p in case.get("must_not", []) if re.search(p, text, re.I)]
+    problems += [f'must not appear: {p}, found "...{text[max(0, m.start() - 60):m.end() + 40]}..."'
+                 for p in case.get("must_not", []) if (m := re.search(p, text, re.I))]
     # A difference names the airport it compares with, so a reversed pair reads "BDL's score is lower than BDL".
     problems += [f"compares {m[1]} with itself: {m[0]}" for m in
                  re.finditer(r"\b([A-Z]{3})\b(?:(?!\b[A-Z]{3}\b)[^.;,:\n])* than \1\b", text)]
@@ -127,8 +129,10 @@ def save(runs: list[dict], path: Path) -> None:
 def as_target(graph, model: str):
     """The same check in the form that LangSmith calls."""
     def target(inputs: dict) -> dict:
-        result = run_case(graph, model, inputs["case"], 1)
-        return result | {"passed": not result["problems"]}
+        with get_usage_metadata_callback() as usage:
+            result = run_case(graph, model, inputs["case"], 1)
+        tokens = sum(u["total_tokens"] for u in usage.usage_metadata.values()) / len(result["answers"])
+        return result | {"passed": not result["problems"], "tokens": tokens}
     return target
 
 

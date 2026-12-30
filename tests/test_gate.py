@@ -12,8 +12,8 @@ from evals.run import CASES, kind, scores
 MISSING, FALSE, DOWN = ["missing caveat: a|b"], ["must not appear: 99"], ["unreachable"]
 
 
-def run(problems=(), case="x", cost=.01, seconds=4):
-    return {"case": case, "problems": list(problems), "cost_usd": cost, "seconds": seconds}
+def run(problems=(), case="x", tokens=1000, cost=.01, seconds=4):
+    return {"case": case, "problems": list(problems), "tokens": tokens, "cost_usd": cost, "seconds": seconds}
 
 
 @pytest.mark.parametrize("problem, score", [
@@ -58,15 +58,16 @@ def test_regression_counts_more_than_an_unreachable_model():
     assert judge(runs, None, blocks_all=False)["verdict"] == "regression"
 
 
-def test_cost_and_time_only_warn():
-    result = judge([run(cost=.021, seconds=9)], [run()], blocks_all=False)
+def test_tokens_and_time_only_warn():
+    result = judge([run(tokens=1300, seconds=9)], [run()], blocks_all=False)
     assert result["verdict"] == "passed" and len(result["warnings"]) == 2
-    assert judge([run(cost=.019, seconds=5)], [run()], blocks_all=False)["warnings"] == []
+    # The cost alone gives no warning, because it halves when the vendor still has the prompts in its cache.
+    assert judge([run(tokens=1200, cost=.03, seconds=5)], [run()], blocks_all=False)["warnings"] == []
 
 
 def test_questions_asked_again_do_not_move_the_average():
-    runs = [run(MISSING, "a", cost=.03)] + [run([], "a", cost=.03)] * 2 + [run([], "b", cost=.01)]
-    assert judge(runs, None, blocks_all=False)["cost"] == pytest.approx(.02)
+    runs = [run(MISSING, "a", tokens=3000)] + [run([], "a", tokens=3000)] * 2 + [run([], "b", tokens=1000)]
+    assert judge(runs, None, blocks_all=False)["average"]["tokens"] == 2000
 
 
 def test_report_names_the_question_and_keeps_the_table_intact():
@@ -92,7 +93,8 @@ def test_baseline_is_the_newest_complete_run(monkeypatch):
     saved = {1: whole, 2: whole, 3: whole[:5]}
     monkeypatch.setattr(gate, "answers_of", lambda client, project: saved[project.id])
     assert newest_baseline(FakeClient(), "questions", DEFAULT_MODEL) == ("e2", whole)
-    saved.update({1: [], 2: []})
+    older_format = [{k: v for k, v in r.items() if k != "tokens"} for r in whole]
+    saved.update({1: [], 2: older_format})
     assert newest_baseline(FakeClient(), "questions", DEFAULT_MODEL) == (None, None)
 
 

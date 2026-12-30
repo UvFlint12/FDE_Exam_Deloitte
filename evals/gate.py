@@ -22,9 +22,10 @@ from evals.run import CASES, PARALLEL, as_target, dataset, kind, scores
 
 LEVELS = {0: "passes", 1: "misses something", 2: "says something false", None: "not judged"}
 EXIT = {"passed": 0, "regression": 1, "not judged": 2}
-# Times the value on main, before a warning. A run a few minutes after another one reads the same prompts from the
-# cache and costs about a third less, so a smaller limit for the cost would warn for no reason.
-MORE_COST, MORE_TIME = 2, 1.5
+# What the report shows for one answer, and how many times the value on main gives a warning. The cost gives none: it
+# halves when the vendor still has the prompts of an earlier run in its cache. Tokens do not depend on that.
+MEASURES = {"tokens": ("Tokens per answer", "{:,.0f}", 1.25), "seconds": ("Seconds per answer", "{:.1f}", 1.5),
+            "cost_usd": ("Cost per answer, varies with the cache", "${:.4f}", None)}
 
 
 def level(runs: list[dict]) -> int | None:
@@ -58,26 +59,22 @@ def judge(runs: list[dict], base: list[dict] | None, blocks_all: bool) -> dict:
         verdict = "regression"
     else:
         verdict = "not judged" if None in levels.values() else "passed"
-    result = {"verdict": verdict, "levels": levels, "old": old, "runs": now, "warnings": [],
-              "cost": average(now, "cost_usd"), "seconds": average(now, "seconds")}
-    if base:
-        result |= {"old_cost": average(before, "cost_usd"), "old_seconds": average(before, "seconds")}
-        if result["cost"] > MORE_COST * result["old_cost"]:
-            result["warnings"].append("Answers cost clearly more than on main.")
-        if result["seconds"] > MORE_TIME * result["old_seconds"]:
-            result["warnings"].append("Answers are clearly slower than on main.")
-    return result
+    new, was = ({key: average(cases, key) for key in MEASURES} if cases else {} for cases in (now, before))
+    warnings = [f"{title}: clearly more than on main." for key, (title, _, limit) in MEASURES.items()
+                if was and limit and new[key] > limit * was[key]]
+    return {"verdict": verdict, "levels": levels, "old": old, "runs": now, "average": new, "old_average": was,
+            "warnings": warnings}
 
 
 def report(result: dict, name: str, base_name: str | None) -> str:
     """Markdown for the page of the CI run."""
     levels, old = result["levels"], result["old"]
     passed = lambda found: f"{list(found.values()).count(0)} of {len(found)}"    # noqa: E731
-    rows = [("Questions passed", passed(levels), passed(old)),
-            ("Cost per answer", f"${result['cost']:.4f}", f"${result.get('old_cost', 0):.4f}"),
-            ("Seconds per answer", f"{result['seconds']:.1f}", f"{result.get('old_seconds', 0):.1f}")]
-    lines = [f"## Evaluation: {result['verdict']}", "", "| | This change | main |", "|---|---|---|"]
-    lines += [f"| {title} | {new} | {before if base_name else '-'} |" for title, new, before in rows]
+    lines = [f"## Evaluation: {result['verdict']}", "", "| | This change | main |", "|---|---|---|",
+             f"| Questions passed | {passed(levels)} | {passed(old) if base_name else '-'} |"]
+    for key, (title, form, _) in MEASURES.items():
+        before = form.format(result["old_average"][key]) if base_name else "-"
+        lines.append(f"| {title} | {form.format(result['average'][key])} | {before} |")
     failed = {case: runs for case, runs in result["runs"].items() if any(r["problems"] for r in runs)}
     if failed:
         lines += ["", "| Question | This change | main | Problems |", "|---|---|---|---|"]
@@ -100,11 +97,11 @@ def answers_of(client: Client, project) -> list[dict]:
 
 
 def newest_baseline(client: Client, data: str, model: str) -> tuple[str, list[dict]] | tuple[None, None]:
-    """The newest experiment from main that asked every question. A cancelled run is skipped."""
+    """The newest experiment from main that asked every question. Skips a cancelled run and one without today's measures."""
     found = client.list_projects(reference_dataset_name=data, metadata={"branch": "main", "model": model})
     for project in sorted(found, key=lambda p: p.start_time, reverse=True):
         runs = answers_of(client, project)
-        if {r["case"] for r in runs} == {c["id"] for c in CASES}:
+        if {r["case"] for r in runs if MEASURES.keys() <= r.keys()} == {c["id"] for c in CASES}:
             return project.name, runs
     return None, None
 

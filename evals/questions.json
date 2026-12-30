@@ -49,7 +49,7 @@
    "turns": ["Is Heathrow a good investment?"],
    "tools": [],
    "must_include": ["\\bU\\.?S\\b|United States"],
-   "must_not": ["(?<!whether )heathrow (is|looks|would be) (a )?(good|strong|promising|possible)"],
+   "must_not": ["(^|[.\\n])(?![^.\\n]*\\b(whether|if)\\b)[^.\\n]*heathrow (is|looks|would be) (a )?(good|strong|promising|possible)"],
    "caveat": []},
   {"id": "small_airport",
    "turns": ["Should we expand Worcester airport?"],

@@ -21,7 +21,7 @@ Approved by the repository owner on 2026-12-30.
   - A false statement in one answer is enough: a wrong recommendation or forbidden text.
   - Something missing must happen twice. A failed question is asked two more times. If 1 answer in 100 failed by chance, a run of 20 single answers would be red about 1 time in 5.
 - **A pull request is red when a question has a worse result than on `main`.** An older failure is listed but does not block. On `main` every failure is red, so an old failure is never forgotten.
-- **Answers that cost over 2 times or take over 1.5 times as long are a warning,** because both vary between runs. A run just after another one costs about a third less, thanks to the vendor's cache.
+- **Answers with over 1.25 times the tokens or 1.5 times the time are a warning,** because both vary between runs. The cost is shown but gives no warning: a run just after another one costs half, thanks to the vendor's cache.
 - **Claude or LangSmith not reachable means "not judged",** which is also red. An unknown result never counts as a pass.
 
 ## Safety in a public repository
@@ -31,6 +31,9 @@ Approved by the repository owner on 2026-12-30.
 - The CI log is public, so it leaves out the LangSmith link, which contains the organization's id.
 - The keys belong to CI only, and the Claude key should have its own spending limit.
 
-**Known limit:** a pull request can also change the questions or the gate itself. A person has to notice that in the review.
+**Known limits**
+
+- A pull request can also change the questions or the gate itself. A person has to notice that in the review.
+- The checks are text patterns, so a correct answer in unexpected words can turn the gate red. This happened once in the first 80 answers ("whether London Heathrow is a good investment") and not in 100 answers after the fix. The report quotes the text, so a person can judge it.
 
 **Not included:** an AI judge for misleading wording (it first needs testing against answers that people graded), evaluation of live questions, alerts.
