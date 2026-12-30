@@ -1,0 +1,132 @@
+import json
+
+import pytest
+
+from app.agent import DEFAULT_MODEL
+from evals import gate
+from evals.gate import judge, level, newest_baseline, report
+from evals.run import CASES, kind, scores
+
+MISSING, FALSE, DOWN = ["missing caveat: a|b"], ["must not appear: 99"], ["unreachable"]
+
+
+def run(problems=(), case="x", cost=.01, seconds=4):
+    return {"case": case, "problems": list(problems), "cost_usd": cost, "seconds": seconds}
+
+
+@pytest.mark.parametrize("problem, score", [
+    ("tool not used: rank_airports", "right_tool"), ("missing: Boston", "required_facts"),
+    ("missing caveat: runway", "caveats"), ("fallback: no draft passed verify", "explained"),
+    ("must not appear: 99", "nothing_false"), ("compares BDL with itself: BDL is lower than BDL", "nothing_false"),
+    ('PVD: the code says Possible candidate, the answer says "..."', "nothing_false")])
+def test_every_problem_lowers_its_own_score(problem, score):
+    assert kind(problem) == score
+    given = {r["key"]: r["score"] for r in scores({"problems": [problem]})["results"]}
+    assert given == {"passed": 0, "right_tool": 1, "required_facts": 1, "caveats": 1, "explained": 1,
+                     "nothing_false": 1} | {score: 0}
+
+
+def test_unreachable_model_gets_no_score():
+    assert scores({"problems": DOWN})["results"] == []
+
+
+@pytest.mark.parametrize("problems, expected", [
+    ([[]], 0), ([MISSING, [], []], 0), ([MISSING, MISSING, []], 1), ([MISSING] * 3, 1),
+    ([FALSE, [], []], 2), ([DOWN, FALSE, DOWN], 2), ([DOWN, [], []], 0),
+    ([DOWN] * 3, None), ([], None), ([MISSING, DOWN, DOWN], None), ([MISSING, [], DOWN], None)])
+def test_level_of_one_question(problems, expected):
+    assert level([run(p) for p in problems]) == expected
+
+
+@pytest.mark.parametrize("now, before, verdict", [
+    ([[]], [[]], "passed"), ([MISSING] * 3, [[]], "regression"), ([MISSING] * 3, [MISSING] * 3, "passed"),
+    ([FALSE] * 3, [MISSING] * 3, "regression"), ([MISSING] * 3, None, "regression"), ([DOWN] * 3, [[]], "not judged"),
+    ([MISSING] * 3, [DOWN] * 3, "regression")])
+def test_verdict_compares_with_main(now, before, verdict):
+    assert judge([run(p) for p in now], before and [run(p) for p in before], blocks_all=False)["verdict"] == verdict
+
+
+def test_old_failure_stays_red_on_main():
+    old = [run(MISSING)] * 3
+    assert judge(old, old, blocks_all=True)["verdict"] == "regression"
+
+
+def test_regression_counts_more_than_an_unreachable_model():
+    runs = [run(FALSE, "a"), *[run(DOWN, "b")] * 3]
+    assert judge(runs, None, blocks_all=False)["verdict"] == "regression"
+
+
+def test_cost_and_time_only_warn():
+    result = judge([run(cost=.021, seconds=9)], [run()], blocks_all=False)
+    assert result["verdict"] == "passed" and len(result["warnings"]) == 2
+    assert judge([run(cost=.019, seconds=5)], [run()], blocks_all=False)["warnings"] == []
+
+
+def test_questions_asked_again_do_not_move_the_average():
+    runs = [run(MISSING, "a", cost=.03)] + [run([], "a", cost=.03)] * 2 + [run([], "b", cost=.01)]
+    assert judge(runs, None, blocks_all=False)["cost"] == pytest.approx(.02)
+
+
+def test_report_names_the_question_and_keeps_the_table_intact():
+    runs, base = [run(MISSING)] * 3 + [run(case="y")], [run(), run(case="y")]
+    text = report(judge(runs, base, blocks_all=False), "sonnet-1", "sonnet-0")
+    assert "regression" in text.splitlines()[0] and "1 of 2" in text and "2 of 2" in text
+    [row] = [line for line in text.splitlines() if line.startswith("| x ")]
+    assert "3 of 3" in row and r"a\|b" in row and row.replace(r"\|", "").count("|") == 5
+    assert "no earlier run" in report(judge(runs, None, blocks_all=False), "sonnet-1", None)
+
+
+class FakeClient:
+    """Three experiments: the newest one stopped halfway."""
+
+    def list_projects(self, **query):
+        assert query["metadata"] == {"branch": "main", "model": DEFAULT_MODEL}
+        from types import SimpleNamespace as N
+        return [N(id=i, name=f"e{i}", start_time=i) for i in (1, 3, 2)]
+
+
+def test_baseline_is_the_newest_complete_run(monkeypatch):
+    whole = [run(case=c["id"]) for c in CASES]
+    saved = {1: whole, 2: whole, 3: whole[:5]}
+    monkeypatch.setattr(gate, "answers_of", lambda client, project: saved[project.id])
+    assert newest_baseline(FakeClient(), "questions", DEFAULT_MODEL) == ("e2", whole)
+    saved.update({1: [], 2: []})
+    assert newest_baseline(FakeClient(), "questions", DEFAULT_MODEL) == (None, None)
+
+
+@pytest.mark.parametrize("branch, problems, old, code", [
+    ("a-change", [], [], 0), ("a-change", FALSE, [], 1), ("a-change", DOWN, [], 2),
+    ("a-change", FALSE, FALSE, 0), ("main", FALSE, FALSE, 1)])
+def test_exit_code_and_summary(branch, problems, old, code, monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(gate, "run_experiment", lambda *a: ("sonnet-1", [run(problems)]))
+    monkeypatch.setattr(gate, "newest_baseline", lambda *a: ("sonnet-0", [run(old)]))
+    monkeypatch.setattr(gate, "dataset", lambda client: "questions")
+    monkeypatch.setattr(gate, "Client", lambda: None)
+    monkeypatch.setattr(gate, "load_dotenv", lambda: None)    # keeps the real keys out of the tests
+    monkeypatch.setattr(gate.truststore, "inject_into_ssl", lambda: None)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
+    assert gate.main(["--branch", branch]) == code
+    assert (tmp_path / "summary.md").read_text() in capsys.readouterr().out
+
+
+def test_failed_questions_are_asked_twice_more(monkeypatch):
+    from types import SimpleNamespace as N
+    calls = []
+
+    class Results(list):
+        experiment_name = "sonnet-1"
+
+    def evaluate(target, data, **options):
+        calls.append((data, options))
+        problems = {"a": [], "b": MISSING} if len(calls) == 1 else {"b": []}
+        rows = [{"run": N(outputs=run(p, c)), "example": c} for c, p in problems.items()]
+        return Results(rows * options.get("num_repetitions", 1))
+
+    monkeypatch.setattr(gate, "evaluate", evaluate)
+    monkeypatch.setattr(gate, "make_model", lambda name: None)
+    monkeypatch.setattr(gate, "build_graph", lambda model: None)
+    name, runs = gate.run_experiment(None, "questions", DEFAULT_MODEL, "main")
+    assert name == "sonnet-1" and [r["case"] for r in runs] == ["a", "b", "b", "b"]
+    assert calls[0][1]["metadata"] == {"branch": "main", "model": DEFAULT_MODEL}
+    assert calls[1][0] == ["b"] and calls[1][1]["experiment"] == "sonnet-1"
+    json.dumps(runs)

@@ -1,0 +1,43 @@
+# Asks the test questions to the real model and compares the answers with the newest run from main.
+# Costs about $0.45 each time, so it runs only when something that shapes an answer has changed.
+name: evaluation
+on:
+  pull_request:
+    paths: &files
+      - "app/**"
+      - "!app/static/**"
+      - "data/**"
+      - "evals/**"
+      - "!evals/results/**"
+      - "uv.lock"
+      - ".github/workflows/evaluation.yml"
+  push:
+    branches: [main]    # saves the baseline for the next pull request
+    paths: *files
+  schedule:
+    - cron: "43 6 * * 1"    # Mondays, 06:43 UTC: the vendor can change the model while our code stays the same
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: evaluation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  evaluate:
+    # GitHub gives no keys to a pull request from a fork, so it is skipped.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Pinned to a commit, because a tag can be moved and this job holds keys.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951    # v10.4.2
+      - run: uv sync --locked
+      - run: uv run python -m evals.gate --branch "$BRANCH"
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: https://aws.api.smith.langchain.com    # the region of the LangSmith account
