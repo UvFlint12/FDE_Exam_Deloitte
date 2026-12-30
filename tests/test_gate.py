@@ -1,6 +1,8 @@
 import json
 
 import pytest
+from langsmith import LangsmithError
+from langsmith.utils import LangSmithError
 
 from app.agent import DEFAULT_MODEL
 from evals import gate
@@ -107,6 +109,20 @@ def test_exit_code_and_summary(branch, problems, old, code, monkeypatch, tmp_pat
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
     assert gate.main(["--branch", branch]) == code
     assert (tmp_path / "summary.md").read_text() in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("error", [LangSmithError, LangsmithError])    # the old and the new part of the library
+def test_langsmith_failure_is_not_judged(error, monkeypatch, tmp_path, capsys):
+    def refuse(client):
+        raise error("Failed to GET /datasets: 403 Forbidden")
+    monkeypatch.setattr(gate, "dataset", refuse)
+    monkeypatch.setattr(gate, "Client", lambda: None)
+    monkeypatch.setattr(gate, "load_dotenv", lambda: None)
+    monkeypatch.setattr(gate.truststore, "inject_into_ssl", lambda: None)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
+    assert gate.main([]) == 2
+    text = (tmp_path / "summary.md").read_text()
+    assert "Evaluation: not judged" in text and "403 Forbidden" in text and text in capsys.readouterr().out
 
 
 def test_failed_questions_are_asked_twice_more(monkeypatch):

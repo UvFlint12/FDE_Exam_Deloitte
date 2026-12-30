@@ -40,4 +40,5 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_WORKSPACE_ID: ${{ secrets.LANGSMITH_WORKSPACE_ID }}    # only for a key of the whole organization
           LANGSMITH_ENDPOINT: https://aws.api.smith.langchain.com    # the region of the LangSmith account

@@ -2,7 +2,7 @@
 
 uv run python -m evals.gate    needs an Anthropic and a LangSmith key
 
-Exit code: 0 passed, 1 regression, 2 not judged because Claude did not answer.
+Exit code: 0 passed, 1 regression, 2 not judged because Claude or LangSmith did not answer.
 """
 import argparse
 import asyncio
@@ -14,7 +14,8 @@ from statistics import mean
 
 import truststore
 from dotenv import load_dotenv
-from langsmith import Client, evaluate
+from langsmith import Client, LangsmithError, evaluate
+from langsmith.utils import LangSmithError
 
 from app.agent import DEFAULT_MODEL, build_graph, make_model
 from evals.run import CASES, PARALLEL, as_target, dataset, kind, scores
@@ -120,12 +121,8 @@ def run_experiment(client: Client, data: str, model: str, branch: str) -> tuple[
     return first.experiment_name, [row["run"].outputs for row in rows]
 
 
-def main(arguments: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--branch", default="local", help="saved with the results; those of main are the baseline")
-    branch = parser.parse_args(arguments).branch
-    load_dotenv()
-    truststore.inject_into_ssl()    # as in app/server.py
+def compare(branch: str) -> tuple[str, str]:
+    """The verdict and its report."""
     client = Client()
     data = dataset(client)
     base_name, base = newest_baseline(client, data, DEFAULT_MODEL)
@@ -133,12 +130,24 @@ def main(arguments: list[str] | None = None) -> int:
     with redirect_stdout(io.StringIO()) if os.environ.get("GITHUB_ACTIONS") else nullcontext():
         name, runs = run_experiment(client, data, DEFAULT_MODEL, branch)
     result = judge(runs, base, blocks_all=branch == "main")
-    text = report(result, name, base_name)
+    return result["verdict"], report(result, name, base_name)
+
+
+def main(arguments: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--branch", default="local", help="saved with the results; those of main are the baseline")
+    branch = parser.parse_args(arguments).branch
+    load_dotenv()
+    truststore.inject_into_ssl()    # as in app/server.py
+    try:
+        verdict, text = compare(branch)
+    except (LangSmithError, LangsmithError) as e:    # the old and the new part of the library
+        verdict, text = "not judged", f"## Evaluation: not judged\n\nLangSmith did not answer: {e}\n"
     print(text)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a") as f:
             f.write(text)
-    return EXIT[result["verdict"]]
+    return EXIT[verdict]
 
 
 if __name__ == "__main__":
