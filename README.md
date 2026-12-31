@@ -25,11 +25,11 @@ Open <http://127.0.0.1:8000>. The data is already in the repository, so nothing 
 
 **Model.** Claude Sonnet 5.6 answers by default. The menu above the question box changes to Opus 5.6, which costs about twice as much.
 
-**Cost and limits.** An answer takes about 5 seconds and costs 1 to 2 cents. Each user can spend $1 a day (`DAILY_BUDGET_USD` in `.env`) and ask one question at a time. Also set a spending limit in your Anthropic account: it is the only limit that a bug in this app cannot pass.
+**Cost and limits.** An answer takes about 5 seconds and costs 1 to 2 cents on average. Each user can spend $1 a day (`DAILY_BUDGET_USD` in `.env`) and ask one question at a time. Also set a spending limit in your Anthropic account: it is the only limit that a bug in this app cannot pass.
 
 ## Sample answers
 
-Copied from real answers of Claude Sonnet 5.6. The page also shows a table, sources, assumptions and caveats below each answer.
+Copied from real answers of Claude Sonnet 5.6. The page also shows a table, sources, assumptions and caveats next to each answer.
 
 <details open>
 <summary><b>Which airports in New England are strong candidates for terminal expansion?</b></summary>

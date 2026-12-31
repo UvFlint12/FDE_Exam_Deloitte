@@ -17,7 +17,7 @@ An investment firm wants to know which US airports are worth modernizing. An ana
 
 All are public and need no key. The first three come as files, which a script downloads. The last is an FAA API. Except for live status, every answer uses the same 12 months, October 2025 to September 2026, and compares them with the 12 months before.
 
-**Freshness.** The script checks the files and stores a small snapshot in the repository. If a check fails, the old one stays. A monthly GitHub job runs it and opens a pull request, so a person approves every update. The airport limits are updated by hand. Every answer shows its period, and the page warns when the data is more than 6 months old.
+**Freshness.** The script checks the files and stores a small snapshot in the repository. If a check fails, the old one stays. A monthly GitHub job runs it and opens a pull request, so a person approves every update. The airport limits and the address of the yearly FAA forecast are updated by hand. Every answer shows its period, and the page warns when the data is more than 6 months old.
 
 **Why not RAG?** RAG finds text that resembles a question. Our questions need exact rows and sums, so a table lookup is simpler and exact. RAG would suit documents (section 8).
 
@@ -32,12 +32,12 @@ All are public and need no key. The first three come as files, which a script do
 | Full planes | 35% | Passengers ÷ seats | Demand already presses on supply |
 | Size of prize | 25% | Added passengers, 2026 to 2035 (FAA forecast) | Profit scales with volume |
 | Growth | 20% | Passengers against the 12 months before | Demand is moving now |
-| Congestion | 20% | Average percentile of late departures, taxi-out time, and air-traffic-control delay per arrival | The airfield is under strain |
+| Congestion | 20% | Average percentile of late departures, taxi-out time, and air-traffic-control delay per arrival | A second sign that demand presses on capacity |
 
 - **Demand stands in for profit,** because building costs vary too much between airports to estimate honestly from public data.
 - **Percentiles** make different units comparable, and one extreme airport cannot distort the scale. But a score is only relative to other airports.
 - **Small airports can score high,** because three of the four parts are rates, not sizes. Orlando Sanford ranks 5th with 0.4 million added passengers, above Atlanta, 9th with 11.2 million. For a large investment, ask for medium and large airports only, and read the added passengers next to the score.
-- **Congestion describes the airfield, not the terminal,** because we found no official feed that measures terminals. A long taxi-out time can raise the score and also trigger the runway label below. The label then decides. Without this part, Boston would score 70 instead of 74, with the same recommendation.
+- **Congestion describes the airfield, not the terminal,** because we found no official feed that measures terminals. A long taxi-out time can raise the score and also trigger the runway label below. The label then decides. Without this part, 34 of the 37 airports with strong demand would still have it. Fort Lauderdale, LaGuardia and Philadelphia would not. Boston would score 70 instead of 74, with the same recommendation.
 - **The weights are a judgment.** The analyst can test others, in chat or with sliders, which run the same code without AI. Every ranking also shows the best and worst rank when each weight is halved or raised by half.
 - **Other weights change the score and the rank, never the recommendation.** Otherwise anyone could make an airport a "Strong candidate" by choosing the right weights.
 - **Missing data** (fewer than 300 reported flights) shifts the weight to the other parts, and the ranking names the airport.
@@ -62,8 +62,8 @@ All are public and need no key. The first three come as files, which a script do
 3. **Anchorage long haul.** There is no official definition, so we use 6 hours or more, gate to gate: 5.0% of passenger flights, 61.3% of cargo flights, 35.4% combined. All three are shown, because cargo makes up 93% of the long-haul flights. The line matters: at 6.5 hours, the combined share would be 22.0%. Foreign airlines' flight times are estimated from distance.
 4. **SFO unmet demand.** We found no published figure, so it is an estimate: 2.6 million passengers a year, in a range of 0.9 to 6.0 million.
    - *Method:* the airline industry's "spill" model. Daily demand varies around an average, and seats cap what can be carried. From how full the planes were, we solve for the demand that did not fit.
-   - *Uncertainty:* we cannot observe how much daily demand varies, so the range covers 20%, 30% and 40%. The estimate runs high, because some passengers took another flight.
-   - *Why:* full planes do not set SFO apart. Its share of unmet demand (10%) is close to Boston's (9%) and LAX's (11%). The likely reason why airlines do not add flights is the airfield, with the highest air-traffic-control delay of all ranked airports, 11 minutes per arrival. It was 7 minutes from October to March and 15 from April to September. In spring 2026 two things began a day apart: a runway closure, [over since September 29](https://abc7news.com/post/215-million-sfo-project-completed-runway-reopens-ahead-schedule-does-mean-fewer-delays/19889644/), and an FAA ban on side-by-side landings, which still applies. The data cannot separate the two, and the calculation uses neither.
+   - *Uncertainty:* we cannot observe how much daily demand varies, so the range covers 20%, 30% and 40%. The estimate probably runs high, because some passengers took another flight.
+   - *Why:* full planes do not set SFO apart. Its share of unmet demand (10%) is close to Boston's (9%) and LAX's (11%). The likely reason why airlines do not add flights is the airfield, with the highest air-traffic-control delay of all ranked airports, 11 minutes per arrival. The monthly BTS files show 7 minutes from October to March and 15 from April to September (the repository stores only the average for the year). Two things began a day apart: a runway closure, [from March 30](https://travel.yahoo.com/news/articles/major-sfo-runway-reopening-early-193530645.html) [to September 29, 2026](https://abc7news.com/post/215-million-sfo-project-completed-runway-reopens-ahead-schedule-does-mean-fewer-delays/19889644/), and an FAA ban on side-by-side landings, which still applies. The data cannot separate the two, and the calculation uses neither.
 
 ## 4. How it works, and where AI is used
 
@@ -89,11 +89,11 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 - **Caveats come from the tools** and appear on the page even if Claude leaves them out.
 - **Nothing is shown before it is checked,** so the answer does not stream from the model. Meanwhile the page shows each calculation as it finishes.
 - **Voice** becomes text in the browser, and the user checks it before sending.
-- **What can still pass:** small counts in words, such as "two airports"; a recommendation in words that the check does not know; and a correct figure in a misleading sentence. The evidence table and the tests reduce this risk but do not remove it.
+- **What can still pass:** small counts in words, such as "two airports", "seven of ten" or "ranks first"; number words or a recommendation in words that the check does not know, for example in another language; and a correct figure in a misleading sentence. The evidence table and the tests reduce this risk but do not remove it.
 
 ## 5. Which model, and how it is tested
 
-**Rule, set before testing: use the cheapest model with no wrong figure, no wrong recommendation and no missing required caveat.** The test has 20 questions: the four samples, follow-ups, live delays, traps such as construction cost and Heathrow, prompt injection, and six hard ones written by other AI models. On the final code:
+**Rule, set before testing: use the cheapest model with no wrong figure, no wrong recommendation and no missing required caveat.** The test has 20 questions: the four samples, follow-ups, live delays, traps such as construction cost and Heathrow, prompt injection, and six hard ones written by other AI models. The latest run, on December 31, 2026:
 
 | Model | Price per 1M tokens (in / out) | Passed | Per answer, asked once | Median time | Problems |
 |---|---|---|---|---|---|
@@ -101,7 +101,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 | **Claude Sonnet 5.6** (default) | $2 / $10 | 59 of 60 | $0.019 | 4.7 s | One answer left out a caveat |
 | Claude Haiku 5.5 | $0.10 / $0.50 | 57 of 60 | $0.001 | 6.5 s | A garbled comparison, a missing strong candidate, and a caveat in words the check does not know |
 
-- **Why Sonnet:** it was the cheapest model to pass the first comparison, 42 of 42. The caveat that one answer now left out still appears below that answer on the page. Users can choose Opus in the chat, at about twice the cost.
+- **Why Sonnet:** it was the cheapest model to pass the first comparison, 39 of 39. In the latest run it missed the rule by one caveat, and only Opus passed. Sonnet stays the default, because the page shows that caveat anyway, no figure or recommendation was wrong, and Opus costs about twice as much. Users can choose Opus in the chat.
 - **The same questions guard every change.** Unit tests use a fake model, so a weaker prompt would not turn them red. A CI job asks the real model and fails when an answer gets worse than on `main`. In a trial, a prompt for one-sentence answers kept all unit tests green but turned this check red: the legal cap at Santa Ana was gone ([pull request 3](https://github.com/UvFlint12/FDE_Exam_Deloitte/pull/3)).
 - **An AI judge reads the wording, and only reports,** because it can be wrong. It looks for sentences such as "strong demand, so a terminal will pay off". On 24 prepared answers it found all 12 known mistakes and objected to 1 of the 12 good answers.
 - **Limits:** the questions are few, and no independent person graded the answers. Gemini 4 Carbon and Neon were not tested: they need a paid Google account and cost more than Sonnet.
@@ -110,7 +110,7 @@ question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
 
 ## 6. Security
 
-No filter catches every prompt injection, so the design limits the damage first: the agent holds only public data, and it cannot change anything or send data to anyone.
+No filter catches every prompt injection, so the design limits the damage first: the agent holds only public data, and no tool can change anything or send data out.
 
 | Threat | Control |
 |---|---|
@@ -135,12 +135,12 @@ No filter catches every prompt injection, so the design limits the damage first:
 | Limit as a label, not a score penalty | The analyst sees the reason | Two things to read |
 | LangGraph and LangChain, not our own loop | Visible steps, memory, tracing, easy model swaps | More dependencies, so versions are locked |
 
-**Main limitation:** we found no official feed of gate counts or terminal floor area, so terminal pressure is inferred from demand, not measured. Volunteers have mapped gates in OpenStreetMap, but nobody guarantees that they are complete.
+**Main limitation:** we found no official feed of gate counts or terminal floor area, so terminal pressure is inferred from demand, not measured.
 
 ## 8. Next steps, not built
 
 - **From demand toward profit:** airports report revenue and expenses to the FAA every year, and the [reports are public](https://www.faa.gov/airports/airport_compliance/airport_financial_reporting_program). Together with building cost per square metre, they would turn added passengers into a payback range.
-- **Passengers per gate,** from OpenStreetMap, after a check against the airports' own gate counts.
+- **Passengers per gate,** from OpenStreetMap, where volunteers have mapped gates, after a check against the airports' own counts.
 - **Vendor failover:** LangChain gives one interface to several vendors. After repeated failures, a circuit breaker would move traffic to a backup vendor, chosen with the same evaluation.
 - **Grades from analysts** for a sample of real answers. The AI judge would have to agree with them before it may block a change.
 - **Document search (RAG)** over master plans, FAA orders and settlements, with quoted sources and their dates.
