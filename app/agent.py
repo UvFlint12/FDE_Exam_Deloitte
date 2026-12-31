@@ -240,7 +240,8 @@ def ask(graph: CompiledStateGraph, session: str, question: str) -> Iterator[dict
     except Exception as e:
         logging.exception("The question failed")
         error = type(e).__name__
-        outcome = {"type": "error", "text": "The language model did not answer. Please try again in a moment."}
+        outcome = {"type": "error", "text": f"The language model did not answer ({error}). Check the API key and its "
+                                            "credit, or try again in a moment."}
     seconds, spent = round(time.monotonic() - began, 1), cost(replies)
     calls = [{"name": c["name"], "args": c["args"]} for m in replies for c in m.tool_calls]
     outcome = outcome | {"cost_usd": spent}

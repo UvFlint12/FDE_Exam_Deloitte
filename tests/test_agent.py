@@ -128,6 +128,7 @@ def test_vendor_failure_then_next_question_works(log):
     g = build_graph(FakeModel(["call:unmet_demand SFO", TimeoutError("secret detail"), "Fine now."]))
     failed = list(ask(g, "s", "Unmet demand at SFO?"))[-1]
     assert failed["type"] == "error" and "secret" not in failed["text"]
+    assert "TimeoutError" in failed["text"]    # so a wrong key does not look like a broken app
     assert list(ask(g, "s", "Hello?"))[-1]["text"] == "Fine now."
     assert json.loads(log.read_text().splitlines()[0])["error"] == "TimeoutError"
 
