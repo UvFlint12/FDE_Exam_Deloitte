@@ -161,6 +161,9 @@ def test_unmet_demand_is_called_an_estimate():
     r = call("unmet_demand", airport="SFO")
     assert any("estimate" in c and "not a published figure" in c for c in r["caveats"])
     assert "highest of" in r["facts"]["SFO.atc_delay_rank"]
+    assert any("not part of the calculation" in t for t in r["assumptions"])    # delay may explain it, but no input
+    links = [s["url"] for s in r["sources"] if "Limit at SFO" in s["name"]]    # one for the rule, one for the date
+    assert len(links) == 2 and all(re.fullmatch(r"https://\S+", u) for u in links)
 
 
 @pytest.mark.parametrize("name,args,word", [
@@ -202,6 +205,10 @@ def test_airport_without_data_for_the_chosen_weights_is_left_out():    # New Hav
     r = call("rank_airports", weights=only, states=[a.state[code]])
     assert_sound(r)
     assert f"{code}.score" not in r["facts"] and any(f"[[{code}.name]] is left out" in c for c in r["caveats"])
+    assert r["facts"]["partial_data"] == "none" and any("data for these weights" in t for t in r["assumptions"])
+    assert any("data for these weights" in t    # the count covers the whole country, not only this region
+               for t in call("rank_airports", weights=only, states=["CA"])["assumptions"])
+    assert not any("data for these weights" in t for t in call("rank_airports")["assumptions"])
     assert_sound(call("rank_airports", weights=only))
     with pytest.raises(ValueError, match=f"{code}: no data for the chosen weights"):
         call("rank_airports", weights=only, airports=[code])
@@ -243,7 +250,7 @@ def test_ranking_names_its_states_and_the_size_of_the_group():
     assert r["facts"]["DEN.rank_range"] == f"number 1 of {r['facts']['compared_count']} under every weighting tested"
     whole = call("rank_airports")
     assert "states" not in whole["facts"] and not any("[[states]]" in t for t in whole["assumptions"])
-    assert re.fullmatch(r"between \d+ and \d+ of 147 as the weights change", whole["facts"]["MCO.rank_range"])
+    assert re.fullmatch(r"between \d+ and \d+ of \d+ as the weights change", whole["facts"]["MCO.rank_range"])
 
 
 def test_unmet_demand_names_the_shape_of_the_distribution():

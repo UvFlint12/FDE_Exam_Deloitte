@@ -175,14 +175,14 @@ def notes_on_airports(codes: list[str], scored: pd.DataFrame) -> tuple[list[str]
             notes.append(f"[[{code}.name]] has partial data: some figures are missing, so the other parts of its "
                          "score weigh more.")
     if any(figures(c, scored).limit_text == "None known" for c in codes):
-        notes.append("No known limit does not prove that there is none. Only published limits and long taxi-out "
-                     "times are checked.")
+        notes.append("No known limit does not prove that there is none. Only a short list of published limits and "
+                     "long taxi-out times are checked.")
     return notes, facts
 
 
 def limit_sources(codes: list[str], scored: pd.DataFrame) -> list[dict]:
-    urls = {c: figures(c, scored).limit_url for c in codes}
-    return [{"name": f"Limit at {c}", "url": u} for c, u in urls.items() if u]
+    return [{"name": f"Limit at {c}" + (f" ({n})" if n > 1 else ""), "url": u}
+            for c in codes for n, u in enumerate(figures(c, scored).limit_url.split(), 1)]
 
 
 def finish(step, facts, columns, rows, sources, assumptions, caveats, extra_sources=()) -> ToolResult:
@@ -204,8 +204,8 @@ SCORE_ASSUMPTIONS = [
     "not a fact."]
 ATC_ASSUMPTION = ("Air-traffic-control delay is what airlines report as National Aviation System delay. It also "
                   "includes ordinary bad weather and airport operations.")
-TERMINAL_CAVEAT = ("No public feed of gate counts or terminal floor area exists, so terminal pressure is inferred "
-                   "from demand and not measured.")
+TERMINAL_CAVEAT = ("Terminal pressure is inferred from demand and not measured, because we found no official feed of "
+                   "gate counts or terminal floor area.")
 
 
 # ---------- tools ----------
@@ -291,7 +291,7 @@ def rank_airports(
               "ranked_count": str(scored.score.count()), "weights": weights_text(used),
               "standard_weights": weights_text(WEIGHTS), "ranked_minimum": f"{RANKED_SHARE:.2%}",
               "weight_change": "50%",
-              "partial_data": "; ".join(place(c) for c in [*pool.index[pool.partial], *no_data]) or "none"}
+              "partial_data": "; ".join(place(c) for c in pool.index[pool.partial]) or "none"}
     facts |= {f"weight.{k}": f"{v:g}%" for k, v in used.items()}
 
     region = []
@@ -318,6 +318,7 @@ def rank_airports(
     rows = [[f(c, "name"), f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f(c, "recommendation"),
              f"{ranks.best[c]}-{ranks.worst[c]}", f(c, "us_rank"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"),
              f(c, "growth"), f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index]
+    enough = " and data for these weights" if scored.score.isna().any() else ""
     if changed:
         columns.insert(2, "Change")
         for c, row in zip(shown.index, rows):
@@ -327,7 +328,7 @@ def rank_airports(
         f"Ranked {len(pool)} airports", facts, columns, rows, [TRAFFIC, DELAYS, FORECAST],
         region + SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
                              "Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
-                             "boardings. Weights: [[weights]].",
+                             f"boardings{enough}. Weights: [[weights]].",
                              "The rank range shows the best and worst rank when each weight in turn is lowered or "
                              "raised by [[weight_change]].",
                              "Airports with partial data in this ranking: [[partial_data]]. A missing part of a score "
@@ -433,7 +434,7 @@ def long_haul_share(
 def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]) -> ToolResult:
     """Estimate how many more passengers wanted to fly from an airport than its flights could carry, and why.
 
-    Report the range from low to high, say that it is an estimate, and explain the cause with the limit and the
+    Report the range from low to high, say that it is an estimate, and explain the likely cause with the limit and the
     ranks against other airports (seats filled, taxi-out time, air-traffic-control delay).
     """
     snap = load()
@@ -475,6 +476,8 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
          "From how full the planes were, the model solves for the demand that did not fit.",
          "The low, middle and high cases assume that daily demand varies by [[variation_low]], [[variation_middle]] "
          "and [[variation_high]] around its average.",
+         "The estimate uses only how full the planes were. Delay and other limits are likely reasons why airlines do "
+         "not add flights, but they are not part of the calculation.",
          "Typical means the middle value of all ranked airports.", ATC_ASSUMPTION],
         ["This is an estimate and not a published figure. Nobody reports how many people could not get a seat.",
          "The real loss is probably lower, because some of these passengers took another flight.", *notes],

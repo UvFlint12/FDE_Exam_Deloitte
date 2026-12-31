@@ -39,5 +39,9 @@ def test_snapshot_shows_known_facts(snap):
     assert set(snap.constraints.code) <= set(a.index)
 
 
+def test_listed_limits_are_present(snap):    # without its limit, a capped airport looks free to grow
+    assert set(snap.constraints.code) == {"DAL", "DCA", "EWR", "JFK", "LGA", "LGB", "ORD", "SFO", "SNA"}
+
+
 def test_snapshot_stays_small():
     assert sum(f.stat().st_size for f in DATA.iterdir()) < 5_000_000

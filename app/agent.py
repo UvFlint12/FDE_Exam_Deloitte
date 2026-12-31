@@ -22,7 +22,7 @@ from pydantic import ValidationError
 from app.facts import SLOT, render as fill, verify as check
 from app.tools import TOOLS
 
-DEFAULT_MODEL = "claude-sonnet-5-6"    # cheapest that passed the evaluation, see evals/results
+DEFAULT_MODEL = "claude-sonnet-5-6"    # cheapest that passed the first comparison, see docs/EVALUATION.md
 PRICES = {    # dollars per million tokens: input, output, input read from the cache
     "claude-opus-5-6": (4, 20, .20), "claude-sonnet-5-6": (2, 10, .10), "claude-haiku-5-5": (.10, .50, .01),
     "gemini-4-hydrogen": (1.50, 7.50, .075), "gemini-helium": (1.50, 7.50, .075),
@@ -240,7 +240,8 @@ def ask(graph: CompiledStateGraph, session: str, question: str) -> Iterator[dict
     except Exception as e:
         logging.exception("The question failed")
         error = type(e).__name__
-        outcome = {"type": "error", "text": "The language model did not answer. Please try again in a moment."}
+        outcome = {"type": "error", "text": f"The question failed ({error}). Check the API key and its credit, or try "
+                                            "again in a moment."}
     seconds, spent = round(time.monotonic() - began, 1), cost(replies)
     calls = [{"name": c["name"], "args": c["args"]} for m in replies for c in m.tool_calls]
     outcome = outcome | {"cost_usd": spent}

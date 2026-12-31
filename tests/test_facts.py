@@ -8,9 +8,10 @@ F = {"t1.BOS.score": "76 out of 100", "t1.period": "Oct 2025 to Sep 2026", "t1.B
 
 @pytest.mark.parametrize("draft", [
     "Boston scores [[t1.BOS.score]] for [[t1.period]].",
-    "1. Boston: [[t1.BOS.score]]\n2. No other airport.",
+    "1. Boston: [[t1.BOS.score]]\n2. No other airport.\n\n1. A second list.",
     "The ranking covers two airports, and one is behind.", "A third reason is the runway.",
-    "Boston is rated \"[[t1.BOS.recommendation]]\".", "Boston is not a strong candidate."])
+    "Boston is rated \"[[t1.BOS.recommendation]]\".", "Boston is not a strong candidate.",
+    "波士顿排名第一。"])    # the character for "one" is a word, as in English
 def test_clean_drafts_pass(draft):
     assert verify(draft, F) == []
 
@@ -20,7 +21,11 @@ def test_clean_drafts_pass(draft):
     "About forty percent.", "More than half of them.", "Around 1½ hours.", "Boston scores [[t1.BOS",
     "Boston scores t1.BOS.score]]", "", "   ", "Three times that of Portland.", "A third of the flights are late.",
     "A quarter more seats.", "One in five flights is late.", "A tenfold rise.", "It takes fifteen minutes.",
-    "It takes ten minutes.", "Two thirds of the seats."])
+    "It takes ten minutes.", "Two thirds of the seats.", "The score for Boston is\n99. That is final.",
+    "Boston scores ⁹⁹.", "Nine in ten flights leave full.", "Two out of three seats are filled.",
+    "Traffic will quadruple.", "It grows by a factor of five.", "Traffic has halved.", "It grew by a third.",
+    "Five per cent of the flights are late.", "Boston ranks fifth.", "Boston is the second busiest.",
+    "Boston comes in third."])
 def test_bad_drafts_are_rejected(draft):
     assert verify(draft, F)
 

@@ -40,5 +40,5 @@ jobs:
           - Look at the changes in \`data/airports.csv\` for odd jumps. The job log lists large ones.
           - Check that the limits in \`data/constraints.csv\` still apply.
           - Click **Approve workflows to run** below. It starts the unit tests and the evaluation with the real model.
-          - Update the figures in the README and the design document."
+          - Update the figures in the README, the design document and \`tests/test_samples.py\`, which is skipped until then."
           fi
