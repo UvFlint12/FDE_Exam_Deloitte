@@ -9,6 +9,8 @@ import httpx
 import pytest
 import uvicorn
 from fastapi.testclient import TestClient
+from langchain_core.tracers import LangChainTracer
+from langsmith import tracing_context
 
 from app import agent
 from app.agent import DEFAULT_MODEL
@@ -113,6 +115,15 @@ def test_sliders_rank_again_with_the_same_filter_and_without_a_model():
 def test_bad_slider_weights_are_refused(weights):
     r = client().post("/rank", json={"weights": weights})
     assert r.status_code == 400 and r.json()["text"]
+
+
+def test_slider_moves_are_not_traced(monkeypatch):
+    """The judge in LangSmith scores every top-level trace, and each score costs money."""
+    traced = []
+    monkeypatch.setattr(LangChainTracer, "_start_trace", lambda self, run: traced.append(run.name))
+    with tracing_context(enabled=True):
+        assert client().post("/rank", json={}).status_code == 200
+    assert traced == []
 
 
 def test_page_has_a_slider_for_every_weight():

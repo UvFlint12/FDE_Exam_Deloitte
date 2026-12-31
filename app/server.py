@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from langgraph.checkpoint.memory import InMemorySaver
+from langsmith import tracing_context
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -54,7 +55,8 @@ def create_app(models=make_model) -> FastAPI:
     @app.post("/rank")
     def rank(inputs: dict):
         """The ranking again with other weights. No model, so no cost, no budget and no lock."""
-        done = run_tool({"name": "rank_airports", "args": inputs, "id": "rank"}, 1)
+        with tracing_context(enabled=False):    # a judge in LangSmith would score every slider move, at a cost
+            done = run_tool({"name": "rank_airports", "args": inputs, "id": "rank"}, 1)
         if not done.artifact:
             return JSONResponse({"text": done.content.removeprefix("ERROR: ")}, 400)
         return for_page(done.artifact)
