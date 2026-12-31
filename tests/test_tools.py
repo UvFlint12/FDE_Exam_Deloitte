@@ -161,6 +161,7 @@ def test_unmet_demand_is_called_an_estimate():
     r = call("unmet_demand", airport="SFO")
     assert any("estimate" in c and "not a published figure" in c for c in r["caveats"])
     assert "highest of" in r["facts"]["SFO.atc_delay_rank"]
+    assert any("not part of the calculation" in t for t in r["assumptions"])    # delay may explain it, but no input
 
 
 @pytest.mark.parametrize("name,args,word", [

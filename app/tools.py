@@ -175,8 +175,8 @@ def notes_on_airports(codes: list[str], scored: pd.DataFrame) -> tuple[list[str]
             notes.append(f"[[{code}.name]] has partial data: some figures are missing, so the other parts of its "
                          "score weigh more.")
     if any(figures(c, scored).limit_text == "None known" for c in codes):
-        notes.append("No known limit does not prove that there is none. Only published limits and long taxi-out "
-                     "times are checked.")
+        notes.append("No known limit does not prove that there is none. Only a short list of published limits and "
+                     "long taxi-out times are checked.")
     return notes, facts
 
 
@@ -204,8 +204,8 @@ SCORE_ASSUMPTIONS = [
     "not a fact."]
 ATC_ASSUMPTION = ("Air-traffic-control delay is what airlines report as National Aviation System delay. It also "
                   "includes ordinary bad weather and airport operations.")
-TERMINAL_CAVEAT = ("No public feed of gate counts or terminal floor area exists, so terminal pressure is inferred "
-                   "from demand and not measured.")
+TERMINAL_CAVEAT = ("Terminal pressure is inferred from demand and not measured, because we found no official feed of "
+                   "gate counts or terminal floor area.")
 
 
 # ---------- tools ----------
@@ -433,7 +433,7 @@ def long_haul_share(
 def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]) -> ToolResult:
     """Estimate how many more passengers wanted to fly from an airport than its flights could carry, and why.
 
-    Report the range from low to high, say that it is an estimate, and explain the cause with the limit and the
+    Report the range from low to high, say that it is an estimate, and explain the likely cause with the limit and the
     ranks against other airports (seats filled, taxi-out time, air-traffic-control delay).
     """
     snap = load()
@@ -475,6 +475,8 @@ def unmet_demand(airport: Annotated[str, Field(description="Three-letter code")]
          "From how full the planes were, the model solves for the demand that did not fit.",
          "The low, middle and high cases assume that daily demand varies by [[variation_low]], [[variation_middle]] "
          "and [[variation_high]] around its average.",
+         "The estimate uses only how full the planes were. Delay and other limits are likely reasons why airlines do "
+         "not add flights, but they are not part of the calculation.",
          "Typical means the middle value of all ranked airports.", ATC_ASSUMPTION],
         ["This is an estimate and not a published figure. Nobody reports how many people could not get a seat.",
          "The real loss is probably lower, because some of these passengers took another flight.", *notes],
