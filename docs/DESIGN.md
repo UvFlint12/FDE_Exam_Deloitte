@@ -67,14 +67,9 @@ All are public and need no key. The first three come as files, which a script do
 
 ## 4. How it works, and where AI is used
 
-The agent is a LangGraph graph. Only the `agent` step uses AI.
+The agent is a LangGraph graph. Only the `agent` step uses AI. The numbers show the usual order, and dashed lines show what happens when a check fails.
 
-```
-question -> guard -> agent <-> tools -> verify -> render -> answer + evidence
-            code     Claude    code     code      code
-                       ^                  |
-                       +--- one retry ----+   (second failure: evidence only)
-```
+![Flow of one question. The server checks the budget, and guard checks the question. Claude and the tools take turns for up to 6 rounds. Claude writes a draft with slots instead of numbers. If verify finds a problem, the draft goes back once. If it passes, render puts in the numbers. If it fails twice, the user sees only the evidence.](flow.svg)
 
 | Claude does | Code does |
 |---|---|
