@@ -2,7 +2,7 @@
 from datetime import UTC, date, datetime
 from threading import Lock
 
-UNKNOWN_COST = .10    # for a reply without a known price: more than any answer has cost so far
+UNKNOWN_COST = .15    # for a reply without a known price: more than any answer has cost so far
 
 
 def today() -> date:

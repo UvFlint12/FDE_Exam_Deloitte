@@ -1,4 +1,6 @@
-"""The figures of the four sample answers, which README.md quotes. After a data refresh, update both."""
+"""The four sample answers that README.md quotes, and their figures. After a data refresh, update both."""
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -6,7 +8,8 @@ import pytest
 from app.data import load
 from app.tools import TOOLS
 
-README = (Path(__file__).parent.parent / "README.md").read_text()
+ROOT = Path(__file__).parent.parent
+README = (ROOT / "README.md").read_text()
 pytestmark = pytest.mark.skipif(load().manifest["period"]["label"] != "Oct 2025 to Sep 2026",
                                 reason="new data: update the sample answers and these figures")
 
@@ -31,3 +34,11 @@ def test_sample_answers(tool, args, figures):
     facts = next(t for t in TOOLS if t.name == tool).invoke(args)["facts"]
     assert {name: facts.get(name) for name in figures} == figures
     assert [v for v in figures.values() if v not in README] == []
+
+
+def test_samples_are_real_answers():    # word for word, so a wrong figure in the README cannot stay
+    words = lambda text: re.sub(r"(?m)^>", "", text).split()    # noqa: E731
+    saved = [words(r["answers"][-1]) for f in (ROOT / "evals/results").glob("2*.json")
+             for r in json.loads(f.read_text())["runs"]]
+    samples = re.findall(r"</summary>\n\n(.*?)\n\n</details>", README, re.S)
+    assert len(samples) == 4 and all(words(s) in saved for s in samples)

@@ -1,17 +1,20 @@
 """Fact slots: the model writes [[name]], code checks the draft and puts in the value."""
 import re
+from unicodedata import category
 
 SLOT = re.compile(r"\[\[([^\[\]]+)\]\]")
 LIST_NUMBER = re.compile(r"(?m)^\s*(\d+)[.)]\s")
 SMALL = r"(?:one|two|three|four|five|six|seven|eight|nine|ten)"
-# Small counts such as "two airports" are allowed, because plain sentences need them.
+NTH = r"(?:second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)"
+# Small counts such as "two airports", and "ranks first", are allowed, because plain sentences need them.
 NUMBER_WORDS = re.compile(
-    r"\b(twice|doubl\w+|tripl\w+|quadrupl\w+|quintupl\w+|half|dozens?|eleven|twelve|\w+teen|twenty|thirty|forty"
+    r"\b(twice|doubl\w+|tripl\w+|quadrupl\w+|quintupl\w+|half|halv\w+|dozens?|eleven|twelve|\w+teen|twenty|thirty|forty"
     r"|fifty|sixty|seventy|eighty|ninety|hundreds?|thousands?|millions?|billions?"
-    rf"|{SMALL}fold|factor of {SMALL}"
+    rf"|{SMALL}fold|factor of {SMALL}|(?:rank\w*|comes?|came|is|are|was|were) (?:in )?(?:the )?{NTH}"
     rf"|{SMALL} (?:in|out of)(?: every)? {SMALL}"
-    rf"|{SMALL}[ -](?:times|percent\w*|points?|minutes?|hours?|miles|(?:third|quarter|fifth|tenth)s?)"
-    r"|an? (?:third|quarter|fifth|tenth) (?:of|more|less|fewer|higher|lower))\b", re.I)
+    rf"|{SMALL}[ -](?:times|per ?cent\w*|points?|minutes?|hours?|miles|(?:third|quarter|fifth|tenth)s?)"
+    r"|an? (?:third|quarter|fifth|tenth) (?:of|more|less|fewer|higher|lower)|by an? (?:third|quarter|fifth|tenth)"
+    r")\b", re.I)
 LABELS = {    # recommendation by the code: how an answer may word it
     "Strong candidate": r"(strong|clear)(est)? candidate", "Possible candidate": r"possible candidate",
     "Strong demand, solve the other limit first": r"solve the other limit first",
@@ -79,7 +82,8 @@ def verify(draft: str, facts: dict[str, str]) -> list[str]:
     text = without_list_numbers(SLOT.sub("", draft))
     if "[[" in text or "]]" in text:
         problems.append("A fact slot is not closed.")
-    typed = "".join(c if c.isnumeric() else " " for c in text).split() + NUMBER_WORDS.findall(text)    # also ½ and ⁹
+    typed = "".join(c if category(c)[0] == "N" else " " for c in text).split()    # also ½ and ⁹
+    typed += NUMBER_WORDS.findall(text)
     if typed:
         problems.append(f"Typed numbers: {', '.join(typed)}. Use a fact slot, or leave the number out.")
     ratings = [[facts[name.removesuffix("recommendation") + "name"], label] for name, label in facts.items()

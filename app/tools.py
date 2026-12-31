@@ -181,8 +181,8 @@ def notes_on_airports(codes: list[str], scored: pd.DataFrame) -> tuple[list[str]
 
 
 def limit_sources(codes: list[str], scored: pd.DataFrame) -> list[dict]:
-    urls = {c: figures(c, scored).limit_url for c in codes}
-    return [{"name": f"Limit at {c}", "url": u} for c, u in urls.items() if u]
+    return [{"name": f"Limit at {c}" + (f" ({n})" if n > 1 else ""), "url": u}
+            for c in codes for n, u in enumerate(figures(c, scored).limit_url.split(), 1)]
 
 
 def finish(step, facts, columns, rows, sources, assumptions, caveats, extra_sources=()) -> ToolResult:
@@ -291,7 +291,7 @@ def rank_airports(
               "ranked_count": str(scored.score.count()), "weights": weights_text(used),
               "standard_weights": weights_text(WEIGHTS), "ranked_minimum": f"{RANKED_SHARE:.2%}",
               "weight_change": "50%",
-              "partial_data": "; ".join(place(c) for c in [*pool.index[pool.partial], *no_data]) or "none"}
+              "partial_data": "; ".join(place(c) for c in pool.index[pool.partial]) or "none"}
     facts |= {f"weight.{k}": f"{v:g}%" for k, v in used.items()}
 
     region = []
@@ -318,6 +318,7 @@ def rank_airports(
     rows = [[f(c, "name"), f"{pool.score[c]:.0f}", str(ranks.loc[c, "rank"]), f(c, "recommendation"),
              f"{ranks.best[c]}-{ranks.worst[c]}", f(c, "us_rank"), f(c, "limit"), f(c, "load_factor"), f(c, "prize"),
              f(c, "growth"), f(c, "late"), f(c, "taxi_out"), f(c, "atc_delay")] for c in shown.index]
+    enough = " and data for these weights" if scored.score.isna().any() else ""
     if changed:
         columns.insert(2, "Change")
         for c, row in zip(shown.index, rows):
@@ -327,7 +328,7 @@ def rank_airports(
         f"Ranked {len(pool)} airports", facts, columns, rows, [TRAFFIC, DELAYS, FORECAST],
         region + SCORE_ASSUMPTIONS + [ATC_ASSUMPTION,
                              "Ranked are the [[ranked_count]] US airports with at least [[ranked_minimum]] of US "
-                             "boardings. Weights: [[weights]].",
+                             f"boardings{enough}. Weights: [[weights]].",
                              "The rank range shows the best and worst rank when each weight in turn is lowered or "
                              "raised by [[weight_change]].",
                              "Airports with partial data in this ranking: [[partial_data]]. A missing part of a score "

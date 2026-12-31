@@ -39,7 +39,7 @@ def test_snapshot_shows_known_facts(snap):
     assert set(snap.constraints.code) <= set(a.index)
 
 
-def test_no_legal_limit_is_missing(snap):    # without it, a capped airport looks free to grow
+def test_listed_limits_are_present(snap):    # without its limit, a capped airport looks free to grow
     assert set(snap.constraints.code) == {"DAL", "DCA", "EWR", "JFK", "LGA", "LGB", "ORD", "SFO", "SNA"}
 
 
